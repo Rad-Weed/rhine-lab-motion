@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.2</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.3</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -120,6 +120,7 @@ body{
 .hero-scaffold{
   max-width:1440px;margin:0 auto;position:relative;z-index:2;
   display:grid;grid-template-columns:1fr 240px;
+  width:100%;aspect-ratio:16 / 10;  /* 0.19.3 统一纸比：首屏与下方纸页同为 16:10 */
   min-height:600px;
 }
 .hero-main{
@@ -231,7 +232,8 @@ body{
 
 .sheet{
   background:var(--sheet);border:1px solid rgba(20,21,23,.12);
-  padding:38px 46px 48px;margin-bottom:32px;position:relative;
+  padding:26px 46px 30px;margin-bottom:32px;position:relative;
+  aspect-ratio:16 / 10;display:flex;flex-direction:column;justify-content:center;
   box-shadow:0 1px 0 rgba(255,255,255,.78) inset, 0 20px 44px -22px rgba(28,24,18,.22);
   scroll-margin-top:86px;
 }
@@ -252,9 +254,12 @@ body{
 .rh .ti{font:700 11px/1 var(--f-mono);letter-spacing:.28em;text-transform:uppercase}
 .rh .cn{font:600 12px/1 var(--f-sans);color:var(--ink-2)}
 .rh .en{margin-left:auto;font:500 9px/1 var(--f-mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.rh{margin-bottom:22px}
+#panels .rh{margin-bottom:18px}
+#panels .sec-intro{margin-bottom:16px}
 
 .sec-intro{
-  display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:end;margin-bottom:28px;
+  display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:end;margin-bottom:20px;
 }
 .sec-intro h2{font:700 clamp(24px,2.8vw,34px)/1.18 var(--f-sans);letter-spacing:-.02em}
 .sec-intro p{font:400 13px/1.9 var(--f-sans);color:var(--ink-2)}
@@ -420,7 +425,7 @@ body.grid-on .grid-ov{opacity:1}
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.19.2</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.19.3</span>
       </div>
     </a>
 
@@ -448,7 +453,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.19.2</b>
+        <b>CALIBRATED // v0.19.3</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -520,7 +525,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.19.2</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.19.3</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -653,7 +658,7 @@ body.grid-on .grid-ov{opacity:1}
 
     </div>
 
-    <p style="margin-top:16px;font:400 10px/1.9 var(--f-mono);letter-spacing:.04em;color:var(--mute)">REFERENCE — 官方母题对照 12 项（原 <code>pattern-board.html</code>）已并入视效页第 07 版面 → <a href="assets/starter/index.html#s07" style="color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none">印刷档案册 · §07 母题附录</a>（旧链接自动跳转）</p>
+    <p style="margin-top:10px;font:400 10px/1.9 var(--f-mono);letter-spacing:.04em;color:var(--mute)">REFERENCE — 官方母题对照 12 项（原 <code>pattern-board.html</code>）已并入视效页第 07 版面 → <a href="assets/starter/index.html#s07" style="color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none">印刷档案册 · §07 母题附录</a>（旧链接自动跳转）</p>
   </section>
 
   <!-- ══ 02: 10 OFFICIAL RHINE LAB SECTIONS ══ -->
@@ -776,7 +781,7 @@ body.grid-on .grid-ov{opacity:1}
 
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.19.2</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.19.3</span>
     </div>
   </section>
 
@@ -889,7 +894,8 @@ body.grid-on .grid-ov{opacity:1}
   (function fitPortal(){
     const apply = () => {
       const w = window.innerWidth, h = window.innerHeight;
-      const z = Math.max(0.62, Math.min(1, (w - 24) / 1380, (h - 56) / 800));
+      /* 设计基准：首屏 1440×900（16:10）+ 吸顶报头 ~70；小屏整页等比缩到一屏内 */
+      const z = Math.max(0.62, Math.min(1, (w - 24) / 1440, (h - 20) / 970));
       document.body.style.zoom = z.toFixed(4);
     };
     apply();

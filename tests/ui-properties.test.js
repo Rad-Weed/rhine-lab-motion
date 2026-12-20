@@ -44,14 +44,15 @@ const probeWarning = () => {
   const bb = w.querySelector('.bracket-bar');
   const cs = getComputedStyle(bb);
   const r = bb.getBoundingClientRect();
+  const z = parseFloat(document.querySelector('.page')?.style.zoom || '1') || 1;
   const bang = w.querySelector('.w-bang');
   const tri = w.querySelector('.tri');
   const txt = ['.word', '.w-msg', '.w-code'].map((s) => w.querySelector(s));
-  const rect = (el) => { const b = el.getBoundingClientRect(); return { l: b.left, r: b.right, w: b.width, h: b.height }; };
+  const rect = (el) => { const b = el.getBoundingClientRect(); return { l: b.left / z, r: b.right / z, w: b.width / z, h: b.height / z }; };
   const alpha = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return 0; const p = m[1].split(','); return p.length > 3 ? parseFloat(p[3]) : 1; };
   return {
     cls: w.className,
-    bar: { l: r.left, r: r.right, w: r.width, h: r.height, scrollW: bb.scrollWidth, clientW: bb.clientWidth },
+    bar: { l: r.left / z, r: r.right / z, w: r.width / z, h: r.height / z, scrollW: bb.scrollWidth, clientW: bb.clientWidth },
     parentW: w.clientWidth,
     bgAlpha: alpha(cs.backgroundColor),
     btAlpha: alpha(cs.borderTopColor),
@@ -60,7 +61,7 @@ const probeWarning = () => {
     whiteSpace: cs.whiteSpace,
     bang: { ...rect(bang), display: getComputedStyle(bang).display, opacity: parseFloat(getComputedStyle(bang).opacity) },
     tri: rect(tri),
-    txt: txt.map((el) => ({ opacity: parseFloat(getComputedStyle(el).opacity), display: getComputedStyle(el).display, w: el.getBoundingClientRect().width })),
+    txt: txt.map((el) => ({ opacity: parseFloat(getComputedStyle(el).opacity), display: getComputedStyle(el).display, w: el.getBoundingClientRect().width / z })),
   };
 };
 
@@ -129,7 +130,7 @@ const probeWarning = () => {
     for (let i = 0; i < 6; i++) {
       const vw = 900 + Math.floor(rnd() * 1200), vh = 620 + Math.floor(rnd() * 500);
       await p.setViewport({ width: vw, height: vh });
-      await p.evaluate(() => { const w = document.querySelector('[data-warning]'); w.classList.remove('on'); });
+      await p.evaluate(() => { scrollTo(0, 0); const w = document.querySelector('[data-warning]'); w.classList.remove('on'); });
       await sleep(750);
       const a = await p.evaluate(probeWarning);
       await p.evaluate(() => document.querySelector('[data-warning]').classList.add('on'));

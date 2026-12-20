@@ -200,3 +200,34 @@ assets/starter/index.html      组装后的零外链自包含成品
 关键类：`.spread` `.rh` `.g` `.c1-7` `.c1-12` `.t-cover` `.t-num` `.t-outline` `.plate` `.sticker` `.tape` `.stamp` `.redact` `.sidenote` `.footnote` `.figcap` `.tab` `.chart` `.cropmarks` `.reg` `.colorbar` `.fold` `.binding`。
 
 JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{animate})`、`barcode(canvas)`、`unseal()`、`scrollToEl(el,done)`（`rhinelab.js` 中对应 `rlSfx`、`rlScramble`、`rlOdometer`、`rlHalftone`）。
+
+## 13. 统一纸比 16:10 与屏幕适配（0.19.3）
+
+**规则**：同一站点里，每个页面都是「若干张同一尺寸比例的纸」。所有部分——版面/纸页/首屏——锁定 **16:10（1.6）**，不为内容单独撑高某一页。
+
+| 载体 | 设计尺寸 | 实现 |
+|---|---|---|
+| 视效页 8 版面（s00–s07） | 1180 × 738 | `.spread{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
+| 门户首屏 | 1440 × 900 | `.hero-scaffold{width:100%; aspect-ratio:16/10; min-height:600px}`（<960 宽时以 600 兜底） |
+| 门户纸页 ×4 | 1144 × 715 | `.sheet{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
+| 动效页纸页 ×20 | 1140 × 712.5 | `.section,.mark-wrap{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
+| 3D 档案册 | 视口本身 | canvas 全屏，无纸页 |
+
+**内容适配两条路**（不许改比例）：
+- 内容比纸页矮 → flex 垂直居中（`justify-content:center`），上下留白是设计的一部分；
+- 内容比纸页高 → 压缩内容（减小件高、字阶、间距），例如 §07 附录把 12 个小样压到 74px 高、描边大数 96px。
+
+**屏幕适配**（整页 `zoom`，宽/高双约束，clamp 0.62–1.0；`zoom` 作用点不同）：
+
+| 页面 | 作用点 | 公式 |
+|---|---|---|
+| 视效页 | `#doc.style.zoom` | `clamp(0.62, 1, min((w−40)/1240, (h−96)/760))` |
+| 门户 | `body.style.zoom` | `clamp(0.62, 1, min((w−24)/1440, (h−20)/970))`（970 = 首屏 900 + 报头 ~70） |
+| 动效页 | `.page.style.zoom` | `clamp(0.62, 1, min((w−24)/1200, (h−24)/865))`（865 = 单节 713 + 报头导航） |
+| 3D | — | 满视口 |
+
+**验收**：`tests/aspect-properties.test.js` —— 档案册 8 + 门户 5 + 动效 20 = 33 部分，全部 `rect.width/rect.height = 1.600±0.012`，`scrollHeight ≤ clientHeight+1`（不撑高、不溢出），4 组视口缩放下比例不漂移，且首屏/单页能整屏读完。
+
+**两个测试教训**（0.19.3 实测踩到）：
+1. `zoom` 下 `getBoundingClientRect()` 返回**物理像素**，`scrollWidth/clientWidth` 仍是布局像素 —— 断言先除以当前 `zoom`（ui-properties 的 `probeWarning` 已这样做）。
+2. 随机视口抽样前先把目标滚出视野（`scrollTo(0,0)`）—— 否则 IntersectionObserver 会在等待期间又把 `.on` 加回去，测到的是展开态。

@@ -1563,6 +1563,10 @@ body::before {
   padding: 40px 48px 54px;
   margin: 22px 0 0;
   position: relative;
+  aspect-ratio: 16 / 10;          /* 0.19.3 统一纸比：每节都是一张 16:10 纸页（1140×712.5） */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 20px 44px -18px rgba(38, 32, 20, 0.20);
 }
 .section::after, .mark-wrap::after {
@@ -1621,7 +1625,6 @@ body::before {
   .section, .mark-wrap { padding: 28px 20px 44px; }
   .folio { right: 20px; }
 }
-
 </style>
 <!--LAB-RETROFIT:END-->
 <script>
@@ -3647,9 +3650,23 @@ function rlActivate() {
   });
 
   rlTour();
+  rlFitPage();
 
   // Audio unlock on first gesture
   document.addEventListener("pointerdown", () => { try { rlAC().resume(); } catch (e) {} }, { once: true });
+}
+
+/* ── 视口适配：整页等比缩放（设计基准 1180 宽 × 单节 712.5 高 + 报头/导航） ── */
+function rlFitPage() {
+  const page = document.querySelector(".page");
+  if (!page || !("zoom" in page.style)) return;
+  const apply = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    const z = Math.max(0.62, Math.min(1, (w - 24) / 1200, (h - 24) / 865));
+    page.style.zoom = z.toFixed(4);
+  };
+  apply();
+  window.addEventListener("resize", apply);
 }
 
 document.addEventListener("DOMContentLoaded", rlActivate);
@@ -3699,7 +3716,7 @@ if (document.readyState !== "loading") rlActivate();
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.18";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.3";
       sec.appendChild(f);
     }
   });
@@ -3715,7 +3732,6 @@ if (document.readyState !== "loading") rlActivate();
     head.parentNode.insertBefore(n, head.nextSibling);
   }
 })();
-
 </script>
 <!--LAB-RETROFIT:END-->
 </body>

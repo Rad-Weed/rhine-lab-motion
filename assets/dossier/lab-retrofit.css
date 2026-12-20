@@ -66,6 +66,10 @@ body::before {
   padding: 40px 48px 54px;
   margin: 22px 0 0;
   position: relative;
+  aspect-ratio: 16 / 10;          /* 0.19.3 统一纸比：每节都是一张 16:10 纸页（1140×712.5） */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 20px 44px -18px rgba(38, 32, 20, 0.20);
 }
 .section::after, .mark-wrap::after {

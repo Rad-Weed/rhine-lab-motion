@@ -1,4 +1,4 @@
-/* rhine-lab-motion · 0.19.2 键盘翻页 + 门户等比适配
+/* rhine-lab-motion · 0.19.2/0.19.3 键盘翻页 + 门户等比适配
    三页（门户 / 视效页 / 动效页）：
    Space / ArrowDown / PageDown → 下一部分；ArrowUp / PageUp → 上一部分
    落位断言：目标顶部 = 期望锚点（误差 <= 3px），且 active 索引正确
@@ -97,9 +97,10 @@ function check(name, ok, detail) {
     const rows = [];
     for (const [w, h] of [[1440, 900], [1280, 760], [1080, 620], [1920, 1080]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
-      rows.push(await p.evaluate(() => ({ zoom: parseFloat(document.body.style.zoom || '1'), sw: document.documentElement.scrollWidth, iw: innerWidth, heroH: Math.round(document.querySelector('.hero-wrap').getBoundingClientRect().height) })));
+      rows.push(await p.evaluate(() => { const hero=document.querySelector('.hero-scaffold').getBoundingClientRect(); const mh=document.querySelector('.masthead').getBoundingClientRect(); return { zoom: parseFloat(document.body.style.zoom || '1'), sw: document.documentElement.scrollWidth, iw: innerWidth, heroH: Math.round(hero.height), heroBottom: Math.round(hero.top + hero.height + scrollY), mhH: Math.round(mh.height), vh: innerHeight }; }));
     }
-    check('portal: 小屏等比缩放（1280/1080 zoom<1，1440/1920 = 1）', rows[0].zoom === 1 && rows[1].zoom < 1 && rows[2].zoom < 1 && rows[3].zoom === 1, rows.map((r) => r.zoom).join(','));
+    check('portal: 首屏按 1440×900 等比适配（1920 满尺寸=1，小屏逐级缩小）', rows[3].zoom === 1 && rows[0].zoom <= 1 && rows[1].zoom < rows[0].zoom && rows[2].zoom < rows[1].zoom, rows.map((r) => r.zoom).join(','));
+    check('portal: 首屏 + 报头在 4 个视口内完整落在一屏', rows.every((r) => r.heroBottom <= r.vh + 1), rows.map((r) => Math.round(r.heroBottom) + '/' + r.vh).join(' ; '));
     check('portal: 各视口无横向溢出', rows.every((r) => r.sw <= r.iw + 1), rows.map((r) => r.sw + '/' + r.iw).join(' ; '));
     await p.close();
   }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RHINE LAB — ARCHIVE DOSSIER / 档案集成 第一卷</title>
-<meta name="description" content="莱茵生命风格印刷档案册 v0.19.2：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
+<meta name="description" content="莱茵生命风格印刷档案册 v0.19.3：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
 <style>
 __INLINE_CSS__
 </style>
@@ -241,6 +241,19 @@ __INLINE_CSS__
 .ap-fbar div:last-child{border-bottom:none}
 .ap-fbar div::before{content:"";width:6px;height:6px;border:1px solid #111;margin-right:6px;flex:none}
 .ap-fbar s{text-decoration:none;margin-left:auto;font:500 5px/1 var(--f-mono);color:#6d6a62;letter-spacing:.08em}
+/* ── §07 附录：统一纸比 16:10 下的紧凑排版（0.19.3） ── */
+#s07 .rh{margin-bottom:16px}
+#s07 .g .t-outline{font-size:96px;line-height:.8}
+#s07 .g .t-micro{font-size:8px;line-height:1.3}
+#s07 .anno-bar{margin-top:8px;padding-top:6px}
+#s07 .ap-matrix{margin:12px 0 0;gap:10px}
+#s07 .ap-mx{padding:8px 11px 7px}
+#s07 .ap-mx p{font-size:9.5px;line-height:1.65;margin-top:4px}
+#s07 .ap-grid{margin-top:12px;gap:10px 12px}
+#s07 .ap-s{height:74px}
+#s07 .ap-t figcaption{margin-top:4px;gap:1px}
+#s07 .ap-anno{margin-top:8px;line-height:1.6}
+
 @media (max-width:900px){.ap-grid{grid-template-columns:repeat(2,1fr)}.ap-matrix{grid-template-columns:1fr}}
 </style>
 <script>
@@ -721,11 +734,11 @@ setTimeout(function () {
 
   <!-- ══════════ 06 版权页 ══════════ -->
   <section class="spread" id="s06">
-    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.2</span></div>
+    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.3</span></div>
     <div class="colo" data-rev>
       <div>
         <h4>出版 / ISSUE</h4>
-        <p>RHINE LAB.LLC · v0.19.2<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
+        <p>RHINE LAB.LLC · v0.19.3<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
       </div>
       <div>
         <h4>印刷 / PRINT</h4>
@@ -761,12 +774,12 @@ setTimeout(function () {
     </div>
 
     <div class="disc" data-rev style="--d:180ms">
-      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.2 · 单文件自包含），与官方无隶属关系；
+      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.3 · 单文件自包含），与官方无隶属关系；
       页面中的实验编号、观测数值与结论均为虚构。21 路音效由 WebAudio 实时合成，未使用任何原片采样；
       字体优先使用系统字体，未分发任何商业字体文件。
     </div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:16px;flex-wrap:wrap">
-      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.2 · SINGLE-FILE SELF-CONTAINED</div>
+      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.3 · SINGLE-FILE SELF-CONTAINED</div>
       <canvas data-barcode="RL-X000-REV07" width="300" height="56" style="width:150px;height:auto"></canvas>
     </div>
     <div class="folio">P.42 — COLOPHON</div>
@@ -791,7 +804,7 @@ setTimeout(function () {
     <div class="ap-matrix" data-rev style="--d:120ms">
       <div class="ap-mx"><b>明日方舟官网</b><span class="ap-src">ak.hypergryph.com</span><p>黑场 <i class="sw" style="background:#0d0d0f"></i> + 唯一高亮青 <code>#18D1FF</code>；巨型裁切字、对角菱形线框、右功能轨、<code>00 // 05</code> 页码。</p></div>
       <div class="ap-mx"><b>泰拉记事社</b><span class="ap-src">comic.hypergryph.com/terra-historicus</span><p>冷纸 <i class="sw" style="background:#f7f7f7"></i> + 朱红 <code>#B0243B</code>；桌面透视纸、旋转印章、章节胶囊、唯一实心 CTA。</p></div>
-      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.2</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
+      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.3</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
     </div>
 
     <div class="ap-grid">
