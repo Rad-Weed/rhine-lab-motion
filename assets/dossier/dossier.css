@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 印刷档案系统
-   v0.19.3 · 母题：一册被投影到屏幕上的印刷档案
+   v0.19.4 · 母题：一册被投影到屏幕上的印刷档案
    纸是基底，墨是内容，屏幕只追加“时间”与“光”
    ══════════════════════════════════════════════════════════════════ */
 
@@ -65,7 +65,7 @@ body::before{
   font:700 14px/1 var(--f-disp);letter-spacing:.15em;
   display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none;
 }
-.logo-inf{width:20px;height:11px;display:block;flex:none}
+.logo-inf{width:28px;height:14px;display:block;flex:none}
 .mh-sub{
   font:500 7.5px/1.45 var(--f-mono);letter-spacing:.15em;color:var(--mute);
   border-left:1px solid var(--hair);padding-left:10px;white-space:nowrap;flex:none;

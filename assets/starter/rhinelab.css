@@ -107,8 +107,8 @@ body::before {
   gap: 10px;
 }
 .hud-logo-svg {
-  width: 30px;
-  height: 15px;
+  width: 32px;
+  height: 16px;
   color: var(--rl-ink);
   flex: none;
 }
@@ -877,10 +877,13 @@ body::before {
   font-size: 12px;
   margin-top: 12px;
 }
-.infinity { display: block; margin: 12px auto 0; max-width: 100%; height: auto; }
-.infinity path { fill: none; stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
-.infinity path.op-minus { stroke: var(--rl-orange); }
-.infinity path.loop { stroke-linecap: round; stroke-width: 8; }
+.infinity { display: block; margin: 12px auto 0; width: min(440px, 100%); max-width: 100%; height: auto; }
+.infinity path { fill: none; }
+.infinity > path { stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
+.infinity > path.op-minus { stroke: var(--rl-orange); }
+.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5; }
+.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5; }
 
 /* ── Registration Dot (aerospace orange signal) ── */
 .reg-dot { width: 14px; height: 14px; border: 1.5px solid var(--rl-mute); border-radius: 50%; display: inline-block; position: relative; }

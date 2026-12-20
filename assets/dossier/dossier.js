@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.19.3 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.19.4 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -663,14 +663,11 @@ function unseal() {
         scramble(el);
       });
     }, 160);
-    const inf1 = document.querySelector("[data-inf-1]");
-    const inf2 = document.querySelector("[data-inf-2]");
-    [inf1, inf2].forEach((c) => {
-      if (!c) return;
+    document.querySelectorAll(".cv-inf [data-inf-draw]").forEach((c, i) => {
       const len = c.getTotalLength();
       c.style.strokeDasharray = len;
       c.style.strokeDashoffset = len;
-      c.style.transition = "stroke-dashoffset 1.5s cubic-bezier(.33,1,.68,1)";
+      c.style.transition = `stroke-dashoffset 1.5s cubic-bezier(.33,1,.68,1) ${i * 140}ms`;
       requestAnimationFrame(() => requestAnimationFrame(() => (c.style.strokeDashoffset = 0)));
     });
   }, 300);
@@ -878,7 +875,7 @@ function settleAllImmediate() {
   document.querySelectorAll("[data-ode]").forEach((el) => {
     ode(el, +el.dataset.ode, +(el.dataset.dec || 0), 0);
   });
-  document.querySelectorAll("[data-inf-1],[data-inf-2]").forEach((c) => {
+  document.querySelectorAll(".cv-inf [data-inf-draw]").forEach((c) => {
     c.style.transition = "none";
     c.style.strokeDasharray = "";
     c.style.strokeDashoffset = "0";

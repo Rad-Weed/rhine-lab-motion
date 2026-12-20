@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.3</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.4</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -120,7 +120,7 @@ body{
 .hero-scaffold{
   max-width:1440px;margin:0 auto;position:relative;z-index:2;
   display:grid;grid-template-columns:1fr 240px;
-  width:100%;aspect-ratio:16 / 10;  /* 0.19.3 统一纸比：首屏与下方纸页同为 16:10 */
+  width:100%;aspect-ratio:16 / 9;  /* 0.19.4 统一纸比：首屏与下方纸页同为 16:9（少留白、字更大） */
   min-height:600px;
 }
 .hero-main{
@@ -233,7 +233,7 @@ body{
 .sheet{
   background:var(--sheet);border:1px solid rgba(20,21,23,.12);
   padding:26px 46px 30px;margin-bottom:32px;position:relative;
-  aspect-ratio:16 / 10;display:flex;flex-direction:column;justify-content:center;
+  aspect-ratio:16 / 9;display:flex;flex-direction:column;justify-content:center;
   box-shadow:0 1px 0 rgba(255,255,255,.78) inset, 0 20px 44px -22px rgba(28,24,18,.22);
   scroll-margin-top:86px;
 }
@@ -286,18 +286,19 @@ body{
 .p-card-head .id{color:var(--orange)}
 .p-card-head .tag{color:var(--mute)}
 .p-card-thumb{
-  height:186px;border-bottom:1px solid var(--hair-2);background:var(--sheet);
+  height:150px;border-bottom:1px solid var(--hair-2);background:var(--sheet);
   position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
 }
 .p-card-thumb.dark{background:var(--dark-2)}
 .p-card-thumb svg{width:100%;height:100%;display:block}
-.p-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.p-card-thumb .inf-dotted .inf-loop{stroke-dasharray:1.6 2.4;stroke-linecap:butt}
+.p-card-body{padding:16px 22px 18px;display:flex;flex-direction:column;flex:1}
 .p-card-body h3{font:700 20px/1.25 var(--f-sans);letter-spacing:-.01em}
 .p-card-body .sub-en{font:600 9.5px/1.4 var(--f-mono);letter-spacing:.2em;color:var(--mute);margin-top:5px;text-transform:uppercase}
-.p-card-body p{font:400 12.5px/1.88 var(--f-sans);color:var(--ink-2);margin-top:12px}
+.p-card-body p{font:400 12.5px/1.72 var(--f-sans);color:var(--ink-2);margin-top:9px}
 .p-card-foot{
-  margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border-top:1px solid var(--hair-2);margin-top:18px;
+  margin-top:auto;padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid var(--hair-2);margin-top:12px;
 }
 .p-card-foot .specs{font:500 8.5px/1.4 var(--f-mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
 .p-card-foot .go{
@@ -419,13 +420,15 @@ body.grid-on .grid-ov{opacity:1}
   <div class="mh-in">
     <a class="brand" href="#top">
       <svg viewBox="0 0 68 32" aria-hidden="true">
-        <path d="M 10 16 C 10 5, 29 5, 34 16 C 39 27, 58 27, 58 16 C 58 5, 39 5, 34 16 C 29 27, 10 27, 10 16 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <circle cx="20" cy="16" r="3" fill="#e9521c"/>
-        <circle cx="48" cy="16" r="3" fill="currentColor"/>
+        <g data-rl-inf="1" fill="none" transform="translate(6.4 2.2) scale(0.46)" color="currentColor">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+        </g>
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.19.3</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.19.4</span>
       </div>
     </a>
 
@@ -453,7 +456,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.19.3</b>
+        <b>CALIBRATED // v0.19.4</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -472,7 +475,7 @@ body.grid-on .grid-ov{opacity:1}
             <line x1="46" y1="8" x2="46" y2="84"/>
             <line x1="154" y1="22" x2="154" y2="70"/>
             <line x1="256" y1="16" x2="256" y2="76"/>
-            <line x1="382" y1="4" x2="382" y2="88"/>
+            <line x1="379" y1="4" x2="379" y2="88"/>
           </g>
           <!-- + -->
           <g stroke="#f4f1ea" stroke-width="7" stroke-linecap="square">
@@ -486,11 +489,11 @@ body.grid-on .grid-ov{opacity:1}
             <line x1="234" y1="36" x2="278" y2="36"/>
             <line x1="234" y1="56" x2="278" y2="56"/>
           </g>
-          <!-- ∞ dual-spindle cassette reel -->
-          <g fill="none">
-            <path d="M 326 46 C 326 16, 370 16, 382 46 C 394 76, 438 76, 438 46 C 438 16, 394 16, 382 46 C 370 76, 326 76, 326 46 Z" stroke="#f4f1ea" stroke-width="6.5"/>
-            <circle cx="350" cy="46" r="6.5" stroke="#e9521c" stroke-width="2"/>
-            <circle cx="414" cy="46" r="6.5" stroke="rgba(244,241,234,0.5)" stroke-width="2"/>
+          <!-- ∞ canonical mark: equal loops + (+) left / (−) orange right -->
+          <g data-rl-inf="1" fill="none" transform="translate(313 13) scale(1.1)" color="#f4f1ea">
+            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
           </g>
         </svg>
 
@@ -525,7 +528,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.19.3</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.19.4</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -576,7 +579,16 @@ body.grid-on .grid-ov{opacity:1}
             <rect x="40" y="124" width="84" height="4" fill="rgba(20,21,23,.18)"/>
             <rect x="40" y="144" width="50" height="8" fill="#e9521c"/>
             <rect x="218" y="16" width="174" height="154" fill="#141517"/>
-            <text x="234" y="94" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="38" fill="#f4f1ea">＋<tspan fill="#e9521c">−</tspan>＝∞</text>
+            <g fill="none" stroke-linecap="square">
+              <path d="M246 78V102M234 90H258" stroke="#f4f1ea" stroke-width="4.5"/>
+              <path d="M266 90H286" stroke="#e9521c" stroke-width="4.5"/>
+              <path d="M294 84H310M294 96H310" stroke="#f4f1ea" stroke-width="4.2"/>
+            </g>
+            <g data-rl-inf="1" fill="none" transform="translate(305 72.6) scale(0.58)" color="#f4f1ea">
+              <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+            </g>
             <circle cx="358" cy="44" r="14" fill="none" stroke="#e9521c" stroke-width="1.4" stroke-dasharray="3 2"/>
             <rect x="234" y="128" width="142" height="1" fill="rgba(244,241,234,.28)"/>
           </svg>
@@ -634,13 +646,11 @@ body.grid-on .grid-ov{opacity:1}
         </div>
         <div class="p-card-thumb">
           <svg viewBox="0 0 420 186" aria-hidden="true">
-            <path d="M 110 93 C 110 42, 185 42, 210 93 C 235 144, 310 144, 310 93 C 310 42, 235 42, 210 93 C 185 144, 110 144, 110 93 Z"
-              fill="none" stroke="#141517" stroke-width="26" stroke-dasharray="2 3.5" opacity=".78"/>
-            <path d="M 110 93 C 110 42, 185 42, 210 93 C 235 144, 310 144, 310 93 C 310 42, 235 42, 210 93 C 185 144, 110 144, 110 93 Z"
-              fill="none" stroke="#f6f4ee" stroke-width="20" stroke-dasharray="1.8 4.2"/>
-            <line x1="138" y1="81" x2="138" y2="105" stroke="#141517" stroke-width="5"/>
-            <line x1="126" y1="93" x2="150" y2="93" stroke="#141517" stroke-width="5"/>
-            <line x1="270" y1="93" x2="294" y2="93" stroke="#e9521c" stroke-width="5"/>
+            <g data-rl-inf="1" fill="none" transform="translate(100 39) scale(1.8)" color="#141517" class="inf-dotted">
+              <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+            </g>
             <rect x="24" y="20" width="54" height="36" fill="#fff" stroke="#141517" stroke-width="1" transform="rotate(-8 51 38)"/>
             <rect x="30" y="26" width="16" height="4" fill="#e9521c" transform="rotate(-8 51 38)"/>
           </svg>
@@ -781,7 +791,7 @@ body.grid-on .grid-ov{opacity:1}
 
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.19.3</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.19.4</span>
     </div>
   </section>
 
@@ -895,7 +905,7 @@ body.grid-on .grid-ov{opacity:1}
     const apply = () => {
       const w = window.innerWidth, h = window.innerHeight;
       /* 设计基准：首屏 1440×900（16:10）+ 吸顶报头 ~70；小屏整页等比缩到一屏内 */
-      const z = Math.max(0.62, Math.min(1, (w - 24) / 1440, (h - 20) / 970));
+      const z = Math.max(0.62, Math.min(1, (w - 24) / 1416, (h - 20) / 880));
       document.body.style.zoom = z.toFixed(4);
     };
     apply();

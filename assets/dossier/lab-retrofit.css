@@ -63,10 +63,10 @@ body::before {
 .section, .mark-wrap {
   background: var(--rl-card);
   border: 1px solid rgba(20, 21, 23, 0.11);
-  padding: 40px 48px 54px;
+  padding: 34px 48px 42px;
   margin: 22px 0 0;
   position: relative;
-  aspect-ratio: 16 / 10;          /* 0.19.3 统一纸比：每节都是一张 16:10 纸页（1140×712.5） */
+  aspect-ratio: 2 / 1;            /* 0.19.4 统一纸比：每节一张 2:1 纸页（1140×570），减少留白、字号回到设计尺寸 */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -128,3 +128,7 @@ body::before {
   .section, .mark-wrap { padding: 28px 20px 44px; }
   .folio { right: 20px; }
 }
+
+/* 0.19.4 — 2:1 纸页下音效馆紧凑化（17 项 6 列 × 3 行，不撑高纸页） */
+.sfx-grid { gap: 8px; }
+.sfx { padding: 10px 12px 9px; }

@@ -201,33 +201,47 @@ assets/starter/index.html      组装后的零外链自包含成品
 
 JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{animate})`、`barcode(canvas)`、`unseal()`、`scrollToEl(el,done)`（`rhinelab.js` 中对应 `rlSfx`、`rlScramble`、`rlOdometer`、`rlHalftone`）。
 
-## 13. 统一纸比 16:10 与屏幕适配（0.19.3）
 
-**规则**：同一站点里，每个页面都是「若干张同一尺寸比例的纸」。所有部分——版面/纸页/首屏——锁定 **16:10（1.6）**，不为内容单独撑高某一页。
+## 13. 每页统一纸比 + 屏幕适配（0.19.4 修订）
 
-| 载体 | 设计尺寸 | 实现 |
-|---|---|---|
-| 视效页 8 版面（s00–s07） | 1180 × 738 | `.spread{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
-| 门户首屏 | 1440 × 900 | `.hero-scaffold{width:100%; aspect-ratio:16/10; min-height:600px}`（<960 宽时以 600 兜底） |
-| 门户纸页 ×4 | 1144 × 715 | `.sheet{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
-| 动效页纸页 ×20 | 1140 × 712.5 | `.section,.mark-wrap{aspect-ratio:16/10; display:flex; flex-direction:column; justify-content:center}` |
-| 3D 档案册 | 视口本身 | canvas 全屏，无纸页 |
+0.19.3 曾全站锁 16:10，结果动效页 20 节（内容高 150–516）被放进 713 高的纸页 —— 大面积空白、字号被迫缩小。0.19.4 改为：**同页所有部分同一纸比，纸比按该页内容密度选**；跨页允许不同。
 
-**内容适配两条路**（不许改比例）：
-- 内容比纸页矮 → flex 垂直居中（`justify-content:center`），上下留白是设计的一部分；
-- 内容比纸页高 → 压缩内容（减小件高、字阶、间距），例如 §07 附录把 12 个小样压到 74px 高、描边大数 96px。
+| 页面 | 纸比 | 设计尺寸 | 备注 |
+|---|---|---|---|
+| 视效页 8 版面 | 16:10 | 1180 × 738 | 与封面原始比例一致，保留 |
+| 门户首屏 + 4 纸页 | 16:9 | 首屏 1440 × 810 / 纸页 1144 × 643 | 1440×900 下 zoom=1，字号回到设计值；留白约少 10% |
+| 动效页 20 节 | 2:1 | 1140 × 570 | 留白显著减少；1280×760 下 zoom=1；音效馆 6 列×3 行 + 内边距 10/12/9 收紧后不溢出 |
+| 3D 档案册 | — | 全视口 canvas | — |
 
-**屏幕适配**（整页 `zoom`，宽/高双约束，clamp 0.62–1.0；`zoom` 作用点不同）：
+- 同页所有部分 `ratio` 相同（±0.012）；内容短 → `justify-content:center`；内容长 → 压内容不撑高（§07 小样 74px）。
+- 适配（整页 zoom，clamp 0.62–1.0）：
 
 | 页面 | 作用点 | 公式 |
 |---|---|---|
-| 视效页 | `#doc.style.zoom` | `clamp(0.62, 1, min((w−40)/1240, (h−96)/760))` |
-| 门户 | `body.style.zoom` | `clamp(0.62, 1, min((w−24)/1440, (h−20)/970))`（970 = 首屏 900 + 报头 ~70） |
-| 动效页 | `.page.style.zoom` | `clamp(0.62, 1, min((w−24)/1200, (h−24)/865))`（865 = 单节 713 + 报头导航） |
-| 3D | — | 满视口 |
+| 视效页 | `#doc.style.zoom` | `clamp(0.62, 1, min((w-40)/1240, (h-96)/760))` |
+| 门户 | `body.style.zoom` | `clamp(0.62, 1, min((w-24)/1416, (h-20)/880))`（880 = 首屏 810 + 报头 70） |
+| 动效页 | `.page.style.zoom` | `clamp(0.62, 1, min((w-24)/1200, (h-24)/725))`（725 = 纸页 570 + 报头导航 155） |
 
-**验收**：`tests/aspect-properties.test.js` —— 档案册 8 + 门户 5 + 动效 20 = 33 部分，全部 `rect.width/rect.height = 1.600±0.012`，`scrollHeight ≤ clientHeight+1`（不撑高、不溢出），4 组视口缩放下比例不漂移，且首屏/单页能整屏读完。
+**验收**：`tests/aspect-properties.test.js` —— 视效 8×1.6 / 门户 5×1.778 / 动效 20×2.0；无溢出；1280 与 1080 视口缩放后比例不漂移且单页可读完。
+**教训**：zoom 后 `getBoundingClientRect` 是物理像素、`clientWidth/scrollHeight` 是布局像素；随机视口抽样前先 `scrollTo(0,0)` 防 IntersectionObserver 重新展开。
 
-**两个测试教训**（0.19.3 实测踩到）：
-1. `zoom` 下 `getBoundingClientRect()` 返回**物理像素**，`scrollWidth/clientWidth` 仍是布局像素 —— 断言先除以当前 `zoom`（ui-properties 的 `probeWarning` 已这样做）。
-2. 随机视口抽样前先把目标滚出视野（`scrollTo(0,0)`）—— 否则 IntersectionObserver 会在等待期间又把 `.on` 加回去，测到的是展开态。
+## 14. ∞ 徽记唯一规范（0.19.4）
+
+全站只允许一种图形 ∞（canonical mark），viewBox `0 0 120 60`：
+
+- 环（双等圆环，交叉于 60,30）：`M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z`（以文件为准），stroke-width 6，linejoin round
+- 左环内 `+`：`M35 20V40M25 30H45`，stroke-width 5，currentColor
+- 右环内 `−`：`M75 30H95`，stroke-width 5，`#e9521c`
+
+```html
+<g data-rl-inf="1" fill="none" transform="…" color="…">
+  <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+  <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+  <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+</g>
+```
+
+- 缩放/定位只许改 `transform`，`d` 与 stroke-width 不动；颜色用 `color/currentColor`（− 固定橙）。
+- 16 处落位：门户 4（品牌 / 首屏 / 两张卡片缩略图）、视效页 5（报头 logo / 拆封印章 / 封面小锁排 / 封面右图 / §05 海报）、动效页 6（HUD logo / 终端开场 / s-type 徽记 / s-tile 章板 / s-mark / s-archive 卡片徽章）、3D 1（HUD 左上角）；3D 纸面纹理由 `drawInfMark()` 用同一坐标绘制。
+- 禁止：两枚独立圆 / 椭圆当 ∞、环内放 O 形圆点、用 unicode 文字 ∞ 当图形图标（按钮/导航里的文字 ∞ 可保留）、同站多种画法。
+- 断言：`tests/infinity-mark.test.js` 14 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。

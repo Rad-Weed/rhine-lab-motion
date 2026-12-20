@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RHINE LAB — ARCHIVE DOSSIER / 档案集成 第一卷</title>
-<meta name="description" content="莱茵生命风格印刷档案册 v0.19.3：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
+<meta name="description" content="莱茵生命风格印刷档案册 v0.19.4：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
 <style>
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 印刷档案系统
-   v0.19.3 · 母题：一册被投影到屏幕上的印刷档案
+   v0.19.4 · 母题：一册被投影到屏幕上的印刷档案
    纸是基底，墨是内容，屏幕只追加“时间”与“光”
    ══════════════════════════════════════════════════════════════════ */
 
@@ -73,7 +73,7 @@ body::before{
   font:700 14px/1 var(--f-disp);letter-spacing:.15em;
   display:flex;align-items:center;gap:6px;white-space:nowrap;flex:none;
 }
-.logo-inf{width:20px;height:11px;display:block;flex:none}
+.logo-inf{width:28px;height:14px;display:block;flex:none}
 .mh-sub{
   font:500 7.5px/1.45 var(--f-mono);letter-spacing:.15em;color:var(--mute);
   border-left:1px solid var(--hair);padding-left:10px;white-space:nowrap;flex:none;
@@ -530,12 +530,11 @@ body.grid-on .grid-overlay{opacity:1}
 .cv-rule{height:1px;background:var(--ink);margin:18px 0 13px}
 .cv-lockup{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .cv-lockup span{font:600 10px/1 var(--f-mono);letter-spacing:.26em;text-transform:uppercase}
-.cv-synergy-mini{width:104px;height:18px;display:block;flex:none}
+.cv-synergy-mini{width:112px;height:auto;display:block;flex:none}
 .cv-cn{max-width:31em;margin-top:16px}
 .cv-right{position:relative;padding-top:4px;padding-bottom:74px}
 .cv-inf{width:100%;height:auto;display:block;margin-bottom:14px}
-.cv-inf circle{fill:none;stroke:var(--ink);stroke-width:2.3;opacity:.92}
-.cv-inf .ghost{stroke:var(--accent);stroke-width:1;opacity:.48}
+.cv-inf .ghost{fill:none;stroke:var(--accent);stroke-width:1;opacity:.48;stroke-dasharray:3 4}
 .meta-rows{border-top:1px solid var(--ink)}
 .meta-rows div{display:flex;justify-content:space-between;gap:10px;padding:6.5px 0;border-bottom:1px solid var(--hair-2)}
 .meta-rows dt{font:500 8.5px/1.6 var(--f-mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
@@ -789,12 +788,13 @@ setTimeout(function () {
     <button class="seal" id="seal" aria-label="拆封档案">
       <span class="seal-top">RHINE LAB ARCHIVE</span>
       <svg class="seal-svg" viewBox="0 0 88 40" aria-hidden="true">
-        <circle cx="29" cy="20" r="14" fill="none" stroke="#b0243b" stroke-width="3.2"/>
-        <circle cx="59" cy="20" r="14" fill="none" stroke="#b0243b" stroke-width="3.2"/>
-        <circle cx="29" cy="20" r="4.5" fill="none" stroke="#141517" stroke-width="1.2"/>
-        <circle cx="59" cy="20" r="4.5" fill="none" stroke="#141517" stroke-width="1.2"/>
-        <line x1="6" y1="20" x2="15" y2="20" stroke="#141517" stroke-width="1"/>
-        <line x1="73" y1="20" x2="82" y2="20" stroke="#141517" stroke-width="1"/>
+        <g data-rl-inf="1" fill="none" transform="translate(11 3.5) scale(0.55)" color="#b0243b">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+        </g>
+        <line x1="6" y1="20" x2="14" y2="20" stroke="#141517" stroke-width="1"/>
+        <line x1="74" y1="20" x2="82" y2="20" stroke="#141517" stroke-width="1"/>
       </svg>
       <span class="un">UNSEAL // 拆封档案</span>
       <span class="sub">X-001 · C-023 // REV. 07</span>
@@ -814,9 +814,12 @@ setTimeout(function () {
   <div class="inner">
     <div class="logo">
       <span>RHINE LAB</span>
-      <svg class="logo-inf" viewBox="0 0 38 20" aria-hidden="true">
-        <circle cx="12" cy="10" r="7.2" fill="none" stroke="#e9521c" stroke-width="2.1"/>
-        <circle cx="26" cy="10" r="7.2" fill="none" stroke="#e9521c" stroke-width="2.1"/>
+      <svg class="logo-inf" viewBox="0 0 120 60" aria-hidden="true">
+        <g data-rl-inf="1" fill="none" transform="translate(0 0)" color="currentColor">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+        </g>
       </svg>
     </div>
     <div class="mh-sub"><span data-scramble data-seed="1">SYNTHESIZE INFORMATION</span><br><span data-scramble data-seed="2">ANALYSIS OS</span></div>
@@ -861,12 +864,15 @@ setTimeout(function () {
         <div class="cv-lockup" data-rev style="--d:230ms">
           <span data-scramble data-seed="3">SYNTHESIZE INFORMATION</span>
           <span data-scramble data-seed="4">ANALYSIS OS</span>
-          <svg class="cv-synergy-mini" viewBox="0 0 110 20" aria-label="加知识减边界等于无限">
-            <path d="M9 4v12M3 10h12" stroke="#141517" stroke-width="2.1"/>
-            <line x1="27" y1="10" x2="39" y2="10" stroke="#e9521c" stroke-width="2.3"/>
-            <path d="M51 7.2h12M51 12.8h12" stroke="#141517" stroke-width="2.1"/>
-            <circle cx="83" cy="10" r="6.2" fill="none" stroke="#e9521c" stroke-width="2"/>
-            <circle cx="95" cy="10" r="6.2" fill="none" stroke="#e9521c" stroke-width="2"/>
+          <svg class="cv-synergy-mini" viewBox="0 0 120 24" aria-label="加知识减边界等于无限">
+            <path d="M8 5V19M1 12H15" fill="none" stroke="#141517" stroke-width="2.2"/>
+            <line x1="23" y1="12" x2="37" y2="12" stroke="#e9521c" stroke-width="2.2"/>
+            <path d="M45 8.5H59M45 15.5H59" fill="none" stroke="#141517" stroke-width="2"/>
+            <g data-rl-inf="1" fill="none" transform="translate(75.4 1.2) scale(0.36)" color="#141517">
+              <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+            </g>
           </svg>
         </div>
         <p class="t-lead cv-cn" data-rev style="--d:300ms">
@@ -892,10 +898,13 @@ setTimeout(function () {
         <svg class="cv-inf" viewBox="0 0 220 112" aria-hidden="true">
           <line x1="12" y1="56" x2="208" y2="56" stroke="rgba(20,21,23,.14)" stroke-width="1"/>
           <line x1="110" y1="10" x2="110" y2="102" stroke="rgba(20,21,23,.14)" stroke-width="1"/>
-          <circle class="ghost" cx="82" cy="56" r="31"></circle>
-          <circle class="ghost" cx="138" cy="56" r="31"></circle>
-          <circle cx="82" cy="56" r="31" data-inf-1></circle>
-          <circle cx="138" cy="56" r="31" data-inf-2></circle>
+          <circle class="ghost" cx="74" cy="56" r="40"></circle>
+          <circle class="ghost" cx="146" cy="56" r="40"></circle>
+          <g data-rl-inf="1" fill="none" transform="translate(23 12.5) scale(1.45)" color="#141517">
+            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round" data-inf-draw/>
+            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5" data-inf-draw/>
+            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5" data-inf-draw/>
+          </g>
         </svg>
         <dl class="meta-rows">
           <div><dt>CAT. NO.</dt><dd>RL-X000</dd></div>
@@ -1167,8 +1176,8 @@ setTimeout(function () {
           <line x1="108" y1="10" x2="108" y2="230"/>
           <line x1="292" y1="10" x2="292" y2="230"/>
           <line x1="478" y1="10" x2="478" y2="230"/>
-          <circle cx="718" cy="120" r="82" stroke-dasharray="3 5"/>
-          <circle cx="826" cy="120" r="82" stroke-dasharray="3 5"/>
+          <circle cx="722" cy="120" r="58" stroke-dasharray="3 5"/>
+          <circle cx="822" cy="120" r="58" stroke-dasharray="3 5"/>
           <line x1="620" y1="62" x2="924" y2="62"/>
           <line x1="620" y1="178" x2="924" y2="178"/>
         </g>
@@ -1199,17 +1208,11 @@ setTimeout(function () {
           <rect x="422" y="130" width="112" height="22"/>
         </g>
 
-        <!-- 4. ∞ (Dual-Spindle Magnetic Reel) -->
-        <g fill="none">
-          <circle cx="718" cy="120" r="54" stroke="#f4f1ea" stroke-width="21"/>
-          <circle cx="826" cy="120" r="54" stroke="#f4f1ea" stroke-width="21"/>
-          <!-- 内圈磁带轴心与精密辐条 -->
-          <circle cx="718" cy="120" r="20" stroke="#e9521c" stroke-width="1.6"/>
-          <circle cx="826" cy="120" r="20" stroke="#e9521c" stroke-width="1.6"/>
-          <circle cx="718" cy="120" r="5" fill="#f4f1ea"/>
-          <circle cx="826" cy="120" r="5" fill="#f4f1ea"/>
-          <line x1="718" y1="88" x2="718" y2="152" stroke="rgba(244,241,234,0.45)" stroke-width="1"/>
-          <line x1="826" y1="88" x2="826" y2="152" stroke="rgba(244,241,234,0.45)" stroke-width="1"/>
+        <!-- 4. ∞ (Canonical mark: equal loops + (+) left / (−) orange right) -->
+        <g data-rl-inf="1" fill="none" transform="translate(652 60) scale(2)" color="#f4f1ea">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
         </g>
       </svg>
     </div>
@@ -1229,11 +1232,11 @@ setTimeout(function () {
 
   <!-- ══════════ 06 版权页 ══════════ -->
   <section class="spread" id="s06">
-    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.3</span></div>
+    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.4</span></div>
     <div class="colo" data-rev>
       <div>
         <h4>出版 / ISSUE</h4>
-        <p>RHINE LAB.LLC · v0.19.3<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
+        <p>RHINE LAB.LLC · v0.19.4<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
       </div>
       <div>
         <h4>印刷 / PRINT</h4>
@@ -1269,12 +1272,12 @@ setTimeout(function () {
     </div>
 
     <div class="disc" data-rev style="--d:180ms">
-      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.3 · 单文件自包含），与官方无隶属关系；
+      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.4 · 单文件自包含），与官方无隶属关系；
       页面中的实验编号、观测数值与结论均为虚构。21 路音效由 WebAudio 实时合成，未使用任何原片采样；
       字体优先使用系统字体，未分发任何商业字体文件。
     </div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:16px;flex-wrap:wrap">
-      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.3 · SINGLE-FILE SELF-CONTAINED</div>
+      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.4 · SINGLE-FILE SELF-CONTAINED</div>
       <canvas data-barcode="RL-X000-REV07" width="300" height="56" style="width:150px;height:auto"></canvas>
     </div>
     <div class="folio">P.42 — COLOPHON</div>
@@ -1299,7 +1302,7 @@ setTimeout(function () {
     <div class="ap-matrix" data-rev style="--d:120ms">
       <div class="ap-mx"><b>明日方舟官网</b><span class="ap-src">ak.hypergryph.com</span><p>黑场 <i class="sw" style="background:#0d0d0f"></i> + 唯一高亮青 <code>#18D1FF</code>；巨型裁切字、对角菱形线框、右功能轨、<code>00 // 05</code> 页码。</p></div>
       <div class="ap-mx"><b>泰拉记事社</b><span class="ap-src">comic.hypergryph.com/terra-historicus</span><p>冷纸 <i class="sw" style="background:#f7f7f7"></i> + 朱红 <code>#B0243B</code>；桌面透视纸、旋转印章、章节胶囊、唯一实心 CTA。</p></div>
-      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.3</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
+      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.4</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
     </div>
 
     <div class="ap-grid">
@@ -1369,7 +1372,7 @@ setTimeout(function () {
 <script>
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.19.3 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.19.4 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -2032,14 +2035,11 @@ function unseal() {
         scramble(el);
       });
     }, 160);
-    const inf1 = document.querySelector("[data-inf-1]");
-    const inf2 = document.querySelector("[data-inf-2]");
-    [inf1, inf2].forEach((c) => {
-      if (!c) return;
+    document.querySelectorAll(".cv-inf [data-inf-draw]").forEach((c, i) => {
       const len = c.getTotalLength();
       c.style.strokeDasharray = len;
       c.style.strokeDashoffset = len;
-      c.style.transition = "stroke-dashoffset 1.5s cubic-bezier(.33,1,.68,1)";
+      c.style.transition = `stroke-dashoffset 1.5s cubic-bezier(.33,1,.68,1) ${i * 140}ms`;
       requestAnimationFrame(() => requestAnimationFrame(() => (c.style.strokeDashoffset = 0)));
     });
   }, 300);
@@ -2247,7 +2247,7 @@ function settleAllImmediate() {
   document.querySelectorAll("[data-ode]").forEach((el) => {
     ode(el, +el.dataset.ode, +(el.dataset.dec || 0), 0);
   });
-  document.querySelectorAll("[data-inf-1],[data-inf-2]").forEach((c) => {
+  document.querySelectorAll(".cv-inf [data-inf-draw]").forEach((c) => {
     c.style.transition = "none";
     c.style.strokeDasharray = "";
     c.style.strokeDashoffset = "0";

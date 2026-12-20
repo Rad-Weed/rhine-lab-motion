@@ -53,7 +53,7 @@ body{
 .hud-top{left:24px;top:22px;padding:10px 14px 9px;min-width:308px;max-width:44vw}
 .hud-top .mark{display:flex;align-items:center;gap:10px}
 .hud-top .mark b{font:700 14px/1 var(--disp);letter-spacing:.2em;color:var(--ink)}
-.hud-top .inf-svg{display:block;width:32px;height:14px;flex:none}
+.hud-top .inf-svg{display:block;width:32px;height:16px;flex:none}
 .hud-top .tag{
   margin-left:auto;font:600 8px/1 var(--mono);letter-spacing:.16em;
   color:var(--inv);background:var(--ink);padding:3px 6px;
@@ -259,13 +259,12 @@ body{
 <header class="hud hud-badge hud-top">
   <div class="mark">
     <b>RHINE LAB</b>
-    <svg class="inf-svg" viewBox="0 0 38 18" fill="none" aria-hidden="true">
-      <circle cx="9.5" cy="9" r="6.2" stroke="#141517" stroke-width="2.1"/>
-      <circle cx="9.5" cy="9" r="2.1" fill="#141517"/>
-      <circle cx="28.5" cy="9" r="6.2" stroke="#e9521c" stroke-width="2.1"/>
-      <circle cx="28.5" cy="9" r="2.1" fill="#e9521c"/>
-      <line x1="9.5" y1="2.8" x2="28.5" y2="15.2" stroke="#141517" stroke-width="1.6"/>
-      <line x1="9.5" y1="15.2" x2="28.5" y2="2.8" stroke="#141517" stroke-width="1.6"/>
+    <svg class="inf-svg" viewBox="0 0 120 60" fill="none" aria-hidden="true">
+      <g data-rl-inf="1" fill="none" color="#141517">
+        <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+        <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+        <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+      </g>
     </svg>
     <span class="tag">RL-00 // ∞</span>
   </div>
@@ -627,6 +626,35 @@ function makeData(n) {
 }
 
 /* ── 抽出单页高精度贴图 ───────────────────────────────────── */
+/* 统一 ∞ 徽记绘制：与全站 SVG canonical 同几何（双等圆环 + 左 + 右 −），s=1 时为 120×60 坐标 */
+function drawInfMark(c, cx, cy, s, ink, accent) {
+  c.save();
+  c.translate(cx, cy);
+  c.scale(s, s);
+  c.lineJoin = "round";
+  c.lineCap = "butt";
+  c.strokeStyle = ink;
+  c.lineWidth = 6;
+  c.beginPath();
+  c.moveTo(-50, 0);
+  c.bezierCurveTo(-50, -26, -12, -26, 0, 0);
+  c.bezierCurveTo(12, 26, 50, 26, 50, 0);
+  c.bezierCurveTo(50, -26, 12, -26, 0, 0);
+  c.bezierCurveTo(-12, 26, -50, 26, -50, 0);
+  c.closePath();
+  c.stroke();
+  c.lineWidth = 5;
+  c.beginPath();
+  c.moveTo(-25, -10); c.lineTo(-25, 10);
+  c.moveTo(-35, 0); c.lineTo(-15, 0);
+  c.stroke();
+  c.strokeStyle = accent;
+  c.beginPath();
+  c.moveTo(15, 0); c.lineTo(35, 0);
+  c.stroke();
+  c.restore();
+}
+
 function sheetTexture(d, seed) {
   const W = 480, H = 330, SC = 2;
   const c = document.createElement("canvas");
@@ -707,16 +735,8 @@ function sheetTexture(d, seed) {
     bi++;
   }
 
-  // Bespoke dual-spool ∞ mark
-  x.strokeStyle = "#141517"; x.lineWidth = 3.2;
-  x.beginPath(); x.arc(W - 92, 224, 17, 0, Math.PI * 2); x.stroke();
-  x.strokeStyle = "#e9521c";
-  x.beginPath(); x.arc(W - 56, 224, 17, 0, Math.PI * 2); x.stroke();
-  x.strokeStyle = "#141517"; x.lineWidth = 2;
-  x.beginPath();
-  x.moveTo(W - 92, 207); x.lineTo(W - 56, 241);
-  x.moveTo(W - 92, 241); x.lineTo(W - 56, 207);
-  x.stroke();
+  // Canonical ∞ mark (equal loops + (+) left / (−) orange right)
+  drawInfMark(x, W - 74, 224, 0.7, "#141517", "#e9521c");
 
   x.fillStyle = "#706d65";
   x.font = "700 10px 'JetBrains Mono',Consolas,monospace";
@@ -853,11 +873,8 @@ function paperAtlas(data) {
       x.textAlign = "left";
     }
 
-    // Bottom footer + dual-spool ∞
-    x.strokeStyle = "rgba(20,21,23,.48)"; x.lineWidth = 2.4;
-    x.beginPath(); x.arc(T - 80, T - 68, 12, 0, Math.PI * 2); x.stroke();
-    x.strokeStyle = "rgba(233,82,28,.72)";
-    x.beginPath(); x.arc(T - 52, T - 68, 12, 0, Math.PI * 2); x.stroke();
+    // Bottom footer + canonical ∞
+    drawInfMark(x, T - 66, T - 68, 0.46, "rgba(20,21,23,.48)", "rgba(233,82,28,.72)");
     x.fillStyle = "#706d65";
     x.font = "700 13px 'JetBrains Mono',Consolas,monospace";
     x.fillText("RHINE LAB // " + d.dept.short, 32, T - 62);

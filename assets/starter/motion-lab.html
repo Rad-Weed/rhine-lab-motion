@@ -115,8 +115,8 @@ body::before {
   gap: 10px;
 }
 .hud-logo-svg {
-  width: 30px;
-  height: 15px;
+  width: 32px;
+  height: 16px;
   color: var(--rl-ink);
   flex: none;
 }
@@ -885,10 +885,13 @@ body::before {
   font-size: 12px;
   margin-top: 12px;
 }
-.infinity { display: block; margin: 12px auto 0; max-width: 100%; height: auto; }
-.infinity path { fill: none; stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
-.infinity path.op-minus { stroke: var(--rl-orange); }
-.infinity path.loop { stroke-linecap: round; stroke-width: 8; }
+.infinity { display: block; margin: 12px auto 0; width: min(440px, 100%); max-width: 100%; height: auto; }
+.infinity path { fill: none; }
+.infinity > path { stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
+.infinity > path.op-minus { stroke: var(--rl-orange); }
+.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5; }
+.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5; }
 
 /* ── Registration Dot (aerospace orange signal) ── */
 .reg-dot { width: 14px; height: 14px; border: 1.5px solid var(--rl-mute); border-radius: 50%; display: inline-block; position: relative; }
@@ -1560,10 +1563,10 @@ body::before {
 .section, .mark-wrap {
   background: var(--rl-card);
   border: 1px solid rgba(20, 21, 23, 0.11);
-  padding: 40px 48px 54px;
+  padding: 34px 48px 42px;
   margin: 22px 0 0;
   position: relative;
-  aspect-ratio: 16 / 10;          /* 0.19.3 统一纸比：每节都是一张 16:10 纸页（1140×712.5） */
+  aspect-ratio: 2 / 1;            /* 0.19.4 统一纸比：每节一张 2:1 纸页（1140×570），减少留白、字号回到设计尺寸 */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1625,6 +1628,10 @@ body::before {
   .section, .mark-wrap { padding: 28px 20px 44px; }
   .folio { right: 20px; }
 }
+
+/* 0.19.4 — 2:1 纸页下音效馆紧凑化（17 项 6 列 × 3 行，不撑高纸页） */
+.sfx-grid { gap: 8px; }
+.sfx { padding: 10px 12px 9px; }
 </style>
 <!--LAB-RETROFIT:END-->
 <script>
@@ -1669,10 +1676,11 @@ body::before {
         <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
         <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
         <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-        <circle cx="268" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
-        <circle cx="312" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
-        <circle cx="268" cy="36" r="3" fill="#e9521c"/>
-        <circle cx="312" cy="36" r="3" fill="currentColor"/>
+        <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+        </g>
       </svg>
       <div class="b-hdr-title">RHINE LAB TERMINAL / COMPONENTS CONTROL OS</div>
       <div class="b-hdr-sub">SYNTHESIZE INFORMATION // TRIMOUNTS INTERNAL DATABASE</div>
@@ -1718,9 +1726,12 @@ body::before {
   <!-- ══ TOP MASTHEAD WITH INTEGRATED 5-PHASE SYSTEM STATE ══ -->
   <header class="hud-header">
     <div class="hud-brand">
-      <svg class="hud-logo-svg" viewBox="0 0 44 22" aria-hidden="true">
-        <circle cx="15" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
-        <circle cx="29" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <svg class="hud-logo-svg" viewBox="0 0 120 60" aria-hidden="true">
+        <g data-rl-inf="1" fill="none">
+          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+        </g>
       </svg>
       <div class="hud-title" data-scramble data-seed="1">RHINE LAB</div>
     </div>
@@ -1837,10 +1848,11 @@ body::before {
           <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
           <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
           <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-          <circle cx="268" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
-          <circle cx="312" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
-          <circle cx="268" cy="36" r="3" fill="#e9521c"/>
-          <circle cx="312" cy="36" r="3" fill="currentColor"/>
+          <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
+            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          </g>
         </svg>
         <div class="emblem-cap">BESPOKE SVG EMBLEM · DUAL-SPOOL ＋ − ＝ ∞</div>
       </div>
@@ -2013,10 +2025,12 @@ body::before {
       <div style="flex:1;min-width:290px">
         <div class="identity">
           <div class="badge-blk">
-            <svg viewBox="0 0 110 44" aria-hidden="true">
-              <circle cx="38" cy="22" r="14" fill="none" stroke="#f4f1ea" stroke-width="5"/>
-              <circle cx="72" cy="22" r="14" fill="none" stroke="#f4f1ea" stroke-width="5"/>
-              <circle cx="38" cy="22" r="2.2" fill="#e9521c"/>
+            <svg viewBox="0 0 120 60" aria-hidden="true">
+              <g data-rl-inf="1" fill="none">
+                <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+                <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+                <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+              </g>
             </svg>
             <small>RHINE · LAB</small>
           </div>
@@ -2105,7 +2119,11 @@ body::before {
       <path class="op-minus" d="M 82 55 L 130 55"/>
       <path d="M 156 42 L 204 42"/>
       <path d="M 156 68 L 204 68"/>
-      <path class="loop" d="M 244 55 C 244 29, 282 29, 294 55 C 306 81, 344 81, 344 55 C 344 29, 306 29, 294 55 C 282 81, 244 81, 244 55 Z"/>
+      <g data-rl-inf="1" fill="none" transform="translate(232 25)" color="#141517">
+        <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+        <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+        <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+      </g>
     </svg>
     <div class="mark-caption" data-scramble data-seed="9">RHINE LAB // COMPONENTS CONTROL</div>
     <div style="margin-top:16px">
@@ -2147,8 +2165,11 @@ body::before {
           <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
           <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
           <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-          <circle cx="268" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
-          <circle cx="312" cy="36" r="21" fill="none" stroke="currentColor" stroke-width="9"/>
+          <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
+            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
+            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          </g>
         </svg>
       </div>
       <div class="t-cap">加知识 · 减边界 · 等于无限 —— TRIMOUNTS AEROSPACE &amp; LIFE SCIENCE ARCHIVE</div>
@@ -2219,7 +2240,7 @@ body::before {
       </div>
     </div>
     <div class="sfx-grid" data-sfx-lab></div>
-    <div style="font-family:var(--rl-font-mono);font-size:9.5px;letter-spacing:0.16em;color:var(--rl-mute);margin-top:12px">
+    <div style="font-family:var(--rl-font-mono);font-size:9.5px;letter-spacing:0.16em;color:var(--rl-mute);margin-top:8px">
       全部由 WebAudio 振荡器与滤波颗粒实时合成（17 SYS + 4 PAPER: PAPER / STAMP / SCRATCH / TEAR）—— 零外部音频文件与原片采样
     </div>
   </section>
@@ -3656,13 +3677,13 @@ function rlActivate() {
   document.addEventListener("pointerdown", () => { try { rlAC().resume(); } catch (e) {} }, { once: true });
 }
 
-/* ── 视口适配：整页等比缩放（设计基准 1180 宽 × 单节 712.5 高 + 报头/导航） ── */
+/* ── 视口适配：整页等比缩放（设计基准 1180 宽 × 单节 570 高 + 报头/导航 = 725） ── */
 function rlFitPage() {
   const page = document.querySelector(".page");
   if (!page || !("zoom" in page.style)) return;
   const apply = () => {
     const w = window.innerWidth, h = window.innerHeight;
-    const z = Math.max(0.62, Math.min(1, (w - 24) / 1200, (h - 24) / 865));
+    const z = Math.max(0.62, Math.min(1, (w - 24) / 1200, (h - 24) / 725));
     page.style.zoom = z.toFixed(4);
   };
   apply();
@@ -3716,7 +3737,7 @@ if (document.readyState !== "loading") rlActivate();
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.3";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.4";
       sec.appendChild(f);
     }
   });

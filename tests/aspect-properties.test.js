@@ -1,8 +1,8 @@
-/* rhine-lab-motion · 0.19.3 统一纸比（每页每部分都是 16:10）+ 自适应适配
+/* rhine-lab-motion · 0.19.4 统一纸比（每页内部同一张纸：视效 16:10 / 门户 16:9 / 动效 2:1）+ 自适应适配
    A 档案册：8 个版面 ratio = 1.6，高度一致，内容不溢出（scrollHeight <= clientHeight+1）
    B 门户：首屏 scaffold + 4 张纸页 ratio = 1.6，内容不溢出，无横向溢出
    C 动效页：20 张纸页 ratio = 1.6，内容不溢出；小屏 zoom<1 且纸页完整落入导航下方
-   D 跨页：三页所有部分比例都收敛到同一张纸 16:10（±0.01）
+   D 每页内部：同页所有部分收敛到同一纸比（按内容密度选 16:10 / 16:9 / 2:1）
    E 4 个视口随机/固定抽样：缩放后比例不漂移
    run: NODE_PATH=... node tests/aspect-properties.test.js */
 const path = require('path');
@@ -13,7 +13,9 @@ const ROOT = path.resolve(__dirname, '..');
 const EDGE = process.env.EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const PAGE = (rel) => pathToFileURL(path.join(ROOT, rel)).href;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const TARGET = 16 / 10;
+const AR_DOSSIER = 16 / 10;   /* 0.19.4: 视效页 16:10 */
+const AR_PORTAL = 16 / 9;     /* 门户 16:9（首屏 1440×810 / 纸页 1144×643，z=1 不缩字） */
+const AR_MOTION = 2;          /* 动效页 2:1（纸页 1140×570，减少留白） */
 const TOL = 0.012;
 let fails = 0;
 function check(name, ok, detail) {
@@ -65,7 +67,7 @@ const motionProbe = () => {
     args: ['--no-sandbox', '--hide-scrollbars', '--force-device-scale-factor=1'],
     defaultViewport: { width: 1440, height: 900 },
   });
-  const allRatios = [];
+  const allRatios = { dossier: [], portal: [], motion: [] };
 
   /* ── A. 档案册 ─────────────────────────────────────────────── */
   {
@@ -83,15 +85,15 @@ const motionProbe = () => {
     check('A1 档案册 8 个版面全部存在', s.parts.length === 8, 'n=' + s.parts.length);
     const hs = s.parts.map((x) => x.h);
     check('A2 8 版面高度一致（同一张纸）', Math.max(...hs) - Math.min(...hs) <= 1.5, hs.map((h) => Math.round(h)).join(', '));
-    check('A3 每个版面 ratio = 16:10（±0.012）', s.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL), s.parts.map((x) => x.ratio.toFixed(3)).join(', '));
+    check('A3 视效页每个版面 ratio = 16:10（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL), s.parts.map((x) => x.ratio.toFixed(3)).join(', '));
     check('A4 每个版面内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.map((x) => x.id + ':' + x.over).join(' '));
     check('A5 1440×900 无横向溢出且不缩', s.sw <= s.iw + 1 && s.zoom === 1, `sw=${s.sw}/${s.iw} z=${s.zoom}`);
-    allRatios.push(...s.parts.map((x) => x.ratio));
+    allRatios.dossier.push(...s.parts.map((x) => x.ratio));
     // E: 视口抽样
     for (const [w, h] of [[1280, 760], [1080, 620], [1920, 1080], [1536, 864]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
       const r = await p.evaluate(dossierProbe);
-      const ok = r.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL && x.over <= 1) && r.zoom <= 1 && r.coverH <= r.vh + 1 && r.sw <= r.iw + 1;
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL && x.over <= 1) && r.zoom <= 1 && r.coverH <= r.vh + 1 && r.sw <= r.iw + 1;
       check(`A6.[${w}×${h}] 缩放 ${r.zoom} 下比例不漂移、封面入屏、无溢出`, ok, `z=${r.zoom} cover=${Math.round(r.coverH)}/${r.vh}`);
     }
     check('A7 无 pageerror', errs.length === 0, errs.join(' | '));
@@ -106,15 +108,15 @@ const motionProbe = () => {
     await sleep(1800);
     const s = await p.evaluate(portalProbe);
     check('B1 门户 5 部分（首屏 + 4 纸页）', s.parts.length === 5, s.parts.map((x) => x.id).join(','));
-    check('B2 首屏与纸页 ratio 均为 16:10（±0.012）', s.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL), s.parts.map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' '));
+    check('B2 门户 5 部分 ratio 均为 16:9（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL), s.parts.map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' '));
     check('B3 纸页内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.map((x) => x.id + ':' + x.over).join(' '));
     check('B4 1440×900 无横向溢出、首屏完整入屏', s.sw <= s.iw + 1 && s.firstBottom <= s.vh + 1, `sw=${s.sw}/${s.iw} heroBottom=${s.firstBottom}/${s.vh}`);
-    allRatios.push(...s.parts.map((x) => x.ratio));
+    allRatios.portal.push(...s.parts.map((x) => x.ratio));
     for (const [w, h] of [[1280, 760], [1080, 620], [1920, 1080]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
       const r = await p.evaluate(portalProbe);
-      const ok = r.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL && x.over <= 1) && r.zoom <= 1 && r.firstBottom <= r.vh + 1 && r.sw <= r.iw + 1;
-      check(`B5.[${w}×${h}] 缩放 ${r.zoom} 下五部分同为 16:10、首屏入屏`, ok, `z=${r.zoom} heroBottom=${r.firstBottom}/${r.vh}`);
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL && x.over <= 1) && r.zoom <= 1 && r.firstBottom <= r.vh + 1 && r.sw <= r.iw + 1;
+      check(`B5.[${w}×${h}] 缩放 ${r.zoom} 下五部分同为 16:9、首屏入屏`, ok, `z=${r.zoom} heroBottom=${r.firstBottom}/${r.vh}`);
     }
     check('B6 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
@@ -133,24 +135,29 @@ const motionProbe = () => {
     await sleep(450);
     const s = await p.evaluate(motionProbe);
     check('C1 动效页 20 张纸页全部存在', s.parts.length === 20, 'n=' + s.parts.length);
-    check('C2 20 张纸页 ratio 均为 16:10（±0.012）', s.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL), s.parts.slice(0, 4).map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' ') + ' …');
+    check('C2 动效页 20 张纸页 ratio 均为 2:1（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL), s.parts.slice(0, 4).map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' ') + ' …');
     check('C3 每张纸页内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.filter((x) => x.over > 1).map((x) => x.id + ':' + x.over).join(' ') || 'all 0');
-    allRatios.push(...s.parts.map((x) => x.ratio));
+    allRatios.motion.push(...s.parts.map((x) => x.ratio));
     for (const [w, h] of [[1280, 760], [1080, 620], [1920, 1080]]) {
       await p.setViewport({ width: w, height: h }); await sleep(350);
       const r = await p.evaluate(motionProbe);
       const maxH = Math.max(...r.parts.map((x) => x.h));
-      const ok = r.parts.every((x) => Math.abs(x.ratio - TARGET) <= TOL && x.over <= 1) && r.sw <= r.iw + 1 && maxH <= r.vh - 90;
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL && x.over <= 1) && r.sw <= r.iw + 1 && maxH <= r.vh - 90;
       check(`C4.[${w}×${h}] 缩放 ${r.zoom} 下比例不漂移、单页可整屏读完`, ok, `z=${r.zoom} maxPartH=${Math.round(maxH)}/${r.vh}`);
     }
     check('C5 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
   }
 
-  /* ── D. 跨页同一张纸 ───────────────────────────────────────── */
+  /* ── D. 每页内部统一（同页各部分同一张纸，比例按内容密度选取） ── */
   {
-    const min = Math.min(...allRatios), max = Math.max(...allRatios);
-    check('D1 三页所有部分（8+5+20=33）共用同一张 16:10 纸', allRatios.length === 33 && min >= TARGET - TOL && max <= TARGET + TOL, `n=${allRatios.length} min=${min.toFixed(4)} max=${max.toFixed(4)}`);
+    const mm = (arr) => [Math.min(...arr), Math.max(...arr)];
+    const d = mm(allRatios.dossier), p = mm(allRatios.portal), m = mm(allRatios.motion);
+    check('D1 每页内部纸比统一：视效 8×16:10 / 门户 5×16:9 / 动效 20×2:1',
+      allRatios.dossier.length === 8 && d[0] >= AR_DOSSIER - TOL && d[1] <= AR_DOSSIER + TOL &&
+      allRatios.portal.length === 5 && p[0] >= AR_PORTAL - TOL && p[1] <= AR_PORTAL + TOL &&
+      allRatios.motion.length === 20 && m[0] >= AR_MOTION - TOL && m[1] <= AR_MOTION + TOL,
+      `dossier ${d.map((x) => x.toFixed(3))} · portal ${p.map((x) => x.toFixed(3))} · motion ${m.map((x) => x.toFixed(3))}`);
   }
 
   await browser.close();
