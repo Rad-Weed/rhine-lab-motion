@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RHINE LAB · 官方母题与差异化样板 / OFFICIAL PATTERN BOARD v0.18</title>
+<style>
+/* ═══════════════════════════════════════════════════════════════════════════
+   RHINE LAB — OFFICIAL REFERENCE & DIFFERENTIATION BOARD (v0.18.0)
+   Baseline Arknights (ak.hypergryph.com) × Terra Historicus × Rhine Lab
+   Single-file self-contained reference board · Zero external assets
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --desk:#e2dfd6;
+  --paper:#f6f4ee;
+  --sheet:#ffffff;
+  --sheet-2:#ebe8df;
+  --ink:#141517;
+  --ink-2:#3a3a35;
+  --mute:#706d65;
+  --hair:rgba(20,21,23,.18);
+  --hair-2:rgba(20,21,23,.09);
+
+  /* Signal / Brand Accents */
+  --cyan:#18d1ff;
+  --cyan-ink:#077796;
+  --crimson:#b0243b;
+  --crimson-deep:#8e192d;
+  --orange:#e9521c;
+  --orange-deep:#c54012;
+  --amber:#d4a259;
+
+  /* Dark Surfaces */
+  --ak-dark:#0d0d0f;
+  --ak-panel:#181a1d;
+  --slate:#0e1114;
+  --slate-2:#13171b;
+  --ivory:#f4f1ea;
+  --slate-mute:#8b949a;
+  --slate-hair:rgba(244,241,234,.16);
+
+  /* Layout */
+  --w:1180px;
+  --mar:56px;
+  --rail-w:196px;
+
+  /* Typography */
+  --f-disp:"Helvetica Neue",Helvetica,"Nimbus Sans",Arial,sans-serif;
+  --f-sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,monospace;
+  --f-wide:"Oswald","Novecento Sans Wide","Arial Narrow",var(--f-disp);
+
+  /* Motion */
+  --ease-ui:.3s cubic-bezier(.33,1,.68,1);
+  --ease-card:.4s cubic-bezier(.22,.58,.12,.98);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overscroll-behavior:none;background:#f6f4ee}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  padding-bottom:96px;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(180deg,rgba(20,21,23,.016) 0 1px,transparent 1px 8px);
+  mix-blend-mode:multiply;
+}
+::selection{background:var(--orange);color:#fff}
+
+.wrap{width:var(--w);max-width:calc(100% - 2*var(--mar));margin:0 auto;position:relative;z-index:1}
+
+/* ── 12-Column × 8px Baseline Grid Overlay ── */
+.gridov{
+  position:fixed;inset:0;z-index:99;pointer-events:none;display:none;
+  background-image:linear-gradient(180deg,rgba(24,209,255,.16) 1px,transparent 1px);
+  background-size:100% 8px;
+}
+.gridov.on{display:block}
+.gridov .cols{
+  width:var(--w);max-width:calc(100% - 2*var(--mar));height:100%;margin:0 auto;
+  display:grid;grid-template-columns:repeat(12,1fr);gap:20px;
+}
+.gridov .cols i{
+  display:block;height:100%;
+  background:rgba(233,82,28,.055);
+  border-left:1px solid rgba(233,82,28,.22);
+  border-right:1px solid rgba(233,82,28,.22);
+}
+
+/* ── Topbar: Hypergryph Bilingual Navigation + Cross Links + Grid Button + Clipped Page Indicator ── */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,244,238,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--hair);
+}
+.topbar .in{
+  width:100%;max-width:1440px;margin:0 auto;
+  height:62px;padding:0 24px 0 var(--mar);
+  display:flex;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex-shrink:0}
+.brand-mark{width:46px;height:14px;display:block;flex-shrink:0}
+.brand-txt{display:flex;flex-direction:column;gap:2px}
+.brand-txt b{font:700 13px/1 var(--f-disp);letter-spacing:.2em}
+.brand-txt span{font:600 8px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute)}
+
+.cross-nav{
+  display:flex;align-items:center;gap:6px;
+  border-left:1px solid var(--hair);padding-left:16px;
+  flex-shrink:0;
+}
+.cross-nav a{
+  font:600 9px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mute);text-decoration:none;
+  padding:6px 8px;border:1px solid var(--hair-2);background:rgba(255,255,255,.45);
+  transition:color var(--ease-ui),border-color var(--ease-ui),background var(--ease-ui);
+}
+.cross-nav a:hover{color:var(--ink);border-color:var(--orange);background:#fff}
+
+.nav{display:flex;gap:22px;margin-left:auto;align-items:flex-end}
+.nav a{
+  text-decoration:none;color:var(--ink);display:block;
+  padding-bottom:6px;border-bottom:2px solid transparent;
+  transition:color var(--ease-ui),border-color var(--ease-ui);
+}
+.nav a em{display:block;font:700 10.5px/1 var(--f-disp);letter-spacing:2px;text-transform:uppercase;font-style:normal}
+.nav a i{display:block;font:400 8.5px/1 var(--f-sans);color:var(--mute);margin-top:4px;font-style:normal;transition:color var(--ease-ui)}
+.nav a:hover{color:var(--cyan-ink)}
+.nav a.on{border-bottom-color:var(--cyan);color:var(--cyan-ink)}
+.nav a.on i{color:var(--cyan-ink)}
+
+.top-tools{
+  display:flex;align-items:center;gap:14px;
+  border-left:1px solid var(--hair);padding-left:16px;margin-left:8px;flex-shrink:0;
+}
+.grid-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  height:30px;padding:0 10px;border:1px solid var(--hair);
+  background:var(--sheet);color:var(--ink);cursor:pointer;
+  font:600 9px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;
+  transition:background var(--ease-ui),color var(--ease-ui),border-color var(--ease-ui);
+}
+.grid-btn:hover{border-color:var(--ink)}
+.grid-btn.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid-btn .k{color:var(--orange);font-weight:700}
+.grid-btn.on .k{color:var(--cyan)}
+
+/* Clipped Topbar Page Indicator */
+.pgind{
+  display:flex;align-items:center;gap:8px;
+  border-left:1px solid var(--hair);padding-left:16px;min-width:118px;
+}
+.pgind-clip{
+  position:relative;height:22px;width:28px;overflow:hidden;flex-shrink:0;
+}
+.pgind-big{
+  position:absolute;left:0;top:-2px;
+  font:700 28px/.9 var(--f-wide);letter-spacing:-.04em;
+  color:var(--cyan-ink);font-variant-numeric:tabular-nums;
+}
+.pgind-clip::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+  background:rgba(246,244,238,.96);
+}
+.pgind-meta{display:flex;flex-direction:column;gap:2px}
+.pgind-meta .frac{font:600 9.5px/1 var(--f-mono);letter-spacing:.08em;color:var(--ink);font-variant-numeric:tabular-nums}
+.pgind-meta .sec-nm{font:600 7.5px/1 var(--f-mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+
+/* ── Hero Stage: Authentic Hypergryph 1px Structural Hairline Frame ── */
+.hero{
+  position:relative;overflow:hidden;
+  background:var(--ak-dark);color:#fff;
+  height:540px;margin-bottom:56px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+}
+.hero-art{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(52% 72% at 62% 46%,rgba(24,209,255,.14),transparent 62%),
+    radial-gradient(46% 62% at 24% 28%,rgba(233,82,28,.08),transparent 66%),
+    linear-gradient(125deg,#0d0d0f 0%,#14181d 55%,#0a0b0d 100%);
+}
+/* 45-deg rotated halftone field */
+.hero-halftone{
+  position:absolute;inset:-40%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.16) 1.1px,transparent 1.25px);
+  background-size:10px 10px;
+  transform:rotate(45deg);
+  mask-image:radial-gradient(65% 65% at 55% 45%,#000 0%,rgba(0,0,0,.35) 55%,transparent 92%);
+  -webkit-mask-image:radial-gradient(65% 65% at 55% 45%,#000 0%,rgba(0,0,0,.35) 55%,transparent 92%);
+  opacity:.38;
+}
+/* Diagonal diamond wireframe SVG */
+.hero-wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
+
+/* Bleeding Giant Type + Hollow Offset */
+.hero-bleed{
+  position:absolute;left:-2%;top:42px;right:var(--rail-w);height:260px;overflow:hidden;pointer-events:none;
+}
+.hero-type-fill{
+  position:absolute;left:-1%;top:10px;
+  font:700 228px/.82 var(--f-disp);letter-spacing:-.06em;
+  color:rgba(255,255,255,.07);white-space:nowrap;user-select:none;
+}
+.hero-type-stroke{
+  position:absolute;left:1.5%;top:28px;
+  font:700 228px/.82 var(--f-disp);letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);
+  white-space:nowrap;user-select:none;
+}
+
+/* Solid #18D1FF Geometry Block intersecting giant cropped letters */
+.hero-block{
+  position:absolute;left:var(--mar);top:72px;
+  width:296px;height:152px;
+  background:var(--cyan);
+  z-index:2;
+  padding:16px 18px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-block .bk-top{
+  font:700 9px/1.4 var(--f-mono);letter-spacing:.2em;color:#03222b;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.hero-block .bk-top span{background:#03222b;color:var(--cyan);padding:2px 5px;font-size:8px}
+.hero-block .bk-bot{
+  font:700 10px/1.5 var(--f-mono);letter-spacing:.16em;color:#03222b;
+}
+
+/* Staggered-Length Horizontal Underlines */
+.hero-stagger{
+  position:absolute;left:calc(var(--mar) + 332px);top:106px;z-index:2;
+  display:flex;flex-direction:column;gap:10px;
+}
+.hero-stagger .st-lbl{font:700 10px/1 var(--f-mono);letter-spacing:.24em;color:rgba(255,255,255,.82)}
+.hero-stagger .st-lines{display:flex;flex-direction:column;gap:5px;width:210px}
+.hero-stagger .st-lines span{display:block;height:1px;background:rgba(255,255,255,.48);position:relative}
+.hero-stagger .st-lines span:nth-child(1){width:100%;background:var(--cyan)}
+.hero-stagger .st-lines span:nth-child(2){width:64%}
+.hero-stagger .st-lines span:nth-child(3){width:38%}
+.hero-stagger .st-lines span::after{content:"";position:absolute;right:0;top:-2px;width:4px;height:4px;background:inherit}
+
+/* 1px Continuous Structural Frame Lines */
+.hero-frame-top{
+  position:absolute;left:0;right:0;top:38px;height:1px;
+  background:rgba(255,255,255,.18);z-index:4;pointer-events:none;
+}
+.hero-frame-top::before,.hero-frame-top::after{
+  content:"";position:absolute;top:-4px;width:1px;height:9px;background:rgba(255,255,255,.45);
+}
+.hero-frame-top::before{left:var(--mar)}
+.hero-frame-top::after{right:var(--rail-w)}
+
+.hero-frame-bot{
+  position:absolute;left:0;right:0;bottom:38px;height:1px;
+  background:rgba(255,255,255,.18);z-index:4;pointer-events:none;
+}
+.hero-frame-bot::before,.hero-frame-bot::after{
+  content:"";position:absolute;top:-4px;width:1px;height:9px;background:rgba(255,255,255,.45);
+}
+.hero-frame-bot::before{left:var(--mar)}
+.hero-frame-bot::after{right:var(--rail-w)}
+.hero-top-meta{
+  position:absolute;left:var(--mar);top:14px;right:calc(var(--rail-w) + 20px);
+  display:flex;justify-content:space-between;align-items:center;
+  font:600 8.5px/1 var(--f-mono);letter-spacing:.22em;color:rgba(255,255,255,.52);z-index:4;
+}
+.hero-bot-strip{
+  position:absolute;left:var(--mar);right:calc(var(--rail-w) + 20px);bottom:13px;
+  display:flex;justify-content:space-between;align-items:center;
+  font:500 8.5px/1 var(--f-mono);letter-spacing:.18em;color:rgba(255,255,255,.5);z-index:4;
+}
+.hero-bot-strip b{color:var(--cyan);font-weight:600}
+
+/* Right ~196px Utility Rail */
+.hero-rail{
+  position:absolute;top:0;right:0;bottom:0;width:var(--rail-w);
+  border-left:1px solid rgba(255,255,255,.22);
+  background:rgba(13,13,15,.72);
+  z-index:5;
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:52px 20px 52px 22px;
+}
+.rail-idx{position:relative}
+.rail-clip{
+  position:relative;height:66px;overflow:hidden;
+}
+.rail-clip .big{
+  font:700 84px/.84 var(--f-wide);letter-spacing:-.04em;
+  color:var(--cyan);font-variant-numeric:tabular-nums;
+}
+.rail-clip-mask{
+  position:relative;z-index:2;
+  background:var(--ak-dark);
+  border-top:1px solid rgba(255,255,255,.26);
+  padding:7px 0 0;margin-top:-18px;
+}
+.rail-clip-mask .row{
+  font:600 10px/1.2 var(--f-mono);letter-spacing:.16em;color:#fff;font-variant-numeric:tabular-nums;
+}
+.rail-clip-mask .sub{
+  font:600 8px/1.4 var(--f-mono);letter-spacing:.2em;color:rgba(255,255,255,.56);margin-top:3px;
+}
+.rail-lineage{
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.12);
+  padding:14px 0;
+  display:flex;flex-direction:column;gap:10px;
+}
+.rail-lineage .item{display:flex;align-items:center;gap:8px;font:600 8.5px/1.3 var(--f-mono);letter-spacing:.12em;color:rgba(255,255,255,.72)}
+.rail-lineage .sw{width:8px;height:8px;flex-shrink:0}
+.rail-foot{font:500 8px/1.7 var(--f-mono);letter-spacing:.16em;color:rgba(255,255,255,.46)}
+.rail-foot strong{display:block;color:rgba(255,255,255,.85);font-weight:600}
+
+/* Foreground Hero Title */
+.hero-cap{
+  position:absolute;left:var(--mar);bottom:60px;right:calc(var(--rail-w) + 36px);z-index:3;
+}
+.hero-cap h1{
+  font:700 clamp(38px,4.2vw,54px)/1.04 var(--f-sans);letter-spacing:-.03em;margin-bottom:12px;
+}
+.hero-cap p{
+  font:400 12.5px/1.85 var(--f-sans);color:rgba(255,255,255,.72);max-width:600px;
+}
+.hero-cap .meta{
+  margin-top:14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  font:600 8.5px/1 var(--f-mono);letter-spacing:.22em;color:var(--cyan);
+}
+.hero-cap .meta span.or{color:var(--orange)}
+
+/* ── Section Layout ── */
+.sec{
+  display:grid;grid-template-columns:108px 1fr;gap:28px;
+  padding:42px 0;border-top:1px solid var(--hair);
+  scroll-margin-top:86px;
+}
+.sec:first-of-type{border-top:none;padding-top:12px}
+.sec .no{
+  font:700 12px/1 var(--f-mono);letter-spacing:.14em;color:var(--crimson);padding-top:5px;
+}
+.sec.rhine .no{color:var(--orange)}
+.sec.ak .no{color:var(--cyan-ink)}
+.sec .no s{
+  display:block;text-decoration:none;color:var(--mute);font-size:8px;letter-spacing:.22em;margin-top:8px;font-weight:600;
+}
+.sec .no .src-pill{
+  display:inline-block;margin-top:10px;padding:3px 6px;
+  border:1px solid var(--hair);font:600 7.5px/1.2 var(--f-mono);letter-spacing:.12em;color:var(--ink-2);
+}
+.sec h2{font:700 22px/1.25 var(--f-sans);letter-spacing:-.01em;margin-bottom:8px;display:flex;align-items:baseline;flex-wrap:wrap;gap:12px}
+.sec h2 em{font:600 9.5px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute);font-style:normal;text-transform:uppercase}
+.sec .sub{font:400 12.5px/1.9 var(--f-sans);color:var(--ink-2);max-width:740px}
+.sec .sub b{font-weight:600;color:var(--ink)}
+code.tk{
+  font-family:var(--f-mono);font-size:.88em;padding:1px 5px;
+  background:rgba(20,21,23,.06);border:1px solid rgba(20,21,23,.12);
+  color:var(--ink);letter-spacing:0;
+}
+.mx-col.ak code.tk{
+  background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff;
+}
+.sec .src{font:500 9px/1.7 var(--f-mono);letter-spacing:.08em;color:var(--mute);margin-top:10px}
+.frame{
+  margin-top:20px;background:var(--sheet);border:1px solid var(--hair);
+  box-shadow:0 18px 42px rgba(20,21,23,.06);position:relative;
+}
+.frame-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  padding:10px 16px;background:var(--sheet-2);border-bottom:1px solid var(--hair);
+  font:600 8.5px/1 var(--f-mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase;
+}
+.frame-head .ctrl{display:flex;align-items:center;gap:6px}
+.tgl{
+  border:1px solid var(--hair);background:var(--sheet);color:var(--ink-2);
+  padding:4px 9px;font:600 8.5px/1 var(--f-mono);letter-spacing:.12em;cursor:pointer;
+  transition:all var(--ease-ui);text-transform:uppercase;
+}
+.tgl:hover{border-color:var(--ink);color:var(--ink)}
+.tgl.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ── SECTION 00: Rhine Lab vs. Baseline Arknights Differentiation Matrix ── */
+.matrix-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--sheet);
+}
+.mx-col{
+  border-right:1px solid var(--hair);
+  display:flex;flex-direction:column;
+}
+.mx-col:last-child{border-right:none}
+.mx-col.ak{background:var(--ak-dark);color:#fff}
+.mx-col.terra{background:#f7f7f7;color:#212121}
+.mx-col.rhine{background:var(--paper);color:var(--ink)}
+
+.mx-hd{
+  padding:18px 20px 14px;border-bottom:1px solid rgba(128,128,128,.22);
+  display:flex;flex-direction:column;gap:6px;
+}
+.mx-tag{font:700 8.5px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase}
+.mx-col.ak .mx-tag{color:var(--cyan)}
+.mx-col.terra .mx-tag{color:var(--crimson)}
+.mx-col.rhine .mx-tag{color:var(--orange)}
+.mx-title{font:700 17px/1.2 var(--f-sans);letter-spacing:-.01em}
+.mx-url{font:500 9px/1.3 var(--f-mono);opacity:.65}
+
+.mx-specimen{
+  height:132px;position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(128,128,128,.22);
+  padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between;
+}
+/* AK mini specimen */
+.mx-col.ak .mx-specimen{background:#0b0c0e}
+.mx-ak-wire{position:absolute;inset:0;opacity:.55;pointer-events:none}
+.mx-ak-blk{
+  position:relative;z-index:1;align-self:flex-start;
+  background:var(--cyan);color:#04242d;padding:5px 10px;
+  font:700 8.5px/1 var(--f-mono);letter-spacing:.16em;
+}
+.mx-ak-idx{
+  position:relative;z-index:1;align-self:flex-end;display:flex;align-items:flex-end;gap:6px;
+}
+.mx-ak-idx .num{
+  font:700 38px/.78 var(--f-wide);color:var(--cyan);
+  clip-path:inset(0 0 22% 0);
+}
+.mx-ak-idx .lbl{
+  font:600 8.5px/1.2 var(--f-mono);color:#fff;letter-spacing:.12em;padding-bottom:6px;
+}
+
+/* Terra mini specimen */
+.mx-col.terra .mx-specimen{background:linear-gradient(155deg,#d8d4c8,#bdb7a8)}
+.mx-terra-sheet{
+  width:78%;height:86px;background:#fff;margin:auto;
+  transform:perspective(600px) rotateX(6deg) rotate(-5deg);
+  box-shadow:0 16px 28px rgba(0,0,0,.28);
+  padding:10px 12px;position:relative;border:1px solid rgba(0,0,0,.08);
+}
+.mx-terra-sheet .st{
+  position:absolute;right:10px;top:10px;border:1.5px solid var(--crimson);color:var(--crimson);
+  font:700 8px/1 var(--f-sans);padding:3px 5px;transform:rotate(-10deg);
+}
+.mx-terra-sheet .ln{height:1px;background:#212121;width:72%;margin-top:26px;position:relative}
+.mx-terra-sheet .ln::after{content:"";position:absolute;right:-4px;top:-2px;width:4px;height:4px;background:var(--crimson)}
+.mx-terra-sheet .ct{
+  display:inline-block;margin-top:12px;background:var(--crimson);color:#fff;
+  font:600 7.5px/1 var(--f-mono);letter-spacing:.12em;padding:4px 8px;
+}
+
+/* Rhine mini specimen */
+.mx-col.rhine .mx-specimen{
+  background:var(--slate);color:var(--ivory);
+}
+.mx-rh-ht{
+  position:absolute;inset:-40%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(212,162,89,.25) 1px,transparent 1.2px);
+  background-size:7px 7px;transform:rotate(45deg);opacity:.55;
+}
+.mx-rh-top{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+}
+.mx-rh-badge{
+  background:var(--orange);color:#fff;padding:3px 7px;
+  font:700 8px/1 var(--f-mono);letter-spacing:.14em;
+}
+.mx-rh-bot{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;
+  font:600 8px/1.3 var(--f-mono);letter-spacing:.14em;color:var(--amber);
+}
+
+.mx-rows{padding:16px 20px 18px;display:flex;flex-direction:column;gap:12px;font-size:11.5px;line-height:1.55}
+.mx-row b{
+  display:block;font:600 8px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+  opacity:.6;margin-bottom:4px;
+}
+.swatches{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sw-chip{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 6px;
+  border:1px solid rgba(128,128,128,.28);font:600 8px/1 var(--f-mono);
+}
+.sw-chip i{display:block;width:9px;height:9px;border:1px solid rgba(128,128,128,.35)}
+
+/* Canonical 10 Business Sections strip below Matrix */
+.depts-bar{
+  border-top:1px solid var(--hair);padding:16px 20px;background:var(--sheet);
+}
+.depts-hd{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  margin-bottom:12px;
+}
+.depts-hd strong{font:700 10px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase}
+.depts-hd span{font:500 9px/1 var(--f-mono);letter-spacing:.12em;color:var(--mute)}
+.depts-hd span b{color:var(--orange)}
+.depts-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:6px;
+}
+.dept-chip{
+  border:1px solid var(--hair);padding:8px 10px;background:var(--paper);
+  display:flex;flex-direction:column;gap:3px;
+  transition:border-color var(--ease-ui),background var(--ease-ui);
+}
+.dept-chip:hover{border-color:var(--orange);background:#fff}
+.dept-chip .c-top{display:flex;justify-content:space-between;font:700 9px/1 var(--f-mono);letter-spacing:.04em}
+.dept-chip .c-top s{text-decoration:none;color:var(--orange);font-size:8px}
+.dept-chip .c-zh{font:500 10.5px/1.25 var(--f-sans);color:var(--ink-2)}
+
+/* ── 01 Loading Chrome ── */
+.boot{background:#0f1114;height:310px;position:relative;color:#fff;overflow:hidden}
+.boot .rail{position:absolute;left:0;right:0;height:1px;background:rgba(255,255,255,.24)}
+.boot .rail.t{top:34px}.boot .rail.b{bottom:34px}
+.boot .tick{position:absolute;width:1px;height:10px;background:rgba(255,255,255,.55)}
+.boot .tick-h{position:absolute;width:10px;height:1px;background:rgba(255,255,255,.55)}
+.boot .grid-v{position:absolute;top:34px;bottom:34px;width:1px;background:rgba(255,255,255,.07)}
+.boot .logo{
+  position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);
+  text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.boot .logo b{font:700 24px/1 var(--f-sans);letter-spacing:.52em;padding-left:.52em;display:block}
+.boot .logo .sub-en{font:600 8.5px/1 var(--f-mono);letter-spacing:.34em;color:rgba(255,255,255,.52)}
+.boot .bar{width:160px;height:2px;background:rgba(255,255,255,.16);margin-top:4px;position:relative;overflow:hidden}
+.boot .bar i{position:absolute;left:0;top:0;height:100%;width:38%;background:var(--cyan);transition:width .25s ease}
+.boot .bar.sweeping i{width:38%;animation:sweep 2.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{0%{transform:translateX(-110%)}65%{transform:translateX(270%)}100%{transform:translateX(270%)}}
+.boot .bc{position:absolute;left:22px;bottom:44px;font:600 9px/1 var(--f-mono);letter-spacing:.16em;color:rgba(255,255,255,.86);font-variant-numeric:tabular-nums}
+.boot .bl{position:absolute;left:22px;bottom:12px;font:500 8px/1 var(--f-mono);letter-spacing:.2em;color:rgba(255,255,255,.52)}
+.boot .br{position:absolute;right:22px;bottom:44px;font:500 8.5px/1 var(--f-mono);letter-spacing:.16em;color:rgba(255,255,255,.6)}
+.boot .br s{text-decoration:none;color:var(--cyan);margin:0 6px}
+.boot .br-bot{position:absolute;right:22px;bottom:12px;font:500 8px/1 var(--f-mono);letter-spacing:.16em;color:rgba(255,255,255,.45)}
+
+/* ── 02 Bilingual Nav Demo ── */
+.bnav-stage{
+  padding:26px 28px;display:flex;gap:34px;align-items:flex-end;flex-wrap:wrap;
+  background:var(--sheet);
+}
+.bnav-tab{
+  background:none;border:none;border-bottom:2px solid transparent;padding:0 0 6px;
+  cursor:pointer;text-align:left;transition:border-color var(--ease-ui),color var(--ease-ui);
+}
+.bnav-tab em{
+  display:block;font:700 11px/1 var(--f-disp);letter-spacing:2px;font-style:normal;
+  text-transform:uppercase;color:var(--ink);transition:color var(--ease-ui);
+}
+.bnav-tab i{
+  display:block;font:400 9px/1 var(--f-sans);color:var(--mute);margin-top:4px;
+  font-style:normal;transition:color var(--ease-ui);
+}
+.bnav-stage.mode-cyan .bnav-tab.on{border-bottom-color:var(--cyan)}
+.bnav-stage.mode-cyan .bnav-tab.on em,
+.bnav-stage.mode-cyan .bnav-tab.on i{color:var(--cyan-ink)}
+.bnav-stage.mode-orange .bnav-tab.on{border-bottom-color:var(--orange)}
+.bnav-stage.mode-orange .bnav-tab.on em,
+.bnav-stage.mode-orange .bnav-tab.on i{color:var(--orange)}
+.bnav-readout{
+  margin-left:auto;font:600 9px/1.6 var(--f-mono);letter-spacing:.12em;color:var(--mute);text-align:right;
+}
+
+/* ── 03 Bleeding Type + Staggered Underlines + 45deg Halftone ── */
+.crop{height:270px;background:var(--ak-dark);overflow:hidden;position:relative}
+.crop .ht{
+  position:absolute;inset:-40%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,255,255,.15) 1px,transparent 1.2px);
+  background-size:9px 9px;transform:rotate(45deg);opacity:.32;
+}
+.crop .a{
+  position:absolute;left:-2%;top:-6%;
+  font:700 220px/.8 var(--f-disp);letter-spacing:-.07em;color:#fff;opacity:.92;white-space:nowrap;user-select:none;
+}
+.crop .b{
+  position:absolute;left:1.4%;top:3%;
+  font:700 220px/.8 var(--f-disp);letter-spacing:-.07em;
+  color:transparent;-webkit-text-stroke:1.4px rgba(24,209,255,.6);white-space:nowrap;user-select:none;
+}
+.crop .stagger-box{
+  position:absolute;left:24px;bottom:22px;display:flex;flex-direction:column;gap:6px;
+}
+.crop .stagger-box span{font:700 9px/1 var(--f-mono);letter-spacing:.22em;color:#fff}
+.crop .stagger-box i{display:block;height:1px;background:rgba(255,255,255,.45)}
+.crop .stagger-box i:nth-child(2){width:168px;background:var(--cyan)}
+.crop .stagger-box i:nth-child(3){width:108px}
+.crop .stagger-box i:nth-child(4){width:62px}
+.crop .n{
+  position:absolute;right:22px;bottom:22px;
+  font:600 8.5px/1 var(--f-mono);letter-spacing:.18em;color:rgba(255,255,255,.58);
+}
+
+/* ── 04 Solid Block Over Vector Art ── */
+.over{height:270px;position:relative;background:#121519;overflow:hidden}
+.over svg.landscape{position:absolute;inset:0;width:100%;height:100%;display:block}
+.over .bg-letters{
+  position:absolute;left:26%;top:-14px;
+  font:700 180px/.85 var(--f-disp);letter-spacing:-.06em;
+  color:rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;user-select:none;
+}
+.over .blk{
+  position:absolute;left:0;top:0;width:36%;height:100%;
+  background:var(--cyan);transition:background var(--ease-ui);
+}
+.over.orange .blk{background:var(--orange)}
+.over .blk span{
+  position:absolute;left:18px;bottom:16px;
+  font:700 8.5px/1.6 var(--f-mono);letter-spacing:.18em;color:#04242d;
+}
+.over.orange .blk span{color:#260a02}
+.over .blk .top-tag{
+  position:absolute;left:18px;top:16px;
+  font:700 8px/1 var(--f-mono);letter-spacing:.2em;padding:3px 6px;
+  background:rgba(0,0,0,.16);color:#04242d;
+}
+.over.orange .blk .top-tag{color:#fff;background:rgba(0,0,0,.22)}
+.over .txt{position:absolute;left:42%;bottom:28px;color:#fff;z-index:2}
+.over .txt b{display:block;font:700 28px/1.18 var(--f-sans);letter-spacing:-.02em}
+.over .txt i{display:block;font:600 8.5px/1 var(--f-mono);letter-spacing:.24em;margin-top:10px;color:rgba(255,255,255,.68);font-style:normal}
+
+/* ── 05 Scrim + Sheet (Fixed Proportions + Rich Rhine Cover Plate) ── */
+.stack{
+  height:340px;position:relative;background:#1a1c1e;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.stack .bg{
+  position:absolute;inset:-36px;
+  background:
+    radial-gradient(48% 58% at 32% 38%,rgba(233,82,28,.42),transparent 65%),
+    radial-gradient(45% 55% at 72% 60%,rgba(24,209,255,.28),transparent 65%),
+    radial-gradient(50% 50% at 50% 50%,rgba(212,162,89,.22),transparent 70%),
+    #141618;
+  filter:blur(26px) brightness(.62);
+}
+.stack .card-wrap{
+  position:relative;z-index:2;
+  width:348px;max-width:78%;
+  padding:8px;border:1px solid rgba(255,255,255,.42);
+  background:rgba(255,255,255,.06);
+}
+.stack .card-wrap .corner{position:absolute;width:12px;height:12px;border:1.5px solid #fff}
+.stack .c1{left:-10px;top:-10px;border-right:0;border-bottom:0}
+.stack .c2{right:-10px;top:-10px;border-left:0;border-bottom:0}
+.stack .c3{left:-10px;bottom:-10px;border-right:0;border-top:0}
+.stack .c4{right:-10px;bottom:-10px;border-left:0;border-top:0}
+
+.stack .card{
+  background:var(--paper);padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.55);
+}
+.stack .cover-plate{
+  height:186px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0f1215 0%,#1a1f24 62%,#121417 100%);
+  color:var(--ivory);padding:14px 16px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border:1px solid rgba(20,21,23,.14);
+}
+.stack .cover-ht{
+  position:absolute;inset:-35%;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(212,162,89,.24) 1px,transparent 1.2px);
+  background-size:7px 7px;transform:rotate(45deg);opacity:.55;
+}
+.stack .cover-svg{position:absolute;right:10px;bottom:14px;width:136px;height:136px;opacity:.92;pointer-events:none}
+.stack .cp-top{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;
+  font:600 8px/1 var(--f-mono);letter-spacing:.18em;color:var(--amber);
+}
+.stack .cp-top span.tag{background:var(--orange);color:#fff;padding:3px 6px}
+.stack .cp-mid{position:relative;z-index:1;max-width:65%}
+.stack .cp-mid b{display:block;font:700 22px/1.1 var(--f-disp);letter-spacing:-.02em;color:#fff}
+.stack .cp-mid em{display:block;font:600 10px/1.4 var(--f-sans);font-style:normal;color:rgba(244,241,234,.75);margin-top:6px}
+.stack .cp-bot{
+  position:relative;z-index:1;border-top:1px solid rgba(244,241,234,.18);padding-top:8px;
+  display:flex;justify-content:space-between;font:500 7.5px/1 var(--f-mono);letter-spacing:.16em;color:rgba(244,241,234,.62);
+}
+.stack .card .cap{
+  display:flex;justify-content:space-between;align-items:center;padding:9px 4px 2px;
+}
+.stack .card .cap b{font:700 9.5px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink)}
+.stack .card .cap s{text-decoration:none;font:600 8px/1 var(--f-mono);letter-spacing:.12em;color:var(--mute)}
+
+/* ── 06 Fixed Rule ── */
+.rule{padding:28px 30px}
+.rule h3{font:700 30px/1.16 var(--f-sans);letter-spacing:-.02em;transition:all .2s}
+.rule .line-wrap{margin-top:14px;position:relative;width:320px;max-width:100%}
+.rule .line{width:320px;max-width:100%;height:1px;background:var(--ink);position:relative}
+.rule .line::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;background:var(--crimson);transition:background var(--ease-ui)}
+.rule.orange .line::after{background:var(--orange)}
+.rule .gauge{
+  display:flex;justify-content:space-between;margin-top:6px;
+  font:500 8px/1 var(--f-mono);letter-spacing:.16em;color:var(--mute);
+}
+.rule p{margin-top:14px;font:400 12px/1.85 var(--f-sans);color:var(--ink-2);max-width:500px}
+
+/* ── 07 Chapter Capsules ── */
+.chaps{padding:24px 28px 28px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chap{
+  display:flex;align-items:center;gap:12px;border:1px solid rgba(20,21,23,.28);
+  padding:10px 12px;background:transparent;cursor:pointer;text-align:left;
+  transition:background var(--ease-ui),border-color var(--ease-ui);
+}
+.chap:hover{background:rgba(176,36,59,.05);border-color:var(--crimson)}
+.chap s{text-decoration:none;font:600 9.5px/1 var(--f-mono);color:var(--mute);letter-spacing:.08em;min-width:52px;font-variant-numeric:tabular-nums}
+.chap b{font:500 11.5px/1.25 var(--f-sans);letter-spacing:.01em;color:var(--ink)}
+.chap .dot{margin-left:auto;width:6px;height:6px;background:transparent;border:1px solid rgba(20,21,23,.25);transition:all var(--ease-ui)}
+.chap.unread .dot{background:var(--crimson);border-color:var(--crimson)}
+
+/* ── 08 Single Solid CTA ── */
+.cta{padding:28px 30px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;height:40px;
+  background:var(--crimson);color:#fff;font:600 11px/1 var(--f-sans);letter-spacing:.12em;
+  padding:0 26px;text-decoration:none;border:none;cursor:pointer;
+  transition:background var(--ease-ui);
+}
+.btn:hover{background:var(--crimson-deep)}
+.cta.orange .btn.solid{background:var(--orange)}
+.cta.orange .btn.solid:hover{background:var(--orange-deep)}
+.btn.ghost{
+  background:transparent;color:var(--ink);border:1px solid rgba(20,21,23,.38);
+  padding:0 22px;
+}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(20,21,23,.04)}
+.note{margin-left:auto;font:500 9.5px/1.6 var(--f-mono);color:var(--mute);letter-spacing:.06em}
+
+/* ── 09 Card Rail (TRUE Vertical Stacked Right-Edge Drawer) ── */
+.rails-stage{
+  min-height:348px;background:var(--slate);color:var(--ivory);
+  display:grid;grid-template-columns:1fr 278px;overflow:hidden;position:relative;
+}
+.rails-preview{
+  padding:24px 28px;display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid rgba(255,255,255,.12);
+  background:radial-gradient(80% 90% at 20% 25%,rgba(233,82,28,.08),transparent 65%),#0f1216;
+}
+.rails-preview .rp-top{display:flex;justify-content:space-between;align-items:center;font:600 8.5px/1 var(--f-mono);letter-spacing:.2em;color:var(--slate-mute)}
+.rails-preview .rp-card{
+  background:var(--paper);color:var(--ink);padding:16px 18px;
+  border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 36px rgba(0,0,0,.42);
+}
+.rails-preview .rp-card .rc-meta{
+  display:flex;justify-content:space-between;font:700 8.5px/1 var(--f-mono);letter-spacing:.16em;color:var(--orange);margin-bottom:8px;
+}
+.rails-preview .rp-card h4{font:700 18px/1.2 var(--f-sans);margin-bottom:6px}
+.rails-preview .rp-card p{font:400 11.5px/1.7 var(--f-sans);color:var(--ink-2)}
+.rails-preview .rp-foot{font:500 8px/1 var(--f-mono);letter-spacing:.16em;color:rgba(255,255,255,.45)}
+
+.rails-stack{
+  position:relative;padding:16px 14px 16px 26px;background:#16191e;
+  display:flex;flex-direction:column;justify-content:flex-start;
+}
+.rail-card{
+  position:relative;height:82px;margin-bottom:-34px;
+  background:#eae6da;color:var(--ink);
+  border:1px solid rgba(0,0,0,.28);
+  box-shadow:0 -4px 14px rgba(0,0,0,.28);
+  padding:9px 12px;cursor:pointer;text-align:left;
+  display:flex;align-items:flex-start;gap:10px;
+  transition:transform var(--ease-card),margin-bottom var(--ease-card),background var(--ease-ui),border-color var(--ease-ui);
+}
+.rail-card:last-child{margin-bottom:0}
+.rail-card:hover,.rail-card.on{
+  transform:translateX(-16px);
+  margin-bottom:6px;
+  background:#fff;
+  border-color:var(--orange);
+}
+.rail-card:last-child:hover,.rail-card:last-child.on{margin-bottom:0}
+.rail-card .th{
+  width:38px;height:28px;flex-shrink:0;
+  background:linear-gradient(135deg,#25282c,#464b52);
+  border:1px solid rgba(0,0,0,.2);position:relative;
+}
+.rail-card.on .th{background:linear-gradient(135deg,var(--orange),#9e310c)}
+.rail-card .rc-txt{display:flex;flex-direction:column;gap:2px}
+.rail-card .rc-txt b{font:700 9px/1.2 var(--f-mono);letter-spacing:.1em}
+.rail-card .rc-txt i{font:500 10px/1.25 var(--f-sans);color:var(--ink-2);font-style:normal}
+
+/* ── 10 Sheet On Desk ── */
+.desk{
+  height:350px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(65% 75% at 38% 35%,#d8d2c3 0%,#beb8a6 58%,#a39d8c 100%);
+}
+.desk::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(20,21,23,.06) 1px,transparent 1px);
+  background-size:10px 10px;opacity:.7;
+}
+.desk .sheet{
+  width:520px;max-width:84%;height:232px;background:var(--paper);
+  transform:perspective(1200px) rotateX(7deg) rotate(-7deg);
+  box-shadow:0 34px 60px rgba(0,0,0,.40),0 6px 14px rgba(0,0,0,.18);
+  position:relative;padding:18px 24px;border:1px solid rgba(20,21,23,.14);
+}
+.desk .sheet-head{
+  display:flex;justify-content:space-between;align-items:center;padding-left:28px;padding-right:86px;
+  font:600 8px/1 var(--f-mono);letter-spacing:.18em;color:var(--mute);
+  border-bottom:1px solid var(--hair);padding-bottom:8px;
+}
+.desk .sheet-title{
+  margin-top:12px;font:700 16px/1.25 var(--f-sans);letter-spacing:-.01em;color:var(--ink);
+}
+.desk .sheet-title span{
+  display:block;font:600 8.5px/1.3 var(--f-mono);letter-spacing:.16em;color:var(--orange);margin-top:4px;
+}
+.desk .sheet-body{
+  margin-top:12px;display:grid;grid-template-columns:1fr 120px;gap:16px;align-items:end;
+}
+.desk .sheet-lines{display:flex;flex-direction:column;gap:7px}
+.desk .sheet-lines div{display:flex;justify-content:space-between;border-bottom:1px solid rgba(20,21,23,.12);padding-bottom:4px;font:500 8.5px/1 var(--f-mono);color:var(--ink-2)}
+.desk .sheet-lines div b{color:var(--ink);font-weight:700}
+.desk .sheet-diagram{
+  border:1px solid var(--hair);padding:6px;background:rgba(20,21,23,.025);
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  font:600 7px/1 var(--f-mono);letter-spacing:.12em;color:var(--mute);
+}
+.desk .sheet .stamp{
+  position:absolute;right:18px;top:16px;
+  border:2px solid var(--crimson);color:var(--crimson);
+  font:700 10.5px/1 var(--f-sans);letter-spacing:.18em;padding:6px 9px;
+  transform:rotate(-11deg);opacity:.88;
+  box-shadow:0 0 0 1px rgba(176,36,59,.18) inset;
+}
+/* Metallic 3D-shaded paperclip */
+.desk .clip{
+  position:absolute;left:22px;top:-14px;width:20px;height:52px;
+  border-radius:10px;transform:rotate(-2deg);
+  border:3px solid transparent;
+  background:
+    linear-gradient(var(--paper),var(--paper)) padding-box,
+    linear-gradient(135deg,#f5f5f2 0%,#9b978c 42%,#55524b 65%,#d3d0c7 100%) border-box;
+  box-shadow:3px 6px 10px rgba(0,0,0,.32),inset 1px 1px 2px rgba(0,0,0,.18);
+  z-index:3;
+}
+.desk .clip::after{
+  content:"";position:absolute;left:3px;top:10px;right:3px;bottom:6px;
+  border:2px solid #8a867c;border-top:0;border-radius:0 0 6px 6px;
+}
+
+/* ── 11 Clipped Page Indicator (Authentic Hypergryph Tuck-Clipped Motif) ── */
+.pager-stage{
+  background:var(--ak-dark);color:#fff;padding:34px 32px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  position:relative;overflow:hidden;
+}
+.pager-stage.light{background:var(--paper);color:var(--ink)}
+.pager-group{position:relative;display:flex;align-items:flex-end}
+.pager-num-clip{
+  position:relative;width:136px;height:82px;overflow:hidden;
+}
+.pager-big{
+  position:absolute;left:0;top:-6px;
+  font:700 124px/.82 var(--f-wide);letter-spacing:-.04em;
+  color:var(--cyan);font-variant-numeric:tabular-nums;
+  transition:color var(--ease-ui);
+}
+.pager-stage.orange .pager-big{color:var(--orange)}
+.pager-tuck{
+  position:relative;z-index:2;
+  background:var(--ak-dark);
+  border-top:1px solid rgba(255,255,255,.36);
+  padding:8px 18px 4px 14px;
+  margin-left:-44px;
+  margin-bottom:0;
+  display:flex;flex-direction:column;gap:5px;
+  transition:background var(--ease-ui);
+}
+.pager-stage.light .pager-tuck{background:var(--paper);border-top-color:var(--ink)}
+.pager-tuck .frac{
+  font:600 18px/1 var(--f-wide);letter-spacing:.04em;font-variant-numeric:tabular-nums;
+}
+.pager-tuck .frac s{text-decoration:none;color:rgba(255,255,255,.45);margin:0 4px}
+.pager-stage.light .pager-tuck .frac s{color:var(--mute)}
+.pager-tuck .badge{
+  font:700 9.5px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:#fff;
+}
+.pager-stage.light .pager-tuck .badge{color:var(--ink)}
+
+.pager-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+}
+.pager-right .nm{text-align:right}
+.pager-right .nm b{display:block;font:700 11px/1 var(--f-disp);letter-spacing:.2em}
+.pager-right .nm s{text-decoration:none;display:block;font:500 8.5px/1 var(--f-mono);letter-spacing:.2em;color:rgba(255,255,255,.55);margin-top:5px}
+.pager-stage.light .pager-right .nm s{color:var(--mute)}
+.pager-ctrls{display:flex;gap:6px}
+.pager-ctrls button{
+  border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;
+  padding:5px 10px;font:600 8.5px/1 var(--f-mono);letter-spacing:.14em;cursor:pointer;
+}
+.pager-ctrls button:hover{border-color:var(--cyan);color:var(--cyan)}
+.pager-stage.light .pager-ctrls button{border-color:var(--hair);color:var(--ink)}
+
+/* ── 12 White Function Bar (5 Bespoke Inline SVG Icons) ── */
+.fbar{
+  background:var(--slate-2);padding:28px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+  position:relative;
+}
+.fbar .lbl{
+  font:600 8.5px/1.9 var(--f-mono);letter-spacing:.2em;color:rgba(255,255,255,.52);
+}
+.fbar .lbl b{display:block;color:#fff;font-size:10px;margin-bottom:4px}
+.fbar .col{width:248px;display:flex;flex-direction:column;border:1px solid rgba(255,255,255,.2)}
+.fbar a{
+  display:flex;align-items:center;gap:11px;
+  background:#fff;color:#111;text-decoration:none;
+  font:500 11px/1 var(--f-sans);height:34px;padding:0 12px;
+  border-bottom:1px solid rgba(0,0,0,.12);
+  transition:background var(--ease-ui),padding-left var(--ease-ui);
+}
+.fbar a:last-child{border-bottom:none}
+.fbar a:hover{background:#e6f9ff;padding-left:15px}
+.fbar a svg{width:16px;height:16px;flex:0 0 16px;stroke:#111;fill:none;stroke-width:1.4;transition:transform var(--ease-ui)}
+.fbar a:hover svg{transform:translateX(1px)}
+.fbar a s{text-decoration:none;margin-left:auto;font:600 8px/1 var(--f-mono);color:var(--mute);letter-spacing:.1em}
+
+/* ── Footer ── */
+.foot{
+  margin-top:56px;border-top:1px solid var(--hair);padding-top:18px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+}
+.foot p{font:400 9.5px/1.8 var(--f-mono);letter-spacing:.05em;color:var(--mute);max-width:740px}
+.foot b{font:700 9.5px/1.4 var(--f-mono);letter-spacing:.2em;color:var(--ink)}
+
+@media (max-width:1080px){
+  .cross-nav{display:none}
+  .matrix-grid{grid-template-columns:1fr}
+  .mx-col{border-right:none;border-bottom:1px solid var(--hair)}
+  .depts-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  :root{--mar:24px;--rail-w:136px}
+  .sec{grid-template-columns:1fr;gap:12px}
+  .hero{height:480px}
+  .hero-type-fill,.hero-type-stroke{font-size:150px}
+  .hero-stagger{display:none}
+  .chaps{grid-template-columns:1fr}
+  .rails-stage{grid-template-columns:1fr;height:auto}
+  .rails-stack{border-top:1px solid rgba(255,255,255,.12)}
+  .nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="gridov" id="gridov" aria-hidden="true">
+  <div class="cols">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="#top" title="Pattern Board Top">
+      <svg class="brand-mark" viewBox="0 0 92 28" aria-hidden="true">
+        <path d="M8 6v16M0 14h16" stroke="#141517" stroke-width="2.4" stroke-linecap="square"/>
+        <path d="M22 14h14" stroke="#e9521c" stroke-width="2.4" stroke-linecap="square"/>
+        <path d="M42 10h14M42 18h14" stroke="#141517" stroke-width="2.4" stroke-linecap="square"/>
+        <circle cx="70" cy="14" r="6" fill="none" stroke="#141517" stroke-width="2.2"/>
+        <circle cx="84" cy="14" r="6" fill="none" stroke="#141517" stroke-width="2.2"/>
+        <path d="M76 14h2" stroke="#e9521c" stroke-width="2.2"/>
+      </svg>
+      <div class="brand-txt">
+        <b>RHINE LAB</b>
+        <span>PATTERN BOARD v0.18</span>
+      </div>
+    </a>
+
+    <div class="cross-nav" aria-label="Starter Pages">
+      <a href="index.html">DOSSIER</a>
+      <a href="motion-lab.html">MOTION LAB</a>
+      <a href="scene3d.html">3D ROLL</a>
+    </div>
+
+    <nav class="nav" aria-label="Pattern Sections">
+      <a href="#m00" class="on"><em>Matrix</em><i>差异矩阵</i></a>
+      <a href="#m01"><em>Chrome</em><i>官网母题</i></a>
+      <a href="#m05"><em>Paper</em><i>纸面档案</i></a>
+      <a href="#m09"><em>Drawer</em><i>交互控件</i></a>
+    </nav>
+
+    <div class="top-tools">
+      <button type="button" class="grid-btn" id="gridBtn" aria-pressed="false">
+        <span class="k">[G]</span> GRID 12×8
+      </button>
+      <div class="pgind" id="topPg">
+        <div class="pgind-clip"><div class="pgind-big" id="topPgBig">00</div></div>
+        <div class="pgind-meta">
+          <div class="frac" id="topPgFrac">00 / 12</div>
+          <div class="sec-nm" id="topPgName">MATRIX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-art"></div>
+  <div class="hero-halftone"></div>
+  <!-- Diagonal diamond wireframe SVG -->
+  <svg class="hero-wire" viewBox="0 0 1440 540" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(255,255,255,0.08)" stroke-width="1" fill="none">
+      <line x1="0" y1="540" x2="540" y2="0"/>
+      <line x1="220" y1="540" x2="760" y2="0"/>
+      <line x1="440" y1="540" x2="980" y2="0"/>
+      <line x1="660" y1="540" x2="1200" y2="0"/>
+      <line x1="880" y1="540" x2="1420" y2="0"/>
+      <line x1="0" y1="0" x2="540" y2="540"/>
+      <line x1="220" y1="0" x2="760" y2="540"/>
+      <line x1="440" y1="0" x2="980" y2="540"/>
+      <line x1="660" y1="0" x2="1200" y2="540"/>
+      <line x1="880" y1="0" x2="1420" y2="540"/>
+    </g>
+    <g stroke="rgba(24,209,255,0.28)" stroke-width="1" fill="none">
+      <polygon points="780,118 906,244 780,370 654,244"/>
+      <circle cx="780" cy="244" r="3" fill="#18d1ff" stroke="none"/>
+      <circle cx="906" cy="244" r="2.5" fill="#fff" stroke="none"/>
+    </g>
+  </svg>
+
+  <div class="hero-frame-top"></div>
+  <div class="hero-frame-bot"></div>
+
+  <div class="hero-top-meta">
+    <span>HYPERGRYPH LIVE CSS AUDIT · AK / TERRA HISTORICUS / RHINE LAB</span>
+    <span>SCAFFOLD: 1PX HAIRLINE + 196PX UTILITY RAIL</span>
+  </div>
+
+  <div class="hero-bleed">
+    <div class="hero-type-fill">OFFICIAL</div>
+    <div class="hero-type-stroke">OFFICIAL</div>
+  </div>
+
+  <div class="hero-block">
+    <div class="bk-top">MEASURED REFERENCE<span>#18D1FF</span></div>
+    <div class="bk-bot">SOLID GEOMETRY BLOCK<br>HARD-EDGE · ZERO RADIUS<br>AK.HYPERGRYPH.COM</div>
+  </div>
+
+  <div class="hero-stagger">
+    <div class="st-lbl">WORLD / LINEAGE</div>
+    <div class="st-lines"><span></span><span></span><span></span></div>
+  </div>
+
+  <div class="hero-cap">
+    <h1>官方母题与差异化样板</h1>
+    <p>一边是 Hypergryph 官方站点（明日方舟官网、泰拉记事社、鹰角网络）的 1px 结构线与 12 项实测版式母题；一边是《莱茵生命：访问 / 孤星》特有的太空生命科学实验室体系。把两者放到同一张对照板上，一眼看清什么是共用的官方骨架，什么是莱茵生命独有的语法。</p>
+    <div class="meta">
+      <span>PL.00—12</span>
+      <span>1PX VIEWPORT FRAME</span>
+      <span class="or">RHINE LAB v0.18.0</span>
+    </div>
+  </div>
+
+  <div class="hero-bot-strip">
+    <span>TRIMOUNTS // LON 109.84° · LAT 31.22°</span>
+    <span>VIEWPORT <b id="vpReadout">1440 × 900</b></span>
+  </div>
+
+  <aside class="hero-rail" aria-label="Hero Utility Rail">
+    <div class="rail-idx">
+      <div class="rail-clip"><div class="big">13</div></div>
+      <div class="rail-clip-mask">
+        <div class="row">// 00 / 12</div>
+        <div class="sub">MOTIFS &amp; LINEAGE</div>
+      </div>
+    </div>
+
+    <div class="rail-lineage">
+      <div class="item"><span class="sw" style="background:var(--cyan)"></span><span>ARKNIGHTS<br>#0D0D0F + #18D1FF</span></div>
+      <div class="item"><span class="sw" style="background:var(--crimson)"></span><span>TERRA HIST.<br>#F7F7F7 + #B0243B</span></div>
+      <div class="item"><span class="sw" style="background:var(--orange)"></span><span>RHINE LAB<br>#F6F4EE + #E9521C</span></div>
+    </div>
+
+    <div class="rail-foot">
+      <strong>PRESS [G]</strong>
+      12-COL × 8PX BASELINE<br>SELF-CONTAINED SPECIMEN
+    </div>
+  </aside>
+</section>
+
+<div class="wrap">
+
+  <!-- 00: DIFFERENTIATION MATRIX -->
+  <section class="sec rhine" id="m00" data-pg="00" data-name="MATRIX">
+    <div class="no">00<s>MATRIX</s><span class="src-pill">LINEAGE</span></div>
+    <div>
+      <h2>莱茵生命 vs 官方基准差异矩阵<em>Differentiation Matrix</em></h2>
+      <div class="sub">先分清「像鹰角官方」和「像莱茵生命」的边界：<b>ak.hypergryph.com</b> 主打黑场与 <code class="tk">#18D1FF</code> 战术几何；<b>泰拉记事社</b> 主打纸面归档与 <code class="tk">#B0243B</code> 朱红印章；<b>莱茵生命</b> 继承二者的 1px 发丝线与克制取舍，再叠加 NASA 1975 仪器手册 × Dieter Rams × 磁带未来主义（<b><code class="tk">＋ − ＝ ∞</code></b>、45° 网点、10 个业务部门建制）。</div>
+      <div class="src">BLUEPRINT: design-spec-v0.18.md · official-pages.md · 总设十科（FILES RL-01..RL-10）</div>
+
+      <div class="frame">
+        <div class="matrix-grid">
+          <!-- Column 1: Baseline Arknights -->
+          <div class="mx-col ak">
+            <div class="mx-hd">
+              <div class="mx-tag">01 / BASELINE TACTICAL</div>
+              <div class="mx-title">明日方舟官网</div>
+              <div class="mx-url">ak.hypergryph.com</div>
+            </div>
+            <div class="mx-specimen">
+              <svg class="mx-ak-wire" viewBox="0 0 320 132" preserveAspectRatio="none" aria-hidden="true">
+                <line x1="0" y1="132" x2="132" y2="0" stroke="rgba(255,255,255,.12)"/>
+                <line x1="90" y1="132" x2="222" y2="0" stroke="rgba(255,255,255,.12)"/>
+                <line x1="180" y1="132" x2="312" y2="0" stroke="rgba(255,255,255,.12)"/>
+                <line x1="0" y1="24" x2="320" y2="24" stroke="rgba(255,255,255,.16)"/>
+              </svg>
+              <div class="mx-ak-blk">SOLID BLOCK #18D1FF</div>
+              <div class="mx-ak-idx"><span class="num">00</span><span class="lbl">// 00 / 05<br>HOMEPAGE</span></div>
+            </div>
+            <div class="mx-rows">
+              <div class="mx-row"><b>Surface &amp; Accent</b>Carbon <code class="tk">#0D0D0F</code> / <code class="tk">#181A1D</code> + 单一高亮 <code class="tk">#18D1FF</code>（实测出现 42 次）
+                <div class="swatches">
+                  <span class="sw-chip"><i style="background:#0d0d0f"></i>#0D0D0F</span>
+                  <span class="sw-chip"><i style="background:#18d1ff"></i>#18D1FF</span>
+                </div>
+              </div>
+              <div class="mx-row"><b>Structural Scaffold</b>全视口 1px 发丝线框 + 右侧 ~180px 功能轨 + 对角菱形线框 + 交错长度下划线</div>
+              <div class="mx-row"><b>Typography &amp; Motion</b><code class="tk">Novecento Wide</code> / <code class="tk">Bender</code> + <code class="tk">Source Han Sans</code>；300ms 干脆微交互，静默进入</div>
+            </div>
+          </div>
+
+          <!-- Column 2: Terra Historicus -->
+          <div class="mx-col terra">
+            <div class="mx-hd">
+              <div class="mx-tag">02 / EDITORIAL ARCHIVE</div>
+              <div class="mx-title">泰拉记事社</div>
+              <div class="mx-url">comic.hypergryph.com</div>
+            </div>
+            <div class="mx-specimen">
+              <div class="mx-terra-sheet">
+                <div class="st">已归档</div>
+                <div class="ln"></div>
+                <div class="ct">开始阅读</div>
+              </div>
+            </div>
+            <div class="mx-rows">
+              <div class="mx-row"><b>Surface &amp; Accent</b>冷中性纸 <code class="tk">#F7F7F7</code> + 五档炭黑 + 朱红 <code class="tk">#B0243B</code> 印章/唯一实心 CTA
+                <div class="swatches">
+                  <span class="sw-chip"><i style="background:#f7f7f7"></i>#F7F7F7</span>
+                  <span class="sw-chip"><i style="background:#b0243b"></i>#B0243B</span>
+                </div>
+              </div>
+              <div class="mx-row"><b>Structural Scaffold</b>桌面透视纸（<code class="tk">-7°</code>）+ 320px 固定分隔线 + 2 列胶囊目录 + 右缘竖排抽屉卡</div>
+              <div class="mx-row"><b>Typography &amp; Motion</b><code class="tk">Geometos</code> / <code class="tk">Gilroy</code> + <code class="tk">Source Han Sans CN</code>；<code class="tk">.4s cubic-bezier(.22,.58,.12,.98)</code> 抽屉手感</div>
+            </div>
+          </div>
+
+          <!-- Column 3: Rhine Lab -->
+          <div class="mx-col rhine">
+            <div class="mx-hd">
+              <div class="mx-tag">03 / AEROSPACE LAB SYSTEM</div>
+              <div class="mx-title">莱茵生命 · 访问 / 孤星</div>
+              <div class="mx-url">RHINE LAB INSTRUMENTAL v0.18</div>
+            </div>
+            <div class="mx-specimen">
+              <div class="mx-rh-ht"></div>
+              <div class="mx-rh-top">
+                <svg width="64" height="18" viewBox="0 0 92 28" aria-hidden="true">
+                  <path d="M8 6v16M0 14h16" stroke="#f4f1ea" stroke-width="2.4"/>
+                  <path d="M22 14h14" stroke="#e9521c" stroke-width="2.4"/>
+                  <path d="M42 10h14M42 18h14" stroke="#f4f1ea" stroke-width="2.4"/>
+                  <circle cx="70" cy="14" r="6" fill="none" stroke="#f4f1ea" stroke-width="2.2"/>
+                  <circle cx="84" cy="14" r="6" fill="none" stroke="#f4f1ea" stroke-width="2.2"/>
+                </svg>
+                <span class="mx-rh-badge">FILE X-001</span>
+              </div>
+              <div class="mx-rh-bot">
+                <span>45° HALFTONE · CASSETTE</span>
+                <span>10 SECTIONS</span>
+              </div>
+            </div>
+            <div class="mx-rows">
+              <div class="mx-row"><b>Dual-Mode Palette</b>暖仪器纸 <code class="tk">#F6F4EE</code> / 深板 <code class="tk">#0E1114</code> + 航天橙 <code class="tk">#E9521C</code>（≤5%）+ 琥珀 <code class="tk">#D4A259</code>
+                <div class="swatches">
+                  <span class="sw-chip"><i style="background:#f6f4ee"></i>#F6F4EE</span>
+                  <span class="sw-chip"><i style="background:#0e1114"></i>#0E1114</span>
+                  <span class="sw-chip"><i style="background:#e9521c"></i>#E9521C</span>
+                  <span class="sw-chip"><i style="background:#d4a259"></i>#D4A259</span>
+                </div>
+              </div>
+              <div class="mx-row"><b>Hardware &amp; Texture</b>几何矢量 <code class="tk">＋ − ＝ ∞</code> 双盘磁带徽标 + 45° 旋转半调网点 + 磨砂聚碳酸酯 + 10 科建制</div>
+              <div class="mx-row"><b>Discipline &amp; Motion</b><code class="tk">outCubic</code> / 临界阻尼 <code class="tk">spring</code> + 2D 确定性乱码 + <code class="tk">X-001</code>/<code class="tk">C-023</code> 密级；<b>禁止霓虹绿 <code class="tk">#B9E432</code> 泛滥</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10 Canonical Rhine Lab Sections Reference Strip -->
+        <div class="depts-bar">
+          <div class="depts-hd">
+            <strong>CANONICAL RHINE LAB TAXONOMY · 总设十科（FILES RL-01 — RL-10）</strong>
+            <span>ARCHIVE REFS: <b>X-001</b> (BUSINESS USE) &nbsp;·&nbsp; <b>C-023</b> (HIGHLY CONFIDENTIAL / LAB-1)</span>
+          </div>
+          <div class="depts-grid">
+            <div class="dept-chip"><div class="c-top"><span>CMPT CTRL</span><s>RL-01</s></div><div class="c-zh">总辖构件科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>STRU</span><s>RL-02</s></div><div class="c-zh">结构科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>ECO</span><s>RL-03</s></div><div class="c-zh">生态科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>NRG</span><s>RL-04</s></div><div class="c-zh">能源科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>ORIG</span><s>RL-05</s></div><div class="c-zh">源石技艺应用科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>SCIEN</span><s>RL-06</s></div><div class="c-zh">科学考察科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>DEF</span><s>RL-07</s></div><div class="c-zh">防卫科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>ENG</span><s>RL-08</s></div><div class="c-zh">工程科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>BSN</span><s>RL-09</s></div><div class="c-zh">商务科</div></div>
+            <div class="dept-chip"><div class="c-top"><span>HRI</span><s>RL-10</s></div><div class="c-zh">人力资源考察科</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01: LOADING CHROME -->
+  <section class="sec ak" id="m01" data-pg="01" data-name="CHROME">
+    <div class="no">01<s>CHROME</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>装载屏 chrome<em>Loading Chrome</em></h2>
+      <div class="sub">1px 发丝线横贯上下距边 34px，四角与竖向网格分界落短刻度；中央置入精确矢量 <b>莱茵生命 / <code class="tk">＋ − ＝ ∞</code></b> 字标与 2px 进度细线；左下版权、底端 <code class="tk">&gt;&gt; LOADING</code> 与 <code class="tk">///</code> 遥测状态栏。整屏静谧克制，只有细线扫过。</div>
+      <div class="src">SOURCE: ak.hypergryph.com 首屏装载壳（去掉了旧版右下浮动提示盒的遮挡冲突）</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 01 · LOADING CHROME</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" id="bootSweepBtn">SWEEP LOOP</button>
+            <button type="button" class="tgl" id="bootSimBtn">SIMULATE 0→100%</button>
+          </div>
+        </div>
+        <div class="boot">
+          <div class="rail t"></div><div class="rail b"></div>
+          <div class="grid-v" style="left:18%"></div><div class="grid-v" style="left:36%"></div>
+          <div class="grid-v" style="left:64%"></div><div class="grid-v" style="left:82%"></div>
+          <div class="tick" style="left:22px;top:34px"></div><div class="tick" style="right:22px;top:34px"></div>
+          <div class="tick" style="left:22px;bottom:34px"></div><div class="tick" style="right:22px;bottom:34px"></div>
+          <div class="tick-h" style="left:18px;top:34px"></div><div class="tick-h" style="right:18px;top:34px"></div>
+
+          <div class="logo">
+            <svg width="88" height="22" viewBox="0 0 92 28" aria-hidden="true">
+              <path d="M8 6v16M0 14h16" stroke="#ffffff" stroke-width="2.3"/>
+              <path d="M22 14h14" stroke="#e9521c" stroke-width="2.3"/>
+              <path d="M42 10h14M42 18h14" stroke="#ffffff" stroke-width="2.3"/>
+              <circle cx="70" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+              <circle cx="84" cy="14" r="6" fill="none" stroke="#ffffff" stroke-width="2.1"/>
+              <path d="M76 14h2" stroke="#18d1ff" stroke-width="2.1"/>
+            </svg>
+            <b>莱茵生命</b>
+            <div class="sub-en">RHINE LAB · COLUMBIA</div>
+            <div class="bar sweeping" id="bootBar"><i id="bootFill"></i></div>
+          </div>
+
+          <div class="bc" id="bootStatus">&gt;&gt; LOADING — 38%</div>
+          <div class="bl">© HYPERGRYPH / RHINE LAB</div>
+          <div class="br">RHINE&nbsp;LAB<s>///</s>ak.hypergryph.com</div>
+          <div class="br-bot">TELEMETRY SYNC · STANDBY</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02: BILINGUAL NAV -->
+  <section class="sec ak" id="m02" data-pg="02" data-name="NAV">
+    <div class="no">02<s>NAV</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>双语导航<em>Bilingual Nav</em></h2>
+      <div class="sub">英文全大写 11px / 字距 2px / 700，中文 9px 紧贴其下并降到弱化灰；当前项激活 2px 下划线（长度严格等于英文词宽，过渡 <code class="tk">.3s</code>）。支持切换官方青 <code class="tk">#18D1FF</code> 与莱茵橙 <code class="tk">#E9521C</code> 两种单色模态。</div>
+      <div class="src">SOURCE: ak.hypergryph.com 顶栏（active = #18d1ff + underline · 点击任意标签切换激活态）</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 02 · INTERACTIVE BILINGUAL TABS</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" data-nav-mode="cyan">AK CYAN #18D1FF</button>
+            <button type="button" class="tgl" data-nav-mode="orange">RHINE ORANGE #E9521C</button>
+          </div>
+        </div>
+        <div class="bnav-stage mode-cyan" id="bnavStage">
+          <button type="button" class="bnav-tab on" data-tab="INFORMATION"><em>INFORMATION</em><i>情报</i></button>
+          <button type="button" class="bnav-tab" data-tab="OPERATOR"><em>OPERATOR</em><i>干员</i></button>
+          <button type="button" class="bnav-tab" data-tab="WORLD"><em>WORLD</em><i>设定</i></button>
+          <button type="button" class="bnav-tab" data-tab="MEDIA"><em>MEDIA</em><i>参演万象</i></button>
+          <button type="button" class="bnav-tab" data-tab="ARCHIVE"><em>RHINE ARCHIVE</em><i>莱茵档案</i></button>
+          <div class="bnav-readout" id="bnavReadout">ACTIVE: INFORMATION<br>TRANSITION: 0.3s EASE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03: BLEEDING TYPE -->
+  <section class="sec ak" id="m03" data-pg="03" data-name="TYPE">
+    <div class="no">03<s>TYPE</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>巨型字裁切与交错底线<em>Bleeding Type + Staggered Rules</em></h2>
+      <div class="sub">英文词标做到 200px 以上并向画框外出血，叠一层 <code class="tk">1.4px</code> 描边错位构成双层套印，背后铺 45° 旋转半调网点场；左下角配合官方标志性的「递减长度水平下划线」（<code class="tk">WORLD</code> 三档长度线）。</div>
+      <div class="src">SOURCE: ak.hypergryph.com hero「ARKNIGHTS」+ WORLD Staggered Underlines</div>
+      <div class="frame">
+        <div class="crop">
+          <div class="ht"></div>
+          <div class="a">RHINE</div>
+          <div class="b">RHINE</div>
+          <div class="stagger-box">
+            <span>WORLD / TRIMOUNTS</span>
+            <i></i><i></i><i></i>
+          </div>
+          <div class="n">220PX / TRACKING −0.07EM / BLEED −2% / 45° HALFTONE</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04: SOLID BLOCK OVER ART -->
+  <section class="sec ak" id="m04" data-pg="04" data-name="BLOCK">
+    <div class="no">04<s>BLOCK</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>纯色几何块压影像<em>Solid Block Over Art</em></h2>
+      <div class="sub">硬边矩形、零圆角、零渐变、零阴影，高饱和纯色块直接切入巨型裁切字与矢量地貌景观之间，覆盖 15–36% 画面。<b>一页只允许用一次</b>；切到莱茵模式时替换为唯一航天橙色块。</div>
+      <div class="src">SOURCE: ak.hypergryph.com hero 左上青色块（#18d1ff）</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 04 · HARD-EDGE BLOCK OVER PROCEDURAL HORIZON</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" data-blk-mode="cyan">AK CYAN #18D1FF</button>
+            <button type="button" class="tgl" data-blk-mode="orange">RHINE ORANGE #E9521C</button>
+          </div>
+        </div>
+        <div class="over" id="overStage">
+          <svg class="landscape" viewBox="0 0 1100 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#171b20"/>
+                <stop offset="55%" stop-color="#202830"/>
+                <stop offset="100%" stop-color="#0d0f12"/>
+              </linearGradient>
+              <radialGradient id="orbG" cx="72%" cy="32%" r="42%">
+                <stop offset="0%" stop-color="#d4a259" stop-opacity=".42"/>
+                <stop offset="50%" stop-color="#e9521c" stop-opacity=".14"/>
+                <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1100" height="270" fill="url(#skyG)"/>
+            <rect width="1100" height="270" fill="url(#orbG)"/>
+            <!-- Procedural orbital arc + mountain horizon -->
+            <ellipse cx="780" cy="180" rx="340" ry="110" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1" stroke-dasharray="4 6"/>
+            <ellipse cx="780" cy="180" rx="230" ry="74" fill="none" stroke="rgba(24,209,255,.26)" stroke-width="1"/>
+            <path d="M360 270 L510 178 L620 206 L760 124 L890 190 L980 156 L1100 218 L1100 270 Z" fill="#101316" opacity=".88"/>
+            <path d="M360 270 L510 178 L620 206 L760 124 L890 190 L980 156 L1100 218" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+            <line x1="760" y1="36" x2="760" y2="124" stroke="rgba(255,255,255,.35)" stroke-width="1"/>
+            <circle cx="760" cy="76" r="4" fill="#fff"/>
+          </svg>
+          <div class="bg-letters">RHO // 1098</div>
+          <div class="blk">
+            <span class="top-tag">ZERO RADIUS · 1× PER PAGE</span>
+            <span id="blkLabel">CALIBRATION<br>BLOCK / 36% W<br>#18D1FF</span>
+          </div>
+          <div class="txt"><b>真理之影<br>映于特里蒙上空</b><i>LONE TRAIL — ORBITAL HORIZON 1098</i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05: SCRIM + SHEET -->
+  <section class="sec" id="m05" data-pg="05" data-name="CARD">
+    <div class="no">05<s>CARD</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>模糊背景 + 前景纸卡<em>Scrim + Sheet</em></h2>
+      <div class="sub">背景取当前卷宗封面作 <b>blur(26px) brightness(.62)</b> 压暗，前景以完整比例的莱茵档案封面图版居中呈现（45° 半调网点 + 轨迹矢量 + <code class="tk">RL-1421</code> 排版），外框加 1px 半透明白边与紧贴四角的短定位角标。</div>
+      <div class="src">SOURCE: terra-historicus 漫画详情页（修复旧版空白拉伸卡片为标准出版比例图版）</div>
+      <div class="frame">
+        <div class="stack">
+          <div class="bg"></div>
+          <div class="card-wrap">
+            <div class="corner c1"></div><div class="corner c2"></div>
+            <div class="corner c3"></div><div class="corner c4"></div>
+            <div class="card">
+              <div class="cover-plate">
+                <div class="cover-ht"></div>
+                <svg class="cover-svg" viewBox="0 0 140 140" aria-hidden="true">
+                  <circle cx="72" cy="70" r="52" fill="none" stroke="rgba(244,241,234,.22)" stroke-width="1"/>
+                  <ellipse cx="72" cy="70" rx="58" ry="22" transform="rotate(-24 72 70)" fill="none" stroke="#d4a259" stroke-width="1.2"/>
+                  <circle cx="72" cy="70" r="16" fill="none" stroke="#e9521c" stroke-width="1.4"/>
+                  <circle cx="114" cy="48" r="3" fill="#e9521c"/>
+                  <path d="M18 118h36M18 124h22" stroke="rgba(244,241,234,.4)" stroke-width="1"/>
+                </svg>
+                <div class="cp-top">
+                  <span>FILE RL-1421</span>
+                  <span class="tag">LONE TRAIL</span>
+                </div>
+                <div class="cp-mid">
+                  <b>RHINE LAB<br>DOSSIER</b>
+                  <em>罗德岛源石记事 · 莱茵生命</em>
+                </div>
+                <div class="cp-bot">
+                  <span>CONFIDENTIALITY: BUSINESS USE</span>
+                  <span>COLUMBIA</span>
+                </div>
+              </div>
+              <div class="cap"><b>RHINE LAB / 1421</b><s>20 CHAPTERS · ARCHIVE</s></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06: FIXED RULE -->
+  <section class="sec" id="m06" data-pg="06" data-name="RULE">
+    <div class="no">06<s>RULE</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>固定长度分隔线<em>Fixed Rule</em></h2>
+      <div class="sub">标题之下固定一条 <b>320px</b> 的 1px 实线，<b>不随标题长度变化</b>，末端压一枚 6px 方块（归档态用朱红 <code class="tk">#B0243B</code>，运行态可切换航天橙 <code class="tk">#E9521C</code>）。用右上切换验证短标题与长标题下线长恒定。</div>
+      <div class="src">SOURCE: terra-historicus 详情页标题下横线</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 06 · FIXED 320PX RULE INVARIANCE</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" id="ruleLenBtn">TITLE: LONG</button>
+            <button type="button" class="tgl" id="ruleClrBtn">END-CAP: CRIMSON</button>
+          </div>
+        </div>
+        <div class="rule" id="ruleDemo">
+          <h3 id="ruleTitle">罗德岛源石记事<br>莱茵生命特别观测记录</h3>
+          <div class="line-wrap">
+            <div class="line"></div>
+            <div class="gauge"><span>0PX</span><span>FIXED 320PX RULE</span></div>
+          </div>
+          <p>伊芙利特在罗德岛上遇到了一位不速之客。她的出现让赫默与塞雷娅各自从她身上看到了过去的影子——特里蒙总设十科的旧卷宗由此重新启封。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07: CHAPTER CAPSULES -->
+  <section class="sec" id="m07" data-pg="07" data-name="INDEX">
+    <div class="no">07<s>INDEX</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>章节胶囊网格<em>Chapter Capsules</em></h2>
+      <div class="sub">1px 描边 + 无圆角、2 列等宽、内边距 10px 12px；编号在左使用等宽 tabular-nums，标题右接，未读/重点条目右端置 6px 实心方块。点击任意条目可切换已读/未读状态。</div>
+      <div class="src">SOURCE: terra-historicus 章节目录（结合莱茵生命 File 编号）</div>
+      <div class="frame">
+        <div class="chaps" id="chapGrid">
+          <button type="button" class="chap unread"><s>FINAL</s><b>过往荆棘，誓约不灭</b><span class="dot"></span></button>
+          <button type="button" class="chap unread"><s>EX.03</s><b>Silence / 赫默观测日志</b><span class="dot"></span></button>
+          <button type="button" class="chap"><s>RL-01</s><b>CMPT CTRL · 总辖构件科建制</b><span class="dot"></span></button>
+          <button type="button" class="chap unread"><s>RL-06</s><b>SCIEN · 科学考察科孤星报告</b><span class="dot"></span></button>
+          <button type="button" class="chap"><s>X-001</s><b>特里蒙总部公共事务摘要</b><span class="dot"></span></button>
+          <button type="button" class="chap"><s>C-023</s><b>Lab-1 Diαbolic Crisis 封存条</b><span class="dot"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08: SINGLE SOLID CTA -->
+  <section class="sec" id="m08" data-pg="08" data-name="CTA">
+    <div class="no">08<s>CTA</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>唯一实心 CTA<em>Single Solid CTA</em></h2>
+      <div class="sub">整页只允许<b>一个</b>实心主按钮，其余操作全部退为 1px 描边 ghost 或文字链接；无圆角、字距 <code class="tk">.12em</code>、高 40px。同一版面绝不让朱红与航天橙实心块同时出现。</div>
+      <div class="src">SOURCE: terra-historicus「开始阅读」（#b0243b）× Rhine Lab 运行态（#e9521c）</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 08 · ONE SOLID CTA RULE</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" data-cta-mode="crimson">TERRA CRIMSON #B0243B</button>
+            <button type="button" class="tgl" data-cta-mode="orange">RHINE ORANGE #E9521C</button>
+          </div>
+        </div>
+        <div class="cta" id="ctaStage">
+          <a class="btn solid" href="#m08" id="ctaPrimary">开始阅读 · ACCESS</a>
+          <a class="btn ghost" href="#m08">加入收藏 · BOOKMARK</a>
+          <a class="btn ghost" href="#m08">导出索引 · INDEX</a>
+          <span class="note">SOLID ×1 · GHOST ×N · ZERO MIXED BLOCKS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09: VERTICAL CARD RAIL -->
+  <section class="sec rhine" id="m09" data-pg="09" data-name="RAIL">
+    <div class="no">09<s>RAIL</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>索引卡竖排露边<em>Card Rail</em></h2>
+      <div class="sub">右缘一列卡片<b>垂直堆叠</b>，每张向上仅露出 48px 窄条（缩略色块 + 编号 + 卷宗名）；悬停或点击任意卡条，整张向左滑出 16px（<code class="tk">.4s cubic-bezier(.22,.58,.12,.98)</code>）并同步展开左侧当前卷宗预览。</div>
+      <div class="src">SOURCE: terra-historicus 右侧竖向作品卡列（修复旧版横向错排与文案不符问题）</div>
+      <div class="frame">
+        <div class="rails-stage">
+          <div class="rails-preview">
+            <div class="rp-top">
+              <span>DRAWER PREVIEW · VERTICAL STACK</span>
+              <span id="rpCode">FILE 1421</span>
+            </div>
+            <div class="rp-card">
+              <div class="rc-meta"><span id="rpMetaL">RHINE LAB ARCHIVE</span><span id="rpMetaR">BUSINESS USE</span></div>
+              <h4 id="rpTitle">1421 · 莱茵生命</h4>
+              <p id="rpDesc">罗德岛源石记事特别篇：聚焦哥伦比亚特里蒙十科架构、炎魔事件后的封存档案与高空实验室观测记录。</p>
+            </div>
+            <div class="rp-foot">HOVER OR CLICK ANY VERTICAL TAB ON RIGHT →</div>
+          </div>
+
+          <div class="rails-stack" id="railStack">
+            <button type="button" class="rail-card on" data-code="FILE 1421" data-meta="RHINE LAB ARCHIVE" data-class="BUSINESS USE" data-title="1421 · 莱茵生命" data-desc="罗德岛源石记事特别篇：聚焦哥伦比亚特里蒙十科架构、炎魔事件后的封存档案与高空实验室观测记录。">
+              <div class="th"></div>
+              <div class="rc-txt"><b>1421</b><i>莱茵生命</i></div>
+            </button>
+            <button type="button" class="rail-card" data-code="FILE X-001" data-meta="10 SECTIONS CHARTER" data-class="BUSINESS USE" data-title="X-001 · 总设十科名录" data-desc="CMPT CTRL 至 HRI 共十个业务科室编制的公开纲要，规范哥伦比亚航天与生命科学研究权限。">
+              <div class="th"></div>
+              <div class="rc-txt"><b>X-001</b><i>总设十科名录</i></div>
+            </button>
+            <button type="button" class="rail-card" data-code="FILE C-023" data-meta="LAB-1 RESTRICTED" data-class="HIGHLY CONFIDENTIAL" data-title="C-023 · 炎魔事件封条" data-desc="第一实验室（Diαbolic Crisis）绝密封存文档，仅防卫科与总辖长授权终端可解锁查阅。">
+              <div class="th"></div>
+              <div class="rc-txt"><b>C-023</b><i>第一实验室封存</i></div>
+            </button>
+            <button type="button" class="rail-card" data-code="FILE 1402" data-meta="BLACKSTEEL" data-class="EXTERNAL" data-title="1402 · 黑钢国际" data-desc="哥伦比亚防务外包协作档案与安保行动记录。">
+              <div class="th"></div>
+              <div class="rc-txt"><b>1402</b><i>黑钢国际</i></div>
+            </button>
+            <button type="button" class="rail-card" data-code="FILE 1388" data-meta="RHODES ISLAND" data-class="INTERNAL" data-title="1388 · A1 行动预备组" data-desc="早期行动预备组训练与外派医疗记录归档。">
+              <div class="th"></div>
+              <div class="rc-txt"><b>1388</b><i>A1 预备组</i></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10: SHEET ON DESK -->
+  <section class="sec" id="m10" data-pg="10" data-name="DESK">
+    <div class="no">10<s>DESK</s><span class="src-pill">TERRA.HG</span></div>
+    <div>
+      <h2>桌面透视纸<em>Sheet On Desk</em></h2>
+      <div class="sub">暖调漫射桌面之上，纸张以 <b>perspective(1200px) rotateX(7deg) rotate(−7deg)</b> 贴面平躺，投影 <code class="tk">0 34px 60px</code>；左上金属高光回形针夹住卷宗，右上角压旋转 −11° 的朱红「已归档」印章，纸面内含真实微排版与示意图。</div>
+      <div class="src">SOURCE: terra-historicus 首页（与 scene3d 的空间悬浮纸阵形成"桌上 / 空中"双态对照）</div>
+      <div class="frame">
+        <div class="desk">
+          <div class="sheet">
+            <div class="clip" aria-hidden="true"></div>
+            <div class="stamp">已 归 档</div>
+            <div class="sheet-head">
+              <span>RHINE LAB · FILE X-001</span>
+              <span>TRIMOUNTS HQ</span>
+            </div>
+            <div class="sheet-title">
+              总设十科建制与档案密级备忘
+              <span>CONFIDENTIALITY: BUSINESS USE // REF 1098-LT</span>
+            </div>
+            <div class="sheet-body">
+              <div class="sheet-lines">
+                <div><span>PRIMARY UNIT</span><b>RL-01 CMPT CTRL</b></div>
+                <div><span>INVESTIGATION</span><b>RL-06 SCIEN</b></div>
+                <div><span>RESTRICTED LOCK</span><b>C-023 / LAB-1</b></div>
+                <div><span>CALIBRATION</span><b>320PX RULE · 45° HT</b></div>
+              </div>
+              <div class="sheet-diagram">
+                <svg width="92" height="44" viewBox="0 0 92 44" aria-hidden="true">
+                  <ellipse cx="46" cy="22" rx="36" ry="12" fill="none" stroke="#141517" stroke-width="1"/>
+                  <ellipse cx="46" cy="22" rx="36" ry="12" transform="rotate(-18 46 22)" fill="none" stroke="#e9521c" stroke-width="1"/>
+                  <circle cx="46" cy="22" r="3" fill="#141517"/>
+                </svg>
+                <span>FIG.04 ORBITAL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11: CLIPPED PAGE INDICATOR -->
+  <section class="sec ak" id="m11" data-pg="11" data-name="PAGER">
+    <div class="no">11<s>PAGER</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>裁切叠加页码指示<em>Clipped Page Indicator</em></h2>
+      <div class="sub">实测 <code class="tk">ak.hypergryph.com</code> 的真实结构并不是平排数字：巨型 <code class="tk">#18D1FF</code> 两位数下半部被 <b>// 03 / 12 + SECTION</b> 不透明徽标条水平压住裁切，形成极强的前后层深感与 8:1 体量对比。支持切换青/橙模式与翻页步进。</div>
+      <div class="src">SOURCE: ak.hypergryph.com 实测「00 // 00 / 05 HOMEPAGE」（修正旧版平庸的扁平 03/12）</div>
+      <div class="frame">
+        <div class="frame-head">
+          <span>SPECIMEN 11 · TUCKED / CLIPPED PAGE INDICATOR</span>
+          <div class="ctrl">
+            <button type="button" class="tgl on" data-pg-color="cyan">AK CYAN #18D1FF</button>
+            <button type="button" class="tgl" data-pg-color="orange">RHINE ORANGE #E9521C</button>
+            <button type="button" class="tgl" id="pgThemeBtn">DARK / LIGHT</button>
+          </div>
+        </div>
+        <div class="pager-stage" id="pagerStage">
+          <div class="pager-group">
+            <div class="pager-num-clip">
+              <div class="pager-big" id="pgBig">03</div>
+            </div>
+            <div class="pager-tuck">
+              <div class="frac" id="pgFrac">// 03 <s>/</s> 12</div>
+              <div class="badge" id="pgSec">HOMEPAGE · ARCHIVE</div>
+            </div>
+          </div>
+          <div class="pager-right">
+            <div class="nm">
+              <b id="pgTitleEn">PAPER &amp; STAMP</b>
+              <s id="pgTitleZh">官方裁切层叠指示 / TABULAR-NUMS</s>
+            </div>
+            <div class="pager-ctrls">
+              <button type="button" id="pgPrev">← PREV</button>
+              <button type="button" id="pgNext">NEXT →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12: WHITE FUNCTION BAR -->
+  <section class="sec ak" id="m12" data-pg="12" data-name="BAR">
+    <div class="no">12<s>BAR</s><span class="src-pill">AK.HG</span></div>
+    <div>
+      <h2>白色功能条<em>White Function Bar</em></h2>
+      <div class="sub">白底黑字、零圆角、行高 34px、行间 1px 浅灰分割线；左侧配置 5 枚 16px 定制线性矢量图标（桌面终端、iOS、Android、官方社区、系统接入），右侧落极小等宽平台代号。靠高对比度而非阴影建立层级。</div>
+      <div class="src">SOURCE: ak.hypergryph.com 右侧下载/入口条（替换旧版黑色占位置换块）</div>
+      <div class="frame">
+        <div class="fbar">
+          <div class="lbl"><b>UTILITY ENTRY BAR</b>DOWNLOADS &amp; TERMINALS<br>WHITE · 0PX RADIUS · 34PX ROW · 1PX RULE</div>
+          <div class="col">
+            <a href="#m12">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9"/><line x1="5" y1="14" x2="11" y2="14"/><line x1="8" y1="11.5" x2="8" y2="14"/></svg>
+              桌面终端下载<s>WIN</s>
+            </a>
+            <a href="#m12">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="1.5" width="8" height="13" rx="1"/><line x1="6.5" y1="12" x2="9.5" y2="12"/></svg>
+              App Store<s>IOS</s>
+            </a>
+            <a href="#m12">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="5" width="9" height="8.5"/><line x1="5.5" y1="5" x2="4" y2="2.2"/><line x1="10.5" y1="5" x2="12" y2="2.2"/><circle cx="6.2" cy="7.5" r=".7" fill="#111" stroke="none"/><circle cx="9.8" cy="7.5" r=".7" fill="#111" stroke="none"/></svg>
+              Android APK<s>APK</s>
+            </a>
+            <a href="#m12">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><line x1="5.8" y1="7" x2="10.2" y2="4.8"/><line x1="5.8" y1="9" x2="10.2" y2="11.2"/></svg>
+              森空岛社区<s>SKL</s>
+            </a>
+            <a href="#m12">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3.5" width="13" height="9"/><line x1="1.5" y1="6.5" x2="14.5" y2="6.5"/><line x1="4" y1="9.5" x2="7.5" y2="9.5"/></svg>
+              终端系统接入<s>SYS</s>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>本页为风格研究样板，非官方页面。《明日方舟》《莱茵生命》及相关标志 © Hypergryph / 鹰角网络。色值、字阶、结构框与时值取自官方实测（见 references/official-pages.md）并与 v0.18.0 莱茵生命实验室体系对照。<br>字号以 1440×900 视口校准；12 栏网格（1180px 版心）× 8px 基线可通过顶栏 [G] GRID 按钮或键盘 G 键切换。</p>
+    <b>RHINE LAB<br>PATTERN BOARD v0.18.0</b>
+  </footer>
+</div>
+
+<script>
+(function(){
+  // 1. Grid overlay toggle ([G] button + G key)
+  var gridEl = document.getElementById('gridov');
+  var gridBtn = document.getElementById('gridBtn');
+  function toggleGrid(){
+    var on = gridEl.classList.toggle('on');
+    gridBtn.classList.toggle('on', on);
+    gridBtn.setAttribute('aria-pressed', String(on));
+  }
+  gridBtn.addEventListener('click', toggleGrid);
+  window.addEventListener('keydown', function(e){
+    if ((e.key === 'g' || e.key === 'G') && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      var tag = document.activeElement && document.activeElement.tagName;
+      if (tag !== 'INPUT' && tag !== 'TEXTAREA') toggleGrid();
+    }
+  });
+
+  // 2. Live viewport readout in hero coordinate strip
+  var vpEl = document.getElementById('vpReadout');
+  function syncVp(){
+    if (vpEl) vpEl.textContent = window.innerWidth + ' × ' + window.innerHeight;
+  }
+  syncVp();
+  window.addEventListener('resize', syncVp);
+
+  // 3. Scroll spy for topbar bilingual nav & clipped page indicator
+  var navLinks = [].slice.call(document.querySelectorAll('.nav a'));
+  var allSecs = [].slice.call(document.querySelectorAll('section.sec[data-pg]'));
+  var topPgBig = document.getElementById('topPgBig');
+  var topPgFrac = document.getElementById('topPgFrac');
+  var topPgName = document.getElementById('topPgName');
+
+  function updateSpy(sec){
+    var pg = sec.getAttribute('data-pg');
+    var nm = sec.getAttribute('data-name');
+    if (topPgBig) topPgBig.textContent = pg;
+    if (topPgFrac) topPgFrac.textContent = pg + ' / 12';
+    if (topPgName) topPgName.textContent = nm;
+
+    var num = parseInt(pg, 10);
+    var navIdx = num === 0 ? 0 : (num <= 4 ? 1 : (num <= 8 ? 2 : 3));
+    navLinks.forEach(function(a, i){ a.classList.toggle('on', i === navIdx); });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) updateSpy(en.target);
+      });
+    }, { rootMargin: '-28% 0px -60% 0px' });
+    allSecs.forEach(function(s){ io.observe(s); });
+  }
+
+  // 4. Motif 01: Loading chrome simulation
+  var bootBar = document.getElementById('bootBar');
+  var bootFill = document.getElementById('bootFill');
+  var bootStatus = document.getElementById('bootStatus');
+  var bootSweepBtn = document.getElementById('bootSweepBtn');
+  var bootSimBtn = document.getElementById('bootSimBtn');
+  var simTimer = null;
+
+  bootSweepBtn.addEventListener('click', function(){
+    if (simTimer) { clearInterval(simTimer); simTimer = null; }
+    bootSweepBtn.classList.add('on');
+    bootSimBtn.classList.remove('on');
+    bootBar.classList.add('sweeping');
+    bootFill.style.width = '38%';
+    bootStatus.textContent = '>> LOADING — 38%';
+  });
+
+  bootSimBtn.addEventListener('click', function(){
+    if (simTimer) { clearInterval(simTimer); simTimer = null; }
+    bootSweepBtn.classList.remove('on');
+    bootSimBtn.classList.add('on');
+    bootBar.classList.remove('sweeping');
+    var pct = 0;
+    bootFill.style.width = '0%';
+    bootStatus.textContent = '>> LOADING — 00%';
+    simTimer = setInterval(function(){
+      pct += 7;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(simTimer);
+        simTimer = null;
+        bootFill.style.width = '100%';
+        bootStatus.textContent = '>> READY — 100% // TERMINAL UNLOCKED';
+        return;
+      }
+      var s = pct < 10 ? '0' + pct : String(pct);
+      bootFill.style.width = pct + '%';
+      bootStatus.textContent = '>> LOADING — ' + s + '%';
+    }, 65);
+  });
+
+  // 5. Motif 02: Interactive Bilingual Nav + Color mode
+  var bnavStage = document.getElementById('bnavStage');
+  var bnavReadout = document.getElementById('bnavReadout');
+  var bnavTabs = [].slice.call(bnavStage.querySelectorAll('.bnav-tab'));
+  bnavTabs.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      bnavTabs.forEach(function(t){ t.classList.toggle('on', t === btn); });
+      var mode = bnavStage.classList.contains('mode-orange') ? 'RHINE #E9521C' : 'AK #18D1FF';
+      bnavReadout.innerHTML = 'ACTIVE: ' + btn.getAttribute('data-tab') + '<br>SIGNAL: ' + mode;
+    });
+  });
+  [].slice.call(document.querySelectorAll('[data-nav-mode]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var m = btn.getAttribute('data-nav-mode');
+      bnavStage.classList.toggle('mode-cyan', m === 'cyan');
+      bnavStage.classList.toggle('mode-orange', m === 'orange');
+      [].slice.call(document.querySelectorAll('[data-nav-mode]')).forEach(function(b){ b.classList.toggle('on', b === btn); });
+      var cur = bnavStage.querySelector('.bnav-tab.on');
+      bnavReadout.innerHTML = 'ACTIVE: ' + (cur ? cur.getAttribute('data-tab') : 'INFORMATION') + '<br>SIGNAL: ' + (m === 'orange' ? 'RHINE #E9521C' : 'AK #18D1FF');
+    });
+  });
+
+  // 6. Motif 04: Solid Block Color Mode
+  var overStage = document.getElementById('overStage');
+  var blkLabel = document.getElementById('blkLabel');
+  [].slice.call(document.querySelectorAll('[data-blk-mode]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isOr = btn.getAttribute('data-blk-mode') === 'orange';
+      overStage.classList.toggle('orange', isOr);
+      [].slice.call(document.querySelectorAll('[data-blk-mode]')).forEach(function(b){ b.classList.toggle('on', b === btn); });
+      blkLabel.innerHTML = 'CALIBRATION<br>BLOCK / 36% W<br>' + (isOr ? '#E9521C' : '#18D1FF');
+    });
+  });
+
+  // 7. Motif 06: Fixed 320px Rule Invariance Controls
+  var ruleDemo = document.getElementById('ruleDemo');
+  var ruleTitle = document.getElementById('ruleTitle');
+  var ruleLenBtn = document.getElementById('ruleLenBtn');
+  var ruleClrBtn = document.getElementById('ruleClrBtn');
+  var isShort = false;
+  ruleLenBtn.addEventListener('click', function(){
+    isShort = !isShort;
+    ruleLenBtn.textContent = isShort ? 'TITLE: SHORT' : 'TITLE: LONG';
+    ruleTitle.innerHTML = isShort
+      ? '莱茵生命'
+      : '罗德岛源石记事<br>莱茵生命特别观测记录';
+  });
+  ruleClrBtn.addEventListener('click', function(){
+    var isOr = ruleDemo.classList.toggle('orange');
+    ruleClrBtn.classList.toggle('on', isOr);
+    ruleClrBtn.textContent = isOr ? 'END-CAP: ORANGE' : 'END-CAP: CRIMSON';
+  });
+
+  // 8. Motif 07: Chapter Capsules Toggle
+  [].slice.call(document.querySelectorAll('#chapGrid .chap')).forEach(function(ch){
+    ch.addEventListener('click', function(){ ch.classList.toggle('unread'); });
+  });
+
+  // 9. Motif 08: Single Solid CTA Mode
+  var ctaStage = document.getElementById('ctaStage');
+  var ctaPrimary = document.getElementById('ctaPrimary');
+  [].slice.call(document.querySelectorAll('[data-cta-mode]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isOr = btn.getAttribute('data-cta-mode') === 'orange';
+      ctaStage.classList.toggle('orange', isOr);
+      [].slice.call(document.querySelectorAll('[data-cta-mode]')).forEach(function(b){ b.classList.toggle('on', b === btn); });
+      ctaPrimary.textContent = isOr ? '启动终端 · EXECUTE' : '开始阅读 · ACCESS';
+    });
+  });
+
+  // 10. Motif 09: Vertical Card Rail Preview
+  var railCards = [].slice.call(document.querySelectorAll('#railStack .rail-card'));
+  var rpCode = document.getElementById('rpCode');
+  var rpMetaL = document.getElementById('rpMetaL');
+  var rpMetaR = document.getElementById('rpMetaR');
+  var rpTitle = document.getElementById('rpTitle');
+  var rpDesc = document.getElementById('rpDesc');
+  function selectRail(card){
+    railCards.forEach(function(c){ c.classList.toggle('on', c === card); });
+    rpCode.textContent = card.getAttribute('data-code');
+    rpMetaL.textContent = card.getAttribute('data-meta');
+    rpMetaR.textContent = card.getAttribute('data-class');
+    rpTitle.textContent = card.getAttribute('data-title');
+    rpDesc.textContent = card.getAttribute('data-desc');
+  }
+  railCards.forEach(function(card){
+    card.addEventListener('mouseenter', function(){ selectRail(card); });
+    card.addEventListener('click', function(){ selectRail(card); });
+  });
+
+  // 11. Motif 11: Clipped Page Indicator Stepper & Theme
+  var pagerStage = document.getElementById('pagerStage');
+  var pgBig = document.getElementById('pgBig');
+  var pgFrac = document.getElementById('pgFrac');
+  var pgSec = document.getElementById('pgSec');
+  var pgTitleEn = document.getElementById('pgTitleEn');
+  var pgTitleZh = document.getElementById('pgTitleZh');
+  var pages = [
+    {n:'00', sec:'HOMEPAGE · LIVE', en:'ARKNIGHTS OFFICIAL', zh:'官方首页实测 / 00 // 00 / 05'},
+    {n:'01', sec:'LOADING CHROME', en:'SYSTEM INITIALIZATION', zh:'1px 发丝线框与进度遥测'},
+    {n:'03', sec:'ARCHIVE · PAPER', en:'PAPER & STAMP', zh:'官方裁切层叠指示 / TABULAR-NUMS'},
+    {n:'06', sec:'SCIEN · RL-06', en:'LONE TRAIL ORBITAL', zh:'科考科轨道档案观测站'},
+    {n:'10', sec:'DESK PERSPECTIVE', en:'TERRAIN DOSSIER', zh:'桌面透视纸与回形针印章'}
+  ];
+  var pgIdx = 2;
+  function renderPg(){
+    var p = pages[pgIdx];
+    pgBig.textContent = p.n;
+    pgFrac.innerHTML = '// ' + p.n + ' <s>/</s> 12';
+    pgSec.textContent = p.sec;
+    pgTitleEn.textContent = p.en;
+    pgTitleZh.textContent = p.zh;
+  }
+  document.getElementById('pgPrev').addEventListener('click', function(){
+    pgIdx = (pgIdx - 1 + pages.length) % pages.length;
+    renderPg();
+  });
+  document.getElementById('pgNext').addEventListener('click', function(){
+    pgIdx = (pgIdx + 1) % pages.length;
+    renderPg();
+  });
+  [].slice.call(document.querySelectorAll('[data-pg-color]')).forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var isOr = btn.getAttribute('data-pg-color') === 'orange';
+      pagerStage.classList.toggle('orange', isOr);
+      [].slice.call(document.querySelectorAll('[data-pg-color]')).forEach(function(b){ b.classList.toggle('on', b === btn); });
+    });
+  });
+  var pgThemeBtn = document.getElementById('pgThemeBtn');
+  pgThemeBtn.addEventListener('click', function(){
+    var isLight = pagerStage.classList.toggle('light');
+    pgThemeBtn.classList.toggle('on', isLight);
+  });
+})();
+</script>
+</body>
+</html>

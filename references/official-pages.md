@@ -10,15 +10,16 @@
 
 两者互补：前者告诉你怎么动，后者告诉你什么不该动。
 
-## 一、三个官方源，三种职责
+## 一、四个官方源，四种职责（0.18.0 校准）
 
-| 站点 | 地址 | 视觉身份 | 可偷的东西 |
+| 站点 / 视频 | 地址 | 视觉身份 | 可借鉴的设计母题 |
 |---|---|---|---|
-| 明日方舟官网 | `ak.hypergryph.com` | **黑场 + 青**（`#18d1ff`），影像主导，巨型字裁切 | 装载屏 chrome、双语导航、页码指示、纯色块压影像、右侧白色功能条 |
-| 泰拉记事社 | `comic.hypergryph.com/terra-historicus` | **桌面 + 纸 + 朱红**（`#b0243b`），透视纸、印章、索引卡 | 桌面透视纸、旋转印章、标题下固定长度分隔线、章节胶囊网格、唯一实心 CTA |
+| 明日方舟官方 PV（莱茵生命专题） | `@明日方舟` (UID `161775300`) `BV1rr4y1b7sz`《莱茵生命：访问》 / `BV1DM411V72x`《孤星》 | **暖灰白科研纸面 + 精黑块（`CMPT CTRL` / `BSN`） + 极克制橙点链 + 磨砂聚碳酸酯壳体** | **莱茵生命本体母版**：总设十科、`X-001`/`C-023` 文件码、`∞` 嵌字标、微细斜十字准星、`KRISTEN WRIGHT` 右轨锁排 |
+| 明日方舟官网 | `ak.hypergryph.com` | **黑场 + 青**（`#18d1ff`），影像主导，巨型字裁切 | 装载屏 1px 上下轨与 `// 00 / 05 SECTION` 构架、双语导航、纯色块压影像、右侧白色功能条（**青色仅限主站引用，勿取代莱茵橙**） |
+| 泰拉记事社 | `comic.hypergryph.com/terra-historicus` | **桌面 + 冷纸 + 朱红**（`#b0243b`），透视纸、印章、索引卡 | 桌面透视纸、旋转印章、标题下固定长度分隔线、章节胶囊网格、唯一实心 CTA |
 | 鹰角网络 | `www.hypergryph.com` | 黑场 + 硬角黑卡片 + 白字，网格化模块 | 卡片硬角、二维码与信息块并置、模块间距纪律 |
 
-补充：`monster-siren.hypergryph.com`（塞壬唱片）当前在部分网络下 `ERR_CONNECTION_CLOSED`，未纳入实测。
+补充：`comic.hypergryph.com`、`www.hypergryph.com` 与 `monster-siren.hypergryph.com` 在部分国内外直连环境下可能 `ERR_CONNECTION_CLOSED`；以 `ak.hypergryph.com`、`ak.hypergryph.com/news/2970.html` 与 `@明日方舟` 官方 B 站号实测为准。
 
 ## 二、实测色板
 
@@ -145,13 +146,14 @@
 ak 官网顶栏右侧有一枚**音量开关**，说明音频是"用户主动开启"的能力，而不是自动播放；页面本身没有常驻 BGM。
 → 结论写进规范：**默认静音，首次交互后再允许出声**；任何自动播放的循环音都必须挂在显式开关上。我们此前的"初次进入就有音效"在官方逻辑里是不成立的。
 
-## 七、回灌清单（0.17.0 已落地）
+## 七、回灌清单（0.17.0 -> 0.18.0 已落地）
 
-- [x] 本文 `references/official-pages.md`
-- [x] `references/design-tokens.md` 增补「官方实测」小节（双模式色板、官方字阶、官方时值、visibility 绑定）
-- [x] `references/sources.md` 增补官方站点出处与复测方法
-- [x] `assets/starter/pattern-board.html` —— 12 个母题的可运行样板（单文件、无外链）
-- [x] `SKILL.md` 工作流第 2 步指向本文；内核新增第 9 条「一页一色」
+- [x] 本文 `references/official-pages.md`（新增 `@明日方舟` 官方莱茵生命 PV 谱系对照）
+- [x] `references/design-tokens.md` 增补「莱茵生命档案模式 vs 明日方舟主站基准」（`#f6f4ee` / `#e2dfd6` / `#e9521c` / `#b0243b` / `#d4a259`）
+- [x] `references/sources.md` 增补官方 B 站 `BV1rr4y1b7sz`、`ak.hypergryph.com/news/2970.html` 出处
+- [x] `assets/starter/pattern-board.html` —— Section 00 三系差异矩阵 + 总设十科规范 + 12 个修复版官方母题样板（单文件、无外链）
+- [x] `assets/starter/{index,motion-lab,scene3d}.html` —— 全面板按 `X-001` / `C-023`、真 45° 网点与零重叠约束重构
+- [x] `SKILL.md` 工作流第 2 步指向本文；内核严格执行「总设十科规范」与「一页一色」
 
 ## 八、复测方法（下次更新时照做）
 

@@ -3,92 +3,888 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — rhine-lab-motion · 在线演示 / Live Demo</title>
-<link rel="stylesheet" href="assets/starter/rhinelab.css">
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.18.1</title>
+<meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
-  .land { max-width: 1080px; margin: 0 auto; padding: 0 40px 80px; }
-  .land-hero { padding: 72px 0 40px; }
-  .land-hero .inf { font-family: var(--rl-font-mono); font-size: clamp(56px, 10vw, 120px); line-height: 1; letter-spacing: -2px; }
-  .land-hero .inf .o { color: var(--rl-orange); }
-  .land-hero .cn { font-size: 15px; letter-spacing: 6px; color: var(--rl-mute); margin-top: 14px; font-weight: 600; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 40px; }
-  .card { display: flex; flex-direction: column; text-decoration: none; color: var(--rl-ink); background: var(--rl-card);
-    border: 1px solid var(--rl-faint); padding: 28px; position: relative;
-    transition: transform 0.28s cubic-bezier(0.33,1,0.68,1), border-color 0.28s, box-shadow 0.28s; }
-  .card:hover { transform: translateY(-6px); border-color: var(--rl-ink); box-shadow: 0 16px 36px rgba(17,18,20,0.15); }
-  .card .tab { position: absolute; top: 0; left: 0; background: var(--rl-plate); color: var(--rl-ink-inv);
-    font-family: var(--rl-font-mono); font-size: 10px; letter-spacing: 1.5px; padding: 4px 12px; }
-  .card h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.3px; margin: 18px 0 6px; }
-  .card .no { font-family: var(--rl-font-mono); font-size: 12px; color: var(--rl-orange); letter-spacing: 2px; }
-  .card p { font-size: 12.5px; line-height: 2; color: var(--rl-mute); margin-top: 10px; }
-  .card .go { display: inline-block; margin-top: auto; padding-top: 18px; align-self: flex-start; font-family: var(--rl-font-mono); font-size: 11px;
-    letter-spacing: 2px; color: var(--rl-ink); border-bottom: 2px solid var(--rl-lime); padding-bottom: 2px; }
-  .meta { font-family: var(--rl-font-mono); font-size: 10.5px; letter-spacing: 1.5px; color: var(--rl-mute);
-    display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 48px; line-height: 2; }
-  .meta a { color: var(--rl-orange); text-decoration: none; }
-  .meta a:hover { text-decoration: underline; }
-  .hud-os a { color: var(--rl-orange); text-decoration: none; font-family: var(--rl-font-mono); font-size: 12px; letter-spacing: 1.5px; }
+:root{
+  --bed:#e2dfd6;
+  --sheet:#f6f4ee;
+  --sheet-2:#ebe8df;
+  --ink:#141517;
+  --ink-2:#3a3a35;
+  --mute:#706d65;
+  --hair:rgba(20,21,23,.18);
+  --hair-2:rgba(20,21,23,.09);
+
+  --dark:#0e1114;
+  --dark-2:#14181d;
+  --dark-3:#1b2027;
+  --ivory:#f4f1ea;
+  --slate:#8b949a;
+  --d-hair:rgba(244,241,234,.16);
+  --d-hair-2:rgba(244,241,234,.08);
+
+  --orange:#e9521c;
+  --orange-d:#c74112;
+  --crimson:#b0243b;
+  --amber:#d4a259;
+  --cyan:#18d1ff;
+
+  --w:1240px;
+  --mar:48px;
+  --gutter:20px;
+
+  --f-disp:"Oswald","Bahnschrift","DIN Condensed","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono","Cascadia Mono","SF Mono",Consolas,monospace;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overscroll-behavior:none;background:#e9e6dd}
+body{
+  background:radial-gradient(125% 75% at 50% -10%, #ece9e0 0%, var(--bed) 58%, #d4d0c4 100%);
+  color:var(--ink);
+  font-family:var(--f-sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+::selection{background:var(--orange);color:#fff}
+
+/* ── Top Architectural Masthead ─────────────────────────────────── */
+.masthead{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,244,238,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--hair);
+}
+.mh-in{
+  max-width:1440px;margin:0 auto;height:66px;padding:0 36px;
+  display:flex;align-items:center;gap:28px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand svg{width:34px;height:18px;display:block}
+.brand-txt{display:flex;flex-direction:column;gap:2px}
+.brand-txt b{font:700 14px/1 var(--f-disp);letter-spacing:.22em}
+.brand-txt span{font:500 8px/1 var(--f-mono);letter-spacing:.24em;color:var(--mute)}
+
+.mh-nav{display:flex;gap:26px;margin-left:auto}
+.mh-nav a{
+  text-decoration:none;color:var(--ink);padding:4px 0 6px;
+  border-bottom:2px solid transparent;
+  transition:border-color .28s,color .28s;
+}
+.mh-nav a em{display:block;font:700 10.5px/1 var(--f-disp);letter-spacing:.18em;font-style:normal}
+.mh-nav a i{display:block;font:400 9px/1 var(--f-sans);color:var(--mute);margin-top:4px;font-style:normal}
+.mh-nav a:hover,.mh-nav a.on{color:var(--orange);border-bottom-color:var(--orange)}
+.mh-nav a:hover i,.mh-nav a.on i{color:var(--orange)}
+
+.mh-tools{
+  display:flex;align-items:center;gap:8px;
+  border-left:1px solid var(--hair);padding-left:20px;flex:none;
+}
+.tool-btn{
+  background:transparent;border:1px solid var(--hair);color:var(--ink-2);
+  font:600 9px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:8px 11px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;
+  transition:border-color .24s,background .24s,color .24s;
+}
+.tool-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--sheet-2)}
+.tool-btn.on{border-color:var(--orange);color:var(--orange)}
+.tool-btn.dark{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.tool-btn.dark:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* ── Hero Stage (Hypergryph Structural Scaffold × Rhine Lab NASA-Core) ── */
+.hero-wrap{
+  position:relative;background:var(--dark);color:var(--ivory);
+  border-bottom:1px solid var(--ink);overflow:hidden;
+}
+/* 45° true diagonal halftone texture layer */
+.hero-wrap::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;
+  background-image:radial-gradient(circle, rgba(244,241,234,.22) 1px, transparent 1.25px);
+  background-size:12px 12px;
+  transform:rotate(45deg) scale(1.6);
+  mask-image:radial-gradient(ellipse 75% 75% at 62% 45%, #000 10%, transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 75% at 62% 45%, #000 10%, transparent 72%);
+}
+/* Diagonal engineering grid lines */
+.hero-grid-bg{
+  position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:
+    linear-gradient(45deg, transparent 49.6%, rgba(244,241,234,.26) 49.8%, rgba(244,241,234,.26) 50.2%, transparent 50.4%),
+    linear-gradient(-45deg, transparent 49.6%, rgba(244,241,234,.26) 49.8%, rgba(244,241,234,.26) 50.2%, transparent 50.4%);
+  background-size:120px 120px;
+}
+
+.hero-scaffold{
+  max-width:1440px;margin:0 auto;position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 240px;
+  min-height:600px;
+}
+.hero-main{
+  position:relative;padding:48px 52px 54px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;
+}
+/* Giant bleeding architectural watermark */
+.hero-bleed{
+  position:absolute;left:-14px;bottom:-36px;pointer-events:none;user-select:none;
+  font:700 clamp(140px,18vw,250px)/.78 var(--f-disp);letter-spacing:-.05em;
+  color:rgba(244,241,234,.045);white-space:nowrap;z-index:0;
+}
+.hero-bleed-stroke{
+  position:absolute;left:18px;bottom:-18px;pointer-events:none;user-select:none;
+  font:700 clamp(140px,18vw,250px)/.78 var(--f-disp);letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:1px rgba(233,82,28,.16);white-space:nowrap;z-index:0;
+}
+/* Hard-edge calibration block (one solid orange geometric block on dark field, <= 3% viewport) */
+.hero-cal-block{
+  position:absolute;right:48px;top:44px;width:196px;padding:14px 16px;
+  background:var(--orange);color:#fff;z-index:2;
+}
+.hero-cal-block b{display:block;font:700 10px/1.2 var(--f-mono);letter-spacing:.2em}
+.hero-cal-block span{display:block;font:500 8.5px/1.6 var(--f-mono);letter-spacing:.14em;opacity:.88;margin-top:6px}
+
+.hero-top-meta{
+  position:relative;z-index:2;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font:500 9.5px/1.4 var(--f-mono);letter-spacing:.22em;color:var(--slate);text-transform:uppercase;
+}
+.hero-top-meta .dot{width:6px;height:6px;background:var(--orange);display:inline-block}
+
+.hero-center{position:relative;z-index:2;margin:34px 0 28px;max-width:860px}
+.apparatus-svg{width:100%;max-width:460px;height:auto;display:block;margin-bottom:26px}
+.hero-h1{
+  font:700 clamp(30px,3.6vw,48px)/1.12 var(--f-sans);letter-spacing:-.02em;color:var(--ivory);
+}
+.hero-h1 .en{
+  display:block;font:600 12px/1.6 var(--f-mono);letter-spacing:.28em;color:var(--amber);
+  margin-top:12px;text-transform:uppercase;
+}
+.hero-desc{
+  margin-top:18px;font:400 13.5px/1.95 var(--f-sans);color:rgba(244,241,234,.74);
+  max-width:620px;
+}
+.hero-cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px;position:relative;z-index:2}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 24px;
+  background:var(--orange);color:#fff;text-decoration:none;
+  font:700 11px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+  transition:background .25s,transform .25s cubic-bezier(.33,1,.68,1);
+}
+.btn-solid:hover{background:var(--orange-d);transform:translateY(-1px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 20px;
+  border:1px solid var(--d-hair);color:var(--ivory);text-decoration:none;
+  font:600 10.5px/1 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;
+  transition:border-color .25s,background .25s;
+}
+.btn-ghost:hover{border-color:var(--ivory);background:rgba(244,241,234,.06)}
+
+.hero-bottom-rule{
+  position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--d-hair);padding-top:14px;
+  font:500 9px/1.6 var(--f-mono);letter-spacing:.2em;color:var(--slate);text-transform:uppercase;
+}
+
+/* Right Instrument Rail (Hypergryph vertical structural divider) */
+.hero-rail{
+  border-left:1px solid var(--d-hair);background:rgba(20,24,29,.72);
+  padding:28px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;
+}
+.pg-badge{position:relative;padding-top:6px}
+.pg-badge .big{
+  font:700 68px/.78 var(--f-disp);color:var(--orange);letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;display:block;
+}
+.pg-badge .front{
+  position:relative;margin-top:-22px;padding-left:26px;
+  background:linear-gradient(90deg, transparent, var(--dark-2) 18%);
+}
+.pg-badge .front span{display:block;font:700 11px/1.2 var(--f-mono);letter-spacing:.14em;color:var(--ivory)}
+.pg-badge .front small{display:block;font:500 8.5px/1.4 var(--f-mono);letter-spacing:.24em;color:var(--slate);margin-top:3px}
+
+.rail-specs{border-top:1px solid var(--d-hair);padding-top:14px}
+.rail-specs div{
+  display:flex;justify-content:space-between;padding:6px 0;
+  border-bottom:1px solid var(--d-hair-2);
+  font:500 9px/1.4 var(--f-mono);letter-spacing:.14em;
+}
+.rail-specs dt{color:var(--slate)}
+.rail-specs dd{color:var(--ivory);font-variant-numeric:tabular-nums}
+.rail-specs dd.hot{color:var(--amber)}
+
+.rail-launch{display:flex;flex-direction:column;gap:0;border:1px solid var(--d-hair)}
+.rail-launch a{
+  display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;
+  background:var(--ivory);color:var(--ink);text-decoration:none;
+  border-bottom:1px solid rgba(20,21,23,.14);
+  font:600 10px/1 var(--f-mono);letter-spacing:.14em;
+  transition:background .22s,color .22s,padding-left .22s;
+}
+.rail-launch a:last-child{border-bottom:none}
+.rail-launch a:hover{background:var(--orange);color:#fff;padding-left:16px}
+.rail-launch a span{font-size:8.5px;opacity:.6}
+
+/* ── Main Content Container (12-column editorial sheets) ─────────── */
+.page{max-width:var(--w);margin:0 auto;padding:42px var(--mar) 96px;position:relative;z-index:1}
+
+.sheet{
+  background:var(--sheet);border:1px solid rgba(20,21,23,.12);
+  padding:38px 46px 48px;margin-bottom:32px;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.78) inset, 0 20px 44px -22px rgba(28,24,18,.22);
+  scroll-margin-top:86px;
+}
+.crop span{position:absolute;width:14px;height:14px;opacity:.45;pointer-events:none}
+.crop span::before,.crop span::after{content:"";position:absolute;background:var(--ink)}
+.crop span::before{width:14px;height:1px}
+.crop span::after{width:1px;height:14px}
+.crop .tl{left:12px;top:12px}.crop .tr{right:12px;top:12px}
+.crop .tr::before,.crop .tr::after{right:0}
+.crop .bl{left:12px;bottom:12px}.crop .bl::before,.crop .bl::after{bottom:0}
+.crop .br{right:12px;bottom:12px}.crop .br::before,.crop .br::after{right:0;bottom:0}
+
+.rh{
+  display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  border-bottom:1px solid var(--hair);padding-bottom:11px;margin-bottom:28px;
+}
+.rh .no{font:700 11px/1 var(--f-mono);letter-spacing:.2em;color:var(--orange)}
+.rh .ti{font:700 11px/1 var(--f-mono);letter-spacing:.28em;text-transform:uppercase}
+.rh .cn{font:600 12px/1 var(--f-sans);color:var(--ink-2)}
+.rh .en{margin-left:auto;font:500 9px/1 var(--f-mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+
+.sec-intro{
+  display:grid;grid-template-columns:7fr 5fr;gap:28px;align-items:end;margin-bottom:28px;
+}
+.sec-intro h2{font:700 clamp(24px,2.8vw,34px)/1.18 var(--f-sans);letter-spacing:-.02em}
+.sec-intro p{font:400 13px/1.9 var(--f-sans);color:var(--ink-2)}
+
+/* ── 2x2 Panel Showcase Matrix (Zero Orphan Cards) ──────────────── */
+.panel-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+
+.p-card{
+  display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
+  background:#fff;border:1px solid var(--hair);position:relative;
+  transition:border-color .28s,transform .32s cubic-bezier(.33,1,.68,1),box-shadow .32s;
+}
+.p-card:hover{
+  border-color:var(--ink);transform:translateY(-3px);
+  box-shadow:0 16px 32px -18px rgba(20,21,23,.28);
+}
+.p-card-head{
+  display:flex;justify-content:space-between;align-items:center;padding:11px 16px;
+  border-bottom:1px solid var(--hair-2);background:var(--sheet-2);
+  font:600 9px/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;
+}
+.p-card-head .id{color:var(--orange)}
+.p-card-head .tag{color:var(--mute)}
+.p-card-thumb{
+  height:186px;border-bottom:1px solid var(--hair-2);background:var(--sheet);
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.p-card-thumb.dark{background:var(--dark-2)}
+.p-card-thumb svg{width:100%;height:100%;display:block}
+.p-card-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.p-card-body h3{font:700 20px/1.25 var(--f-sans);letter-spacing:-.01em}
+.p-card-body .sub-en{font:600 9.5px/1.4 var(--f-mono);letter-spacing:.2em;color:var(--mute);margin-top:5px;text-transform:uppercase}
+.p-card-body p{font:400 12.5px/1.88 var(--f-sans);color:var(--ink-2);margin-top:12px}
+.p-card-foot{
+  margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border-top:1px solid var(--hair-2);margin-top:18px;
+}
+.p-card-foot .specs{font:500 8.5px/1.4 var(--f-mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.p-card-foot .go{
+  font:700 10px/1 var(--f-mono);letter-spacing:.18em;color:var(--ink);
+  border-bottom:2px solid var(--orange);padding-bottom:3px;transition:color .2s;
+}
+.p-card:hover .p-card-foot .go{color:var(--orange)}
+
+/* ── 10 Sections Directory (Total 10 Official Rhine Lab Sections) ─ */
+.sections-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.sec-cap{
+  display:flex;align-items:center;gap:14px;padding:12px 16px;
+  border:1px solid var(--hair);background:#fff;
+  transition:border-color .24s,background .24s;
+}
+.sec-cap:hover{border-color:var(--orange);background:rgba(233,82,28,.03)}
+.sec-cap .code{
+  font:700 10px/1 var(--f-mono);letter-spacing:.14em;color:#fff;background:var(--ink);
+  padding:5px 8px;min-width:86px;text-align:center;flex:none;
+}
+.sec-cap.lead .code{background:var(--orange)}
+.sec-cap .names{min-width:0;flex:1}
+.sec-cap .names b{display:block;font:600 13px/1.3 var(--f-sans)}
+.sec-cap .names span{display:block;font:500 8.5px/1.4 var(--f-mono);letter-spacing:.14em;color:var(--mute);margin-top:2px;text-transform:uppercase}
+.sec-cap .dir{font:500 9px/1.3 var(--f-mono);letter-spacing:.1em;color:var(--mute);text-align:right;white-space:nowrap}
+
+.canon-strip{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;
+}
+.canon-box{
+  border:1px solid var(--hair);padding:14px 18px;background:var(--sheet-2);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.canon-box.restricted{border-left:4px solid var(--crimson)}
+.canon-box.public{border-left:4px solid var(--ink)}
+.canon-box b{display:block;font:700 11px/1.3 var(--f-mono);letter-spacing:.14em}
+.canon-box span{display:block;font:400 12px/1.6 var(--f-sans);color:var(--ink-2);margin-top:4px}
+.canon-box .badge{font:700 8.5px/1 var(--f-mono);letter-spacing:.18em;padding:5px 8px;border:1px solid var(--hair);white-space:nowrap}
+.canon-box.restricted .badge{border-color:var(--crimson);color:var(--crimson)}
+
+/* ── Palette & Differentiation Matrix ───────────────────────────── */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:26px}
+.diff-col{border:1px solid var(--hair);padding:18px 20px;background:#fff}
+.diff-col.rhine{border-top:3px solid var(--orange)}
+.diff-col.ak{border-top:3px solid var(--cyan);background:var(--dark);color:var(--ivory);border-color:#2a2f36}
+.diff-col.terra{border-top:3px solid var(--crimson)}
+.diff-col .lbl{font:700 9px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.diff-col h3{font:700 16px/1.3 var(--f-sans);margin:8px 0 8px}
+.diff-col p{font:400 12px/1.8 var(--f-sans);opacity:.82}
+
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.sw{
+  border:1px solid var(--hair);background:#fff;padding:8px;cursor:pointer;text-align:left;
+  transition:border-color .2s,transform .2s;font-family:inherit;
+}
+.sw:hover{border-color:var(--ink);transform:translateY(-2px)}
+.sw i{display:block;height:38px;border:1px solid rgba(0,0,0,.1);margin-bottom:8px}
+.sw b{display:block;font:700 9px/1.2 var(--f-mono);letter-spacing:.1em;color:var(--ink)}
+.sw span{display:block;font:500 8px/1.4 var(--f-mono);color:var(--mute);margin-top:2px}
+
+/* ── Colophon / Installation / Credits ──────────────────────────── */
+.colo{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.colo h4{font:700 9px/1 var(--f-mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase;margin-bottom:10px}
+.colo p,.colo li{font:500 10.5px/1.9 var(--f-mono);color:var(--ink-2);list-style:none}
+.colo code.blk{
+  display:block;background:var(--dark);color:var(--ivory);padding:12px 14px;
+  font:400 10.5px/1.7 var(--f-mono);margin-top:8px;overflow-x:auto;
+}
+.colo li code{
+  display:inline;background:var(--sheet-2);color:var(--ink);border:1px solid var(--hair);
+  padding:1px 6px;font:500 9.5px/1.4 var(--f-mono);
+}
+.colo a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--orange)}
+.colo a:hover{color:var(--orange)}
+.disc{
+  margin-top:24px;padding-top:14px;border-top:1px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;
+  font:500 9.5px/1.85 var(--f-mono);color:var(--mute);
+}
+
+/* ── 12-Col Grid Verification Overlay ───────────────────────────── */
+.grid-ov{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;transition:opacity .25s}
+body.grid-on .grid-ov{opacity:1}
+.grid-ov .base{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(180deg,rgba(0,120,200,.10) 0 1px,transparent 1px 8px);
+}
+.grid-ov .cols{
+  max-width:var(--w);height:100%;margin:0 auto;padding:0 var(--mar);
+  display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);
+}
+.grid-ov .cols i{background:rgba(233,82,28,.06);border-left:1px solid rgba(233,82,28,.16);border-right:1px solid rgba(233,82,28,.16)}
+
+@media (max-width:1024px){
+  .mh-in{height:auto;min-height:56px;flex-wrap:wrap;padding:10px 20px;gap:10px 18px}
+  .mh-nav{margin-left:0}
+  .mh-tools{margin-left:auto;border-left:none;padding-left:0;flex-wrap:wrap}
+  .hero-scaffold{grid-template-columns:1fr}
+  .hero-rail{border-left:none;border-top:1px solid var(--d-hair);flex-direction:row;flex-wrap:wrap;align-items:center}
+  .hero-cal-block{display:none}
+  .sec-intro,.panel-grid,.sections-grid,.canon-strip,.diff-grid,.colo{grid-template-columns:1fr}
+  .swatches{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:720px){
+  .mh-in{padding:0 18px}
+  .mh-nav{display:none}
+  .page{padding:24px 16px 64px}
+  .sheet{padding:26px 20px 36px}
+  .hero-main{padding:28px 20px 34px}
+  .swatches{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
 <body>
-<div class="rail"></div>
 
-<div class="land">
-  <header class="hud-header">
-    <div class="hud-title" data-scramble data-seed="1">RHINE LAB</div>
-    <div class="hud-sub" data-scramble data-seed="2">ONLINE DEMO INDEX · GITHUB PAGES</div>
-    <div class="hud-os"><a href="https://github.com/Rad-Weed/rhine-lab-motion" target="_blank" rel="noopener">◂ GITHUB REPO</a></div>
-  </header>
+<header class="masthead">
+  <div class="mh-in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 68 32" aria-hidden="true">
+        <path d="M 10 16 C 10 5, 29 5, 34 16 C 39 27, 58 27, 58 16 C 58 5, 39 5, 34 16 C 29 27, 10 27, 10 16 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="20" cy="16" r="3" fill="#e9521c"/>
+        <circle cx="48" cy="16" r="3" fill="currentColor"/>
+      </svg>
+      <div class="brand-txt">
+        <b>RHINE LAB</b>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.18.1</span>
+      </div>
+    </a>
 
-  <section class="land-hero">
-    <div class="inf" aria-hidden="true">＋ <span class="o">−</span> ＝ ∞</div>
-    <div class="cn" data-cjk>莱茵生命 · 动效与界面风格套件 —— 非官方同人风格研究</div>
-    <div class="hero-sub" data-type>RHINE LAB MOTION &amp; UI STYLE KIT // v0.15.0</div>
+    <nav class="mh-nav" id="nav">
+      <a href="#top" class="on"><em>PORTAL</em><i>总览</i></a>
+      <a href="#panels"><em>PANELS</em><i>三大面板</i></a>
+      <a href="#sections"><em>SECTIONS</em><i>总设十科</i></a>
+      <a href="#tokens"><em>SYSTEM</em><i>色彩与谱系</i></a>
+      <a href="#credits"><em>ARCHIVE</em><i>安装与出处</i></a>
+    </nav>
+
+    <div class="mh-tools">
+      <button class="tool-btn" id="sfx-btn" type="button">♪ SFX: OFF</button>
+      <button class="tool-btn" id="grid-btn" type="button" title="12 栏 × 8px 网格 (G)">[G] GRID</button>
+      <a class="tool-btn dark" href="https://github.com/Rad-Weed/rhine-lab-motion" target="_blank" rel="noopener">GITHUB ↗</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero-wrap" id="top">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-scaffold">
+    <div class="hero-main">
+      <div class="hero-bleed" aria-hidden="true">RHINE LAB</div>
+      <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
+
+      <div class="hero-cal-block">
+        <b>CALIBRATED // v0.18.1</b>
+        <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
+      </div>
+
+      <div class="hero-top-meta">
+        <span class="dot"></span>
+        <span data-scramble data-seed="1">RHINE LAB.LLC // SYNTHESIZE INFORMATION</span>
+        <span>·</span>
+        <span data-scramble data-seed="2">ANALYSIS OS · 10 SECTIONS</span>
+      </div>
+
+      <div class="hero-center">
+        <!-- Precision SVG ＋ − ＝ ∞ Dual-Reel Apparatus -->
+        <svg class="apparatus-svg" viewBox="0 0 460 92" aria-label="＋ − ＝ ∞">
+          <g stroke="rgba(244,241,234,0.22)" stroke-width="1" fill="none">
+            <line x1="0" y1="46" x2="460" y2="46" stroke-dasharray="3 5"/>
+            <line x1="46" y1="8" x2="46" y2="84"/>
+            <line x1="154" y1="22" x2="154" y2="70"/>
+            <line x1="256" y1="16" x2="256" y2="76"/>
+            <line x1="382" y1="4" x2="382" y2="88"/>
+          </g>
+          <!-- + -->
+          <g stroke="#f4f1ea" stroke-width="7" stroke-linecap="square">
+            <line x1="46" y1="22" x2="46" y2="70"/>
+            <line x1="22" y1="46" x2="70" y2="46"/>
+          </g>
+          <!-- - (Safety Orange) -->
+          <line x1="130" y1="46" x2="178" y2="46" stroke="#e9521c" stroke-width="7" stroke-linecap="square"/>
+          <!-- = -->
+          <g stroke="#f4f1ea" stroke-width="7" stroke-linecap="square">
+            <line x1="234" y1="36" x2="278" y2="36"/>
+            <line x1="234" y1="56" x2="278" y2="56"/>
+          </g>
+          <!-- ∞ dual-spindle cassette reel -->
+          <g fill="none">
+            <path d="M 326 46 C 326 16, 370 16, 382 46 C 394 76, 438 76, 438 46 C 438 16, 394 16, 382 46 C 370 76, 326 76, 326 46 Z" stroke="#f4f1ea" stroke-width="6.5"/>
+            <circle cx="350" cy="46" r="6.5" stroke="#e9521c" stroke-width="2"/>
+            <circle cx="414" cy="46" r="6.5" stroke="rgba(244,241,234,0.5)" stroke-width="2"/>
+          </g>
+        </svg>
+
+        <h1 class="hero-h1">
+          莱茵生命 · 视觉与动效档案系统
+          <span class="en">RHINE LAB EDITORIAL &amp; MOTION DESIGN LANGUAGE // UNOFFICIAL FAN STUDY</span>
+        </h1>
+        <p class="hero-desc">
+          一册被投影到屏幕上的实验室印刷档案。融合 1970s NASA 图形手册、迪特·拉姆斯机能主义与《莱茵生命：访问》《孤星》磁带盒未来主义秩序——包含七版面印刷档案册（末页附官方母题对照 §07）、20 板块动效手册、420 页 ∞ 立体档案卷。
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn-solid" href="assets/starter/index.html">UNSEAL DOSSIER / 拆封档案册 →</a>
+          <a class="btn-ghost" href="assets/starter/scene3d.html">∞ 3D ARCHIVE ROLL ↗</a>
+          <a class="btn-ghost" href="assets/starter/index.html#s07">APPENDIX · 12 MOTIFS</a>
+        </div>
+      </div>
+
+      <div class="hero-bottom-rule">
+        <span>ADD KNOWLEDGE · SUBTRACT LIMITS · EQUAL INFINITY</span>
+        <span>0 EXTERNAL ASSETS (2D) · 21 WEBAUDIO SYNTH SFX · MIT LICENSE</span>
+      </div>
+    </div>
+
+    <aside class="hero-rail">
+      <div class="pg-badge">
+        <span class="big">00</span>
+        <div class="front">
+          <span>// 00 / 04</span>
+          <small>PORTAL INDEX</small>
+        </div>
+      </div>
+
+      <dl class="rail-specs">
+        <div><dt>RELEASE</dt><dd class="hot">v0.18.1</dd></div>
+        <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
+        <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
+        <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
+        <div><dt>SFX ENGINE</dt><dd>21 SYNTH</dd></div>
+      </dl>
+
+      <div class="rail-launch">
+        <a href="assets/starter/index.html">01 · 视效页<span>HTML</span></a>
+        <a href="assets/starter/motion-lab.html">02 · 动效页<span>20 MOD</span></a>
+        <a href="assets/starter/scene3d.html">03 · 3D 档案册<span>WEBGL</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<main class="page">
+
+  <!-- ══ 01: FOUR SHOWCASE PANELS ══ -->
+  <section class="sheet" id="panels">
+    <div class="crop"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="rh">
+      <span class="no">01</span>
+      <span class="ti">INTERACTIVE PANELS</span>
+      <span class="cn">三大独立演示面板</span>
+      <span class="en">SELF-CONTAINED HTML · ZERO BUILD</span>
+    </div>
+
+    <div class="sec-intro">
+      <h2>三套独立运行的可交互面板，<br>看版式、看动效、看立体。</h2>
+      <p>每个面板均为单文件自包含 HTML，双击即可在本地浏览器直接开启（仅 3D 页按需加载 Three.js CDN）。全部音效均为 WebAudio 实时合成，无任何官方音频采样。</p>
+    </div>
+
+    <div class="panel-grid">
+      <!-- PNL-01 -->
+      <a class="p-card" href="assets/starter/index.html">
+        <div class="p-card-head">
+          <span class="id">PNL-01 // VISUALS</span>
+          <span class="tag">8 SPREADS · PRINT SPEC</span>
+        </div>
+        <div class="p-card-thumb">
+          <svg viewBox="0 0 420 186" aria-hidden="true">
+            <rect x="28" y="16" width="166" height="154" fill="#fff" stroke="#141517" stroke-width="1"/>
+            <text x="40" y="58" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" fill="#141517" letter-spacing="-1">RHINE</text>
+            <text x="40" y="86" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="30" fill="#141517" letter-spacing="-1">LAB<tspan fill="#e9521c">.</tspan></text>
+            <line x1="40" y1="98" x2="178" y2="98" stroke="#141517" stroke-width="1"/>
+            <line x1="138" y1="16" x2="138" y2="170" stroke="rgba(20,21,23,.25)" stroke-dasharray="3 3"/>
+            <rect x="40" y="114" width="60" height="4" fill="rgba(20,21,23,.25)"/>
+            <rect x="40" y="124" width="84" height="4" fill="rgba(20,21,23,.18)"/>
+            <rect x="40" y="144" width="50" height="8" fill="#e9521c"/>
+            <rect x="218" y="16" width="174" height="154" fill="#141517"/>
+            <text x="234" y="94" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="38" fill="#f4f1ea">＋<tspan fill="#e9521c">−</tspan>＝∞</text>
+            <circle cx="358" cy="44" r="14" fill="none" stroke="#e9521c" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <rect x="234" y="128" width="142" height="1" fill="rgba(244,241,234,.28)"/>
+          </svg>
+        </div>
+        <div class="p-card-body">
+          <h3>视效页 · 印刷档案册</h3>
+          <div class="sub-en">VISUALS / FLAGSHIP ARCHIVE DOSSIER</div>
+          <p>七个完整编辑设计版面（封面 / 十科索引 / 跨栏正文 / 能效数据板 / 45° 网点图版 / 展陈黑版海报 / 版权页），含拆封印章开场、13 种印刷工艺件与按 G 键 12 栏网格验证。</p>
+          <div class="p-card-foot">
+            <span class="specs">ZERO WEBGL · 21 SFX · G GRID</span>
+            <span class="go">UNSEAL →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PNL-02 -->
+      <a class="p-card" href="assets/starter/motion-lab.html">
+        <div class="p-card-head">
+          <span class="id">PNL-02 // MOTION LAB</span>
+          <span class="tag">20 MODULES · TERMINAL BOOT</span>
+        </div>
+        <div class="p-card-thumb dark">
+          <svg viewBox="0 0 420 186" aria-hidden="true">
+            <line x1="0" y1="24" x2="420" y2="24" stroke="rgba(244,241,234,.18)"/>
+            <line x1="0" y1="162" x2="420" y2="162" stroke="rgba(244,241,234,.18)"/>
+            <circle cx="110" cy="93" r="42" fill="none" stroke="rgba(244,241,234,.22)" stroke-width="1.5"/>
+            <circle cx="110" cy="93" r="42" fill="none" stroke="#f4f1ea" stroke-width="2.5" stroke-dasharray="190 80"/>
+            <circle cx="110" cy="93" r="22" fill="none" stroke="#e9521c" stroke-width="1.4" stroke-dasharray="60 40"/>
+            <circle cx="110" cy="51" r="3.5" fill="#e9521c"/>
+            <rect x="196" y="48" width="184" height="16" fill="#e9521c" opacity=".18"/>
+            <rect x="196" y="48" width="4" height="16" fill="#e9521c"/>
+            <text x="208" y="60" font-family="Consolas,monospace" font-size="10" fill="#e9521c" letter-spacing="2">WARNING // SECTOR LOCK</text>
+            <rect x="196" y="78" width="170" height="8" fill="rgba(244,241,234,.25)"/>
+            <rect x="196" y="94" width="132" height="8" fill="rgba(244,241,234,.18)"/>
+            <rect x="196" y="110" width="152" height="8" fill="#d4a259" opacity=".65"/>
+            <text x="196" y="140" font-family="Consolas,monospace" font-size="18" fill="#f4f1ea" letter-spacing="2">148,262</text>
+          </svg>
+        </div>
+        <div class="p-card-body">
+          <h3>动效页 · 动效与 FUI 手册</h3>
+          <div class="sub-en">MOTION / INSTRUMENT MANUAL</div>
+          <p>终端登录开场 + 20 个交互板块：32ms 乱码解码、打字机、里程计、3D 波浪卡、磨砂解密、4Hz 警告板、故障转场、实时终端日志、雷达扫掠与 21 音阶 WebAudio 音效馆。</p>
+          <div class="p-card-foot">
+            <span class="specs">AUTO TOUR · KEYBOARD · 21 SFX</span>
+            <span class="go">ACCESS →</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PNL-03 -->
+      <a class="p-card" href="assets/starter/scene3d.html">
+        <div class="p-card-head">
+          <span class="id">PNL-03 // WEBGL ARCHIVE</span>
+          <span class="tag">420 SHEETS · LEMNISCATE</span>
+        </div>
+        <div class="p-card-thumb">
+          <svg viewBox="0 0 420 186" aria-hidden="true">
+            <path d="M 110 93 C 110 42, 185 42, 210 93 C 235 144, 310 144, 310 93 C 310 42, 235 42, 210 93 C 185 144, 110 144, 110 93 Z"
+              fill="none" stroke="#141517" stroke-width="26" stroke-dasharray="2 3.5" opacity=".78"/>
+            <path d="M 110 93 C 110 42, 185 42, 210 93 C 235 144, 310 144, 310 93 C 310 42, 235 42, 210 93 C 185 144, 110 144, 110 93 Z"
+              fill="none" stroke="#f6f4ee" stroke-width="20" stroke-dasharray="1.8 4.2"/>
+            <line x1="138" y1="81" x2="138" y2="105" stroke="#141517" stroke-width="5"/>
+            <line x1="126" y1="93" x2="150" y2="93" stroke="#141517" stroke-width="5"/>
+            <line x1="270" y1="93" x2="294" y2="93" stroke="#e9521c" stroke-width="5"/>
+            <rect x="24" y="20" width="54" height="36" fill="#fff" stroke="#141517" stroke-width="1" transform="rotate(-8 51 38)"/>
+            <rect x="30" y="26" width="16" height="4" fill="#e9521c" transform="rotate(-8 51 38)"/>
+          </svg>
+        </div>
+        <div class="p-card-body">
+          <h3>3D 档案册 · ∞ 立体档案卷</h3>
+          <div class="sub-en">3D ARCHIVE / 420-SHEET ROLL (THREE.JS)</div>
+          <p>420 张双面印刷纸页沿 Gerono 双纽线等弧长排布，中心悬浮三维挤出 ＋ / − 标志。悬停抽出一角、点击完全抽出并向四周发出横波、再点展开十科档案详单，颗粒纸声反馈。</p>
+          <div class="p-card-foot">
+            <span class="specs">4-TIER QUALITY · CRACKLE · Q</span>
+            <span class="go">EXTRACT →</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+    <p style="margin-top:16px;font:400 10px/1.9 var(--f-mono);letter-spacing:.04em;color:var(--mute)">REFERENCE — 官方母题对照 12 项（原 <code>pattern-board.html</code>）已并入视效页第 07 版面 → <a href="assets/starter/index.html#s07" style="color:var(--ink);border-bottom:1px solid var(--orange);text-decoration:none">印刷档案册 · §07 母题附录</a>（旧链接自动跳转）</p>
   </section>
 
-  <div class="cards">
-    <a class="card" href="assets/starter/index.html">
-      <span class="tab">DOSSIER · FLAGSHIP</span>
-      <div class="no">DEMO-01</div>
-      <h2>档案册 · Dossier</h2>
-      <p>七版面印刷档案册：封面 / 索引 / 正文 / 数据 / 图版 / 海报 / 版权页。45° 网点制版、套准裁切色条折线、贴纸胶带印章涂抹条、拆封开场、21 种音效。按 G 叠加 12 栏网格自查版式。零 WebGL。</p>
-      <span class="go">UNSEAL →</span>
-    </a>
-    <a class="card" href="assets/starter/motion-lab.html">
-      <span class="tab">MOTION LAB</span>
-      <div class="no">DEMO-02</div>
-      <h2>动效手册 · Motion Lab</h2>
-      <p>终端登录开场、乱码解码、打字机、里程计、解密动画、警告板、故障转场、音效馆（17 种合成音效）、FUI 语法——19 个编号板块，自动巡演 + 全键盘可达。</p>
-      <span class="go">ACCESS →</span>
-    </a>
-    <a class="card" href="assets/starter/scene3d.html">
-      <span class="tab">3D · ARCHIVE ROLL</span>
-      <div class="no">DEMO-03</div>
-      <h2>∞ 档案卷 · Three.js</h2>
-      <p>320 张纸页沿双纽线层层叠压成一卷有体积、带自阴影的 ∞（环内 ＋/−）。靠近鼓起波浪、点击抽出一页并转正、再点展开档案内容。需联网加载 three.js。</p>
-      <span class="go">EXTRACT →</span>
-    </a>
-    <a class="card" href="assets/starter/pattern-board.html">
-      <span class="tab">REFERENCE · PATTERN BOARD</span>
-      <div class="no">DEMO-04</div>
-      <h2>官方母题样板 · 12 PL.</h2>
-      <p>从 ak.hypergryph.com / 泰拉记事社 / 鹰角官网线上 CSS 量出来的 12 个版式母题：装载屏 chrome、双语导航、巨型字裁切、纯色块压影像、透视纸、索引卡露边、页码指示……判定「像不像官方」的 A/B 参照。</p>
-      <span class="go">COMPARE →</span>
-    </a>
-  </div>
+  <!-- ══ 02: 10 OFFICIAL RHINE LAB SECTIONS ══ -->
+  <section class="sheet" id="sections">
+    <div class="crop"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="rh">
+      <span class="no">02</span>
+      <span class="ti">CORPORATE STRUCTURE</span>
+      <span class="cn">莱茵生命 · 总设十科（正史设定校准）</span>
+      <span class="en">TRIMOUNTS HQ · 1 CONTROL + 5 RESEARCH + 4 AFFAIRS</span>
+    </div>
 
-  <div class="meta">
-    <span>MIT LICENSE</span>
-    <span>UNOFFICIAL FAN WORK — NOT AFFILIATED WITH HYPERGRYPH</span>
-    <span>SFX = WEB AUDIO SYNTHESIS · NO SAMPLES</span>
-    <span>21 SFX · 13 PRINT ARTIFACTS · 45° HALFTONE</span>
-    <span><a href="https://github.com/Rad-Weed/rhine-lab-motion/blob/main/references/sources.md" target="_blank" rel="noopener">SOURCES &amp; CREDITS</a></span>
-    <span><a href="https://github.com/Rad-Weed/rhine-lab-motion" target="_blank" rel="noopener">SOURCE CODE</a></span>
-  </div>
+    <div class="sections-grid">
+      <div class="sec-cap lead"><span class="code">CMPT CTRL</span><div class="names"><b>总辖构件科</b><span>Components Control Section</span></div><span class="dir">RL-01 · CONTROL</span></div>
+      <div class="sec-cap"><span class="code">STRU</span><div class="names"><b>结构科</b><span>Structural Section</span></div><span class="dir">RL-02 · RESEARCH</span></div>
+      <div class="sec-cap"><span class="code">ECO</span><div class="names"><b>生态科</b><span>Ecological Section</span></div><span class="dir">RL-03 · RESEARCH</span></div>
+      <div class="sec-cap"><span class="code">NRG</span><div class="names"><b>能源科</b><span>Energy Section</span></div><span class="dir">RL-04 · RESEARCH</span></div>
+      <div class="sec-cap"><span class="code">ORIG</span><div class="names"><b>源石技艺应用科</b><span>Originium Art Section</span></div><span class="dir">RL-05 · RESEARCH</span></div>
+      <div class="sec-cap"><span class="code">SCIEN</span><div class="names"><b>科学考察科</b><span>Scientific Investigation</span></div><span class="dir">RL-06 · RESEARCH</span></div>
+      <div class="sec-cap"><span class="code">DEF</span><div class="names"><b>防卫科</b><span>Defense Section</span></div><span class="dir">RL-07 · AFFAIRS</span></div>
+      <div class="sec-cap"><span class="code">ENG</span><div class="names"><b>工程科</b><span>Engineering Section</span></div><span class="dir">RL-08 · AFFAIRS</span></div>
+      <div class="sec-cap"><span class="code">BSN</span><div class="names"><b>商务科</b><span>Business Section</span></div><span class="dir">RL-09 · AFFAIRS</span></div>
+      <div class="sec-cap"><span class="code">HRI</span><div class="names"><b>人力资源考察科</b><span>Human Resources Investigation</span></div><span class="dir">RL-10 · AFFAIRS</span></div>
+    </div>
+
+    <div class="canon-strip">
+      <div class="canon-box public">
+        <div>
+          <b>FILE NUMBER: X-001</b>
+          <span>公开商务简报：莱茵生命总设十科组织架构与哥伦比亚特里蒙总部基本简介。</span>
+        </div>
+        <span class="badge">BUSINESS USE</span>
+      </div>
+      <div class="canon-box restricted">
+        <div>
+          <b>FILE NUMBER: C-023</b>
+          <span>高密级隔离卷宗：Lab-1 与 Diαbolic Crisis 相关非公开记录，触发终端级锁定告警。</span>
+        </div>
+        <span class="badge">HIGHLY CONFIDENTIAL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03: LINEAGE DIFFERENTIATION & TOKENS ══ -->
+  <section class="sheet" id="tokens">
+    <div class="crop"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="rh">
+      <span class="no">03</span>
+      <span class="ti">SYSTEM &amp; TOKENS</span>
+      <span class="cn">莱茵生命与方舟本体的视觉谱系差异</span>
+      <span class="en">CLICK SWATCH FOR SYNTHESIZED CHIME</span>
+    </div>
+
+    <div class="diff-grid">
+      <div class="diff-col rhine">
+        <div class="lbl">THIS SYSTEM // RHINE LAB</div>
+        <h3>莱茵生命 · 实验档案与机能仪器</h3>
+        <p>暖白实验纸底（#f6f4ee）× 深碳终端（#0e1114）× 航天安全橙（#e9521c ≤5%）。融汇 1970s NASA 图形手册、迪特·拉姆斯与磁带盒未来主义（＋−＝∞）。</p>
+      </div>
+      <div class="diff-col ak">
+        <div class="lbl">HYPERGRYPH // AK.HYPERGRYPH.COM</div>
+        <h3>明日方舟本体 · 战术终端</h3>
+        <p>全暗黑工业底场（#000 / #1d1f20）× 电光青（#18d1ff）唯一高亮。借用其 1px 结构线框、右栏裁剪大页码与双语堆叠导航，但不套用罗德岛战术青。</p>
+      </div>
+      <div class="diff-col terra">
+        <div class="lbl">TERRA HISTORICUS // COMIC.HYPERGRYPH</div>
+        <h3>泰拉记事社 · 桌面纸质档案</h3>
+        <p>纸面（#f7f7f7）× 归档朱红（#b0243b）。借用其透视纸张、旋转印章、固定长度分隔线与单一实心 CTA 纪律，用于本系统的纸质封印与阅毕状态。</p>
+      </div>
+    </div>
+
+    <div class="swatches" id="swatches">
+      <button class="sw" type="button" data-freq="329.63"><i style="background:#f6f4ee"></i><b>SHEET</b><span>#f6f4ee</span></button>
+      <button class="sw" type="button" data-freq="369.99"><i style="background:#e2dfd6"></i><b>DESK BED</b><span>#e2dfd6</span></button>
+      <button class="sw" type="button" data-freq="415.30"><i style="background:#141517"></i><b>INK</b><span>#141517</span></button>
+      <button class="sw" type="button" data-freq="440.00"><i style="background:#706d65"></i><b>MUTE</b><span>#706d65</span></button>
+      <button class="sw" type="button" data-freq="493.88"><i style="background:#e9521c"></i><b>ORANGE</b><span>#e9521c</span></button>
+      <button class="sw" type="button" data-freq="554.37"><i style="background:#b0243b"></i><b>CRIMSON</b><span>#b0243b</span></button>
+      <button class="sw" type="button" data-freq="622.25"><i style="background:#0e1114"></i><b>CARBON</b><span>#0e1114</span></button>
+      <button class="sw" type="button" data-freq="659.25"><i style="background:#d4a259"></i><b>AMBER</b><span>#d4a259</span></button>
+    </div>
+  </section>
+
+  <!-- ══ 04: INSTALL & CREDITS ══ -->
+  <section class="sheet" id="credits">
+    <div class="crop"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="rh">
+      <span class="no">04</span>
+      <span class="ti">DEPLOYMENT &amp; ATTRIBUTION</span>
+      <span class="cn">技能安装、跨平台兼容与开源致谢</span>
+      <span class="en">MIT LICENSE · UNOFFICIAL FAN STUDY</span>
+    </div>
+
+    <div class="colo">
+      <div>
+        <h4>QUICK CLONE / 本地运行</h4>
+        <p>四个演示页均可直接双击运行，无需构建或本地服务器。</p>
+        <code class="blk">git clone https://github.com/Rad-Weed/rhine-lab-motion.git</code>
+      </div>
+      <div>
+        <h4>SKILL HARNESSES / 跨端适配</h4>
+        <ul>
+          <li>· WorkBuddy → <code>~/.workbuddy/skills/rhine-lab-motion/</code></li>
+          <li>· Claude Code → <code>~/.claude/skills/rhine-lab-motion/</code></li>
+          <li>· Codex / Cursor / Gemini CLI → 根目录 <code>AGENTS.md</code></li>
+          <li>· 聊天端粘贴 → <code>integrations/SKILL-PROMPT.txt</code></li>
+        </ul>
+      </div>
+      <div>
+        <h4>REFERENCES / 开源与官方出处</h4>
+        <ul>
+          <li>· <a href="https://github.com/tmc5csxr9m-cpu/laiyin-video" target="_blank" rel="noopener">laiyin-video</a> (AGPL-3.0) — 动效常量思想</li>
+          <li>· <a href="https://github.com/LBEILC/RhineLabUI" target="_blank" rel="noopener">RhineLabUI</a> (MIT) — 3D 阻尼与交互音构想</li>
+          <li>· <a href="https://github.com/reverieach/rhine-lab-art" target="_blank" rel="noopener">rhine-lab-art</a> — 终端开场结构参考</li>
+          <li>· <a href="https://github.com/LBEILC/Multiplane" target="_blank" rel="noopener">Multiplane</a> (Apache-2.0) — 静帧与视频管线</li>
+          <li>· <a href="https://github.com/Rad-Weed/rhine-lab-motion/blob/main/references/sources.md" target="_blank" rel="noopener">完整出处与许可表 →</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disc">
+      <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.18.1</span>
+    </div>
+  </section>
+
+</main>
+
+<div class="grid-ov" aria-hidden="true">
+  <div class="base"></div>
+  <div class="cols" id="gridcols"></div>
 </div>
 
-<div class="hud-footer"><i></i>POWERED BY RHINE LAB</div>
+<script>
+(function(){
+  const clamp01 = x => Math.min(1, Math.max(0, x));
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); };
+  const hash2 = (a, b) => hash(a * 157.31 + b * 113.97);
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>";
 
-<script src="assets/starter/rhinelab.js"></script>
+  // WebAudio engine (strictly gated on explicit user audio toggle or explicit swatch click)
+  let AC = null, audioOn = false;
+  function getAC(){
+    if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+    if(AC.state === "suspended") AC.resume();
+    return AC;
+  }
+  function playTone(freq, dur = 0.14, gainPeak = 0.08, type = "sine"){
+    if(!audioOn) return;
+    try{
+      const c = getAC(), t = c.currentTime;
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(gainPeak, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.02);
+    }catch(e){}
+  }
+
+  const sfxBtn = document.getElementById("sfx-btn");
+  sfxBtn?.addEventListener("click", () => {
+    audioOn = !audioOn;
+    sfxBtn.textContent = audioOn ? "♪ SFX: ON" : "♪ SFX: OFF";
+    sfxBtn.classList.toggle("on", audioOn);
+    if(audioOn) playTone(880, 0.09, 0.07, "sine");
+  });
+
+  // Grid overlay
+  const cols = document.getElementById("gridcols");
+  if(cols) for(let i = 0; i < 12; i++) cols.appendChild(document.createElement("i"));
+  const gridBtn = document.getElementById("grid-btn");
+  function toggleGrid(){
+    document.body.classList.toggle("grid-on");
+    gridBtn?.classList.toggle("on", document.body.classList.contains("grid-on"));
+    playTone(640, 0.05, 0.05, "triangle");
+  }
+  gridBtn?.addEventListener("click", toggleGrid);
+  addEventListener("keydown", e => {
+    if(e.target.closest("input,textarea")) return;
+    if(e.code === "KeyG") toggleGrid();
+  });
+
+  // Clean fast scramble that ALWAYS settles cleanly (and skips immediately on ?skip=1 or reduced-motion)
+  function scramble(el, dur = 520){
+    const target = el.dataset.text ?? el.textContent;
+    el.dataset.text = target;
+    if(location.search.includes("skip") || matchMedia("(prefers-reduced-motion: reduce)").matches){
+      el.textContent = target; return;
+    }
+    const seed = el.dataset.seed | 0;
+    const t0 = performance.now();
+    (function frame(now){
+      const p = clamp01((now - t0) / dur);
+      const solved = Math.floor((1 - Math.pow(1 - p, 3)) * target.length);
+      const tick = Math.floor(now / 32);
+      let out = target.slice(0, solved);
+      for(let i = solved; i < Math.min(target.length, solved + 3); i++){
+        out += GLYPHS[Math.floor(hash2(i + seed * 31, tick) * GLYPHS.length)];
+      }
+      el.textContent = out;
+      if(p < 1) requestAnimationFrame(frame);
+      else el.textContent = target;
+    })(t0);
+  }
+  document.querySelectorAll("[data-scramble]").forEach(el => scramble(el));
+
+  // Swatch chime interaction (auto-enables audio feedback on explicit swatch click)
+  document.querySelectorAll("#swatches .sw").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if(!audioOn){
+        audioOn = true;
+        if(sfxBtn){ sfxBtn.textContent = "♪ SFX: ON"; sfxBtn.classList.add("on"); }
+      }
+      playTone(parseFloat(btn.dataset.freq) || 440, 0.28, 0.08, "sine");
+    });
+  });
+
+  // Scroll spy for nav
+  const navLinks = [...document.querySelectorAll("#nav a[href^='#']")];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const id = "#" + en.target.id;
+      navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === id));
+    });
+  }, { rootMargin: "-25% 0px -60% 0px" });
+  secs.forEach(s => io.observe(s));
+})();
+</script>
 </body>
 </html>

@@ -3,106 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — ∞ 档案卷 / ARCHIVE ROLL</title>
-<meta name="description" content="420 张档案纸沿 ∞ 卷成一卷立体纸卷：靠近鼓起波浪，点击抽出一页，再点展开内容。非官方同人作品。">
+<title>RHINE LAB — ∞ ARCHIVE ROLL / 总设十科档案卷</title>
+<meta name="description" content="420 张莱茵生命档案纸沿 ∞ 卷成立体档案卷：靠近鼓起波浪，点击抽出一页，再点或按空格展开档案详情。非官方同人作品。">
 <style>
 :root{
-  --paper:#e6e2d6; --sheet:#f6f3eb; --ink:#151513; --ink-2:#3c3c36; --mute:#7d7a72;
-  --hair:rgba(21,21,19,.20); --hair-2:rgba(21,21,19,.10);
-  --accent:#e9521c; --plate:#121211; --inv:#f6f3eb;
+  --paper:#e8e4da; --paper-deep:#cdc7b6; --sheet:#f6f4ee; --sheet-2:#ebe8df;
+  --ink:#141517; --ink-2:#3a3a35; --mute:#706d65;
+  --hair:rgba(20,21,23,.16); --hair-2:rgba(20,21,23,.09);
+  --accent:#e9521c; --crimson:#b0243b; --plate:#141517; --inv:#f6f4ee;
+  --hud-bg:rgba(246,244,238,.86);
   --mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,"Courier New",monospace;
   --disp:"Helvetica Neue",Helvetica,"Nimbus Sans",Arial,sans-serif;
   --sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  --halftone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Ccircle cx='3' cy='3' r='1.1' fill='%23141517' fill-opacity='.22'/%3E%3Ccircle cx='9' cy='9' r='1.1' fill='%23141517' fill-opacity='.22'/%3E%3C/svg%3E");
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%}
+html{overscroll-behavior:none;background:#efece4}
 body{
-  background:radial-gradient(120% 80% at 50% 12%,#f3efe6 0%,var(--paper) 58%,#d2cdbf 100%);
+  background:radial-gradient(125% 88% at 50% 18%,#f0ece2 0%,var(--paper) 48%,var(--paper-deep) 100%);
   color:var(--ink); font-family:var(--sans); overflow:hidden;
   -webkit-font-smoothing:antialiased;
 }
 #c{position:fixed;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
 #c.dragging{cursor:grabbing}
 #c.pointing{cursor:pointer}
-/* 四角裁切标记：把视口当成一块印版 */
-.crop{position:fixed;inset:16px;z-index:3;pointer-events:none}
-.crop i{position:absolute;width:26px;height:26px;border:0 solid rgba(21,21,19,.42)}
+
+/* 四角裁切标记：把视口当成精密印版 */
+.crop{position:fixed;inset:14px;z-index:3;pointer-events:none}
+.crop i{position:absolute;width:14px;height:14px;border:0 solid rgba(20,21,23,.18)}
 .crop .tl{top:0;left:0;border-top-width:1px;border-left-width:1px}
 .crop .tr{top:0;right:0;border-top-width:1px;border-right-width:1px}
 .crop .bl{bottom:0;left:0;border-bottom-width:1px;border-left-width:1px}
 .crop .br{bottom:0;right:0;border-bottom-width:1px;border-right-width:1px}
-.crop::before,.crop::after{content:"";position:absolute;background:rgba(21,21,19,.22)}
-.crop::before{left:50%;top:0;width:1px;height:9px;transform:translateX(-50%)}
-.crop::after{left:50%;bottom:0;width:1px;height:9px;transform:translateX(-50%)}
 
-.hud{position:fixed;z-index:5;font-family:var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.hud-top{left:34px;top:28px;max-width:54vw}
-.hud-top .mark{display:flex;align-items:baseline;gap:8px}
-.hud-top .mark b{font:700 15px/1 var(--disp);letter-spacing:.2em}
-.hud-top .mark i{font-style:normal;color:var(--accent);font-size:19px;line-height:1;transform:translateY(1px)}
-.hud-top .sub{font-size:8.5px;color:var(--mute);margin-top:7px;line-height:1.7}
-.hud-top .sub span{color:var(--ink)}
-.hud-back{position:fixed;right:34px;top:30px;z-index:6;font:600 9px/1 var(--mono);letter-spacing:.2em;
-  color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px;text-transform:uppercase}
-.hud-back:hover{color:var(--accent)}
-.hud-left{left:34px;bottom:26px;font-size:8.5px;color:var(--mute);line-height:2.2}
-.hud-left .key{border:1px solid var(--hair);padding:1px 5px;margin-right:4px;color:var(--ink)}
-.hud-right{right:34px;bottom:26px;font-size:8.5px;color:var(--mute);text-align:right;line-height:2}
-.hud-right b{color:var(--ink)}
-.hud-right .sel{color:var(--accent)}
+/* ── 展陈角标 HUD ── */
+.hud{
+  position:fixed;z-index:6;font-family:var(--mono);font-variant-numeric:tabular-nums;
+  letter-spacing:.12em;text-transform:uppercase;
+}
+.hud-badge{
+  background:var(--hud-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--hair);
+  box-shadow:0 1px 0 rgba(255,255,255,.72) inset,0 12px 26px -16px rgba(20,21,23,.24);
+}
 
-.tip{position:fixed;z-index:6;pointer-events:none;opacity:0;transform:translate(12px,-50%);
-  background:var(--sheet);border:1px solid var(--ink);padding:6px 9px;
-  font:600 8.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;
-  box-shadow:0 8px 18px -8px rgba(38,32,20,.45);transition:opacity .15s}
+/* Top-Left: Brand + Archive Roll Identifier */
+.hud-top{left:24px;top:22px;padding:10px 14px 9px;min-width:308px;max-width:44vw}
+.hud-top .mark{display:flex;align-items:center;gap:10px}
+.hud-top .mark b{font:700 14px/1 var(--disp);letter-spacing:.2em;color:var(--ink)}
+.hud-top .inf-svg{display:block;width:32px;height:14px;flex:none}
+.hud-top .tag{
+  margin-left:auto;font:600 8px/1 var(--mono);letter-spacing:.16em;
+  color:var(--inv);background:var(--ink);padding:3px 6px;
+}
+.hud-top .sub{
+  margin-top:8px;padding-top:7px;border-top:1px solid var(--hair-2);
+  font:600 8.5px/1.55 var(--mono);color:var(--mute);letter-spacing:.14em;
+}
+.hud-top .sub strong{color:var(--ink);font-weight:700}
+
+/* Top-Right: Nav Links + Interactive Audio & Quality Pills */
+.hud-nav{
+  right:24px;top:22px;display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;justify-content:flex-end;
+}
+.nav-strip{display:flex;align-items:center;padding:0 4px}
+.nav-strip a{
+  display:inline-flex;align-items:center;height:32px;padding:0 10px;
+  font:600 9px/1 var(--mono);letter-spacing:.14em;color:var(--mute);text-decoration:none;
+  border-bottom:2px solid transparent;transition:color .18s,border-color .18s;white-space:nowrap;
+}
+.nav-strip a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.nav-strip a.primary{color:var(--ink)}
+.nav-sep{width:1px;height:14px;background:var(--hair)}
+.hud-btn{
+  appearance:none;background:var(--hud-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid var(--hair);height:34px;padding:0 12px;cursor:pointer;
+  font:600 9px/1 var(--mono);letter-spacing:.14em;color:var(--ink);text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  box-shadow:0 1px 0 rgba(255,255,255,.72) inset,0 12px 26px -16px rgba(20,21,23,.22);
+  transition:border-color .18s,background .18s,color .18s;
+}
+.hud-btn:hover{border-color:var(--ink);background:var(--sheet)}
+.hud-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--ink)}
+.hud-btn .dot{width:6px;height:6px;border-radius:50%;background:var(--mute);transition:background .18s}
+.hud-btn[aria-pressed="true"] .dot{background:var(--accent)}
+.hud-btn .q-tag{color:var(--accent);font-weight:700}
+
+/* Bottom-Left: Quick Extract + Interaction Hints */
+.hud-left{left:24px;bottom:22px;padding:10px 13px;max-width:62vw}
+.qx-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--hair-2)}
+.qx-label{font:700 8px/1 var(--mono);letter-spacing:.18em;color:var(--mute);margin-right:2px}
+.qx-btn{
+  appearance:none;background:var(--sheet);border:1px solid var(--hair);padding:4px 8px;cursor:pointer;
+  font:600 8.5px/1 var(--mono);letter-spacing:.12em;color:var(--ink);text-transform:uppercase;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.qx-btn:hover{border-color:var(--ink);background:var(--ink);color:var(--sheet)}
+.qx-btn.qx-warn{border-color:rgba(233,82,28,.45);color:var(--accent)}
+.qx-btn.qx-warn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.hint-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:8.5px;line-height:1.5;color:var(--mute)}
+.hint-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.hint-item .key{
+  border:1px solid var(--hair);background:rgba(255,255,255,.5);padding:1px 5px;
+  color:var(--ink);font-weight:700;font-size:8px;letter-spacing:.1em;
+}
+
+/* Bottom-Right: Live Telemetry */
+.hud-right{right:24px;bottom:22px;padding:10px 14px;min-width:258px}
+.tel-grid{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:8.5px;line-height:1.55}
+.tel-grid dt{color:var(--mute);font-weight:600;letter-spacing:.16em}
+.tel-grid dd{text-align:right;color:var(--ink);font-weight:700;letter-spacing:.1em}
+.tel-grid dd.sel{color:var(--mute)}
+.tel-grid dd.sel.active{color:var(--accent)}
+
+/* Hover Tooltip */
+.tip{
+  position:fixed;z-index:7;pointer-events:none;opacity:0;transform:translate(14px,-50%);
+  background:var(--sheet);border:1px solid var(--ink);padding:6px 10px;
+  font:600 8.5px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 10px 22px -10px rgba(20,21,23,.4);transition:opacity .14s;white-space:nowrap;
+}
 .tip.on{opacity:1}
-.tip b{color:var(--accent)}
+.tip b{color:var(--accent);margin-right:6px}
+.tip .t-sec{color:var(--mute);margin-left:6px;font-weight:500}
 
-.panel{position:fixed;z-index:8;right:32px;top:86px;bottom:86px;width:440px;
-  background:var(--sheet);border:1px solid rgba(21,21,19,.12);
-  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 60px -24px rgba(38,32,20,.4);
-  padding:28px 30px 24px;overflow:auto;
-  transform:translateX(calc(100% + 44px));opacity:0;pointer-events:none;
-  transition:transform .5s cubic-bezier(.33,1,.68,1),opacity .4s}
+/* Extracted Sheet Floating Inspection Pill */
+.extract-hint{
+  position:fixed;z-index:7;left:50%;bottom:98px;transform:translate(-50%,6px);
+  pointer-events:auto;cursor:pointer;opacity:0;
+  background:var(--hud-bg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(20,21,23,.26);padding:7px 13px;
+  font:600 8.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);
+  box-shadow:0 14px 28px -16px rgba(20,21,23,.35);
+  transition:opacity .22s,transform .22s;white-space:nowrap;
+  display:flex;align-items:center;gap:8px;
+}
+.extract-hint.on{opacity:1;transform:translate(-50%,0)}
+.extract-hint .eh-dot{width:6px;height:6px;background:var(--accent);flex:none}
+.extract-hint .eh-key{border:1px solid var(--hair);background:var(--sheet);padding:1px 5px;color:var(--accent);font-weight:700}
+
+/* ── 侧边档案详情面板 ── */
+.panel{
+  position:fixed;z-index:8;right:24px;top:72px;bottom:132px;width:434px;
+  background:var(--sheet);border:1px solid var(--hair);
+  box-shadow:0 1px 0 rgba(255,255,255,.78) inset,0 30px 64px -24px rgba(20,21,23,.38);
+  padding:22px 26px 22px;overflow:auto;
+  transform:translateX(calc(100% + 40px));opacity:0;pointer-events:none;
+  transition:transform .46s cubic-bezier(.22,1,.36,1),opacity .34s;
+}
 .panel.on{transform:none;opacity:1;pointer-events:auto}
-.panel::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--noise);opacity:.2;mix-blend-mode:multiply}
+.panel::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:8px;pointer-events:none;
+  background-image:var(--halftone);opacity:.55;border-bottom:1px solid var(--hair-2);
+}
+.panel::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:var(--noise);opacity:.18;mix-blend-mode:multiply;
+}
+.panel.printing{animation:printFlash .45s ease}
+@keyframes printFlash{0%{box-shadow:0 0 0 2px var(--accent),0 24px 60px -20px rgba(233,82,28,.45)}100%{box-shadow:0 1px 0 rgba(255,255,255,.78) inset,0 30px 64px -24px rgba(20,21,23,.38)}}
 .panel > *{position:relative;z-index:1}
-.p-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--hair);padding-bottom:9px}
-.p-no{font:700 10px/1 var(--mono);letter-spacing:.18em;color:var(--accent)}
-.p-dept{font:600 8.5px/1 var(--mono);letter-spacing:.24em;color:var(--mute);text-transform:uppercase}
-.p-close{margin-left:auto;background:none;border:1px solid var(--hair);padding:4px 7px;cursor:pointer;
-  font:600 8px/1 var(--mono);letter-spacing:.18em;color:var(--mute)}
-.p-close:hover{color:var(--ink);border-color:var(--ink)}
-.p-title{font:700 26px/1.28 var(--sans);letter-spacing:.01em;margin:16px 0 8px}
-.p-sub{font:500 8px/1.6 var(--mono);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
-.p-meta{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:18px 0 4px;border-top:1px solid var(--ink)}
-.p-meta div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--hair-2)}
-.p-meta dt{font:500 8px/1.6 var(--mono);letter-spacing:.18em;color:var(--mute)}
-.p-meta dd{font:600 9.5px/1.6 var(--mono);letter-spacing:.08em}
-.p-meta dd.warn{color:var(--accent)}
-.p-body{font:400 12.5px/2 var(--sans);letter-spacing:.02em;color:var(--ink-2);margin-top:14px}
-.p-body + .p-body{margin-top:.7em;text-indent:2em}
-.p-tab{width:100%;border-collapse:collapse;margin-top:16px;font-family:var(--mono)}
-.p-tab caption{text-align:left;font:600 8px/1 var(--mono);letter-spacing:.22em;color:var(--mute);padding-bottom:6px;text-transform:uppercase}
-.p-tab th{font:600 7.5px/1 var(--mono);letter-spacing:.18em;color:var(--mute);text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink);text-transform:uppercase}
-.p-tab td{font:400 10px/1 var(--mono);padding:7px 0;border-bottom:1px solid var(--hair-2);color:var(--ink-2)}
-.p-tab td.n{text-align:right}
-.p-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:20px}
-.stamp{display:inline-block;transform:rotate(-9deg);border:2px solid var(--accent);color:var(--accent);
-  font:700 9px/1 var(--mono);letter-spacing:.18em;padding:7px 9px;opacity:.82;mix-blend-mode:multiply}
-#pbarcode{width:118px;height:auto;image-rendering:pixelated}
-.p-actions{display:flex;gap:10px;margin-top:18px}
-.p-actions button{flex:1;border:1px solid var(--ink);background:transparent;padding:10px 0;cursor:pointer;
-  font:600 9px/1 var(--mono);letter-spacing:.18em;color:var(--ink);transition:.2s}
-.p-actions button:hover{background:var(--ink);color:var(--sheet)}
 
-.loading{position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:14px;justify-items:center;
+.p-head{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hair);padding:8px 0 10px}
+.p-no{font:700 11px/1 var(--mono);letter-spacing:.16em;color:var(--ink)}
+.p-class{
+  font:700 8px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+  padding:4px 7px;background:var(--ink);color:var(--inv);
+}
+.p-class.conf{background:var(--accent);color:#fff}
+.p-close{
+  margin-left:auto;background:none;border:1px solid var(--hair);padding:4px 8px;cursor:pointer;
+  font:600 8px/1 var(--mono);letter-spacing:.16em;color:var(--mute);transition:.15s;
+}
+.p-close:hover{color:var(--ink);border-color:var(--ink)}
+.p-dept{
+  margin-top:12px;font:600 8.5px/1.4 var(--mono);letter-spacing:.2em;
+  color:var(--mute);text-transform:uppercase;
+}
+.p-title{font:700 24px/1.3 var(--sans);letter-spacing:.01em;margin:8px 0 6px;color:var(--ink)}
+.p-sub{font:500 8px/1.6 var(--mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+
+.p-meta{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin:16px 0 4px;border-top:1px solid var(--ink)}
+.p-meta div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--hair-2)}
+.p-meta dt{font:600 8px/1.6 var(--mono);letter-spacing:.16em;color:var(--mute)}
+.p-meta dd{font:700 9px/1.6 var(--mono);letter-spacing:.06em;color:var(--ink);text-align:right}
+.p-meta dd.warn{color:var(--accent)}
+
+.p-body{font:400 12.5px/1.95 var(--sans);letter-spacing:.02em;color:var(--ink-2);margin-top:13px}
+.p-body + .p-body{margin-top:.75em}
+
+.p-tab{width:100%;border-collapse:collapse;margin-top:16px;font-family:var(--mono)}
+.p-tab caption{text-align:left;font:600 8px/1 var(--mono);letter-spacing:.2em;color:var(--mute);padding-bottom:6px;text-transform:uppercase}
+.p-tab th{font:600 7.5px/1 var(--mono);letter-spacing:.16em;color:var(--mute);text-align:left;padding:0 0 6px;border-bottom:1px solid var(--ink);text-transform:uppercase}
+.p-tab td{font:500 9.5px/1.2 var(--mono);padding:7px 0;border-bottom:1px solid var(--hair-2);color:var(--ink-2)}
+.p-tab td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+.p-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:18px}
+.stamp{
+  display:inline-block;transform:rotate(-8deg);border:2px solid var(--crimson);color:var(--crimson);
+  font:700 9px/1 var(--mono);letter-spacing:.18em;padding:7px 10px;opacity:.88;mix-blend-mode:multiply;
+}
+#pbarcode{width:124px;height:auto;image-rendering:pixelated}
+
+.p-actions{display:flex;gap:10px;margin-top:16px}
+.p-actions button{
+  flex:1;border:1px solid var(--ink);background:transparent;padding:10px 0;cursor:pointer;
+  font:600 9px/1 var(--mono);letter-spacing:.16em;color:var(--ink);transition:.18s;text-transform:uppercase;
+}
+.p-actions button:hover{background:var(--ink);color:var(--sheet)}
+.p-actions button.done{background:var(--ink);color:var(--sheet)}
+
+.loading{
+  position:fixed;inset:0;z-index:9;display:grid;place-content:center;gap:14px;justify-items:center;
   font:600 9px/1 var(--mono);letter-spacing:.24em;color:var(--mute);text-transform:uppercase;
-  background:var(--paper);transition:opacity .6s}
+  background:var(--paper);transition:opacity .5s;
+}
 .loading.off{opacity:0;pointer-events:none}
 .loading i{width:26px;height:26px;border:1px solid var(--hair);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
+
 .fallback{position:fixed;inset:0;z-index:10;display:none;place-content:center;padding:40px;background:var(--paper)}
 .fallback.on{display:grid}
 .fallback .box{max-width:440px;border:1px solid var(--ink);background:var(--sheet);padding:26px 28px}
@@ -110,13 +231,19 @@ body{
 .fallback p{font:400 12px/1.9 var(--sans);color:var(--ink-2)}
 .fallback a{display:inline-block;margin-top:14px;font:600 9px/1 var(--mono);letter-spacing:.18em;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:3px}
 
-@media (max-width:860px){
-  .hud-top{max-width:64vw;left:18px;top:18px}
-  .hud-back{right:18px;top:20px}
-  .hud-left{bottom:18px;left:18px;font-size:8px}
+@media (max-width:960px){
+  .hud-top{left:14px;top:14px;min-width:0;max-width:52vw}
+  .hud-nav{right:14px;top:14px;max-width:44vw}
+  .nav-strip{display:none}
+  .hud-left{left:14px;bottom:14px;max-width:92vw}
   .hud-right{display:none}
-  .panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:58vh;transform:translateY(calc(100% + 24px))}
+  .panel{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:62vh;transform:translateY(calc(100% + 24px))}
   .panel.on{transform:none}
+}
+@media print{
+  #c,.crop,.hud,.tip,.extract-hint,.loading,.fallback,.p-close,.p-actions{display:none!important}
+  body{background:#fff;overflow:visible}
+  .panel{position:static;transform:none!important;opacity:1!important;width:100%;max-width:680px;margin:0 auto;border:1px solid #141517;box-shadow:none;pointer-events:auto}
 }
 </style>
 <script type="importmap">
@@ -128,36 +255,93 @@ body{
 <canvas id="c"></canvas>
 <div class="crop" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 
-<header class="hud hud-top">
-  <div class="mark"><b>RHINE LAB</b><i>∞</i></div>
-  <div class="sub">ARCHIVE ROLL / 档案卷<br>SECTION 00 — <span>420 SHEETS · ONE CONTINUOUS ROLL</span></div>
+<!-- Top-Left Badge -->
+<header class="hud hud-badge hud-top">
+  <div class="mark">
+    <b>RHINE LAB</b>
+    <svg class="inf-svg" viewBox="0 0 38 18" fill="none" aria-hidden="true">
+      <circle cx="9.5" cy="9" r="6.2" stroke="#141517" stroke-width="2.1"/>
+      <circle cx="9.5" cy="9" r="2.1" fill="#141517"/>
+      <circle cx="28.5" cy="9" r="6.2" stroke="#e9521c" stroke-width="2.1"/>
+      <circle cx="28.5" cy="9" r="2.1" fill="#e9521c"/>
+      <line x1="9.5" y1="2.8" x2="28.5" y2="15.2" stroke="#141517" stroke-width="1.6"/>
+      <line x1="9.5" y1="15.2" x2="28.5" y2="2.8" stroke="#141517" stroke-width="1.6"/>
+    </svg>
+    <span class="tag">RL-00 // ∞</span>
+  </div>
+  <div class="sub">
+    <strong>ARCHIVE ROLL // 420 SHEETS · 10 SECTIONS</strong><br>
+    总设十科连续档案卷 · DUAL-SPOOL LEMNISCATE
+  </div>
 </header>
-<a class="hud-back" href="index.html">◂ 档案册 DOSSIER</a>
 
-<div class="hud hud-left">
-  <div><span class="key">HOVER</span>抽出一角　<span class="key">CLICK</span>完全抽出 + 起波　<span class="key">CLICK×2</span>展开内容</div>
-  <div><span class="key">DRAG</span>环绕（上下已反向）　<span class="key">WHEEL</span>缩放　<span class="key">ESC</span>归位　<span class="key">Q</span>画质</div>
+<!-- Top-Right Navigation + Interactive Audio & Quality Controls -->
+<nav class="hud hud-nav" aria-label="Rhine Lab Navigation & Controls">
+  <div class="hud-badge nav-strip">
+    <a class="primary" href="index.html">◂ DOSSIER</a>
+    <span class="nav-sep"></span>
+    <a href="motion-lab.html">MOTION LAB</a>
+    <span class="nav-sep"></span>
+    <a href="index.html#s07">PATTERN APPENDIX</a>
+  </div>
+  <button type="button" class="hud-btn" id="btn-audio" aria-pressed="false" title="Toggle Paper & Seal Audio">
+    <span class="dot"></span>
+    <span id="btn-audio-lbl">♪ AUDIO: OFF</span>
+  </button>
+  <button type="button" class="hud-btn" id="btn-quality" title="Cycle Quality Tier [Q]">
+    <span>Q:</span>
+    <span class="q-tag" id="btn-q-lbl">AUTO·HIGH</span>
+  </button>
+</nav>
+
+<!-- Bottom-Left Hints & Quick Extract -->
+<div class="hud hud-badge hud-left">
+  <div class="qx-row">
+    <span class="qx-label">QUICK EXTRACT</span>
+    <button type="button" class="qx-btn" data-extract="X-001">X-001 PUBLIC</button>
+    <button type="button" class="qx-btn qx-warn" data-extract="C-023">C-023 LAB-1</button>
+    <button type="button" class="qx-btn" id="btn-rand">RANDOM FILE</button>
+  </div>
+  <div class="hint-row">
+    <span class="hint-item"><span class="key">HOVER</span>抽角</span>
+    <span class="hint-item"><span class="key">CLICK</span>抽出</span>
+    <span class="hint-item"><span class="key">CLICK×2</span>阅卷</span>
+    <span class="hint-item"><span class="key">DRAG</span>环绕</span>
+    <span class="hint-item"><span class="key">WHEEL</span>缩放</span>
+    <span class="hint-item"><span class="key">ESC</span>归位</span>
+    <span class="hint-item"><span class="key">Q</span>画质</span>
+  </div>
 </div>
-<div class="hud hud-right">
-  <div>SHEETS <b>420</b> / ROLL <b>1</b></div>
-  <div>FPS <b id="hudfps">—</b> · QUALITY <b id="hudq">HIGH</b></div>
-  <div>SELECTED <b class="sel" id="hudsel">—</b></div>
+
+<!-- Bottom-Right Live Telemetry -->
+<div class="hud hud-badge hud-right">
+  <dl class="tel-grid">
+    <dt>420 SHEETS</dt><dd>10 SECTIONS · ROLL 01</dd>
+    <dt>FPS / TIER</dt><dd><span id="hudfps">—</span> · <span id="hudq">—</span></dd>
+    <dt>GPU</dt><dd id="hudgpu">PROBE…</dd>
+    <dt>SELECTED</dt><dd class="sel" id="hudsel">NONE</dd>
+  </dl>
 </div>
 
 <div class="tip" id="tip"><b>—</b> —</div>
+<button type="button" class="extract-hint" id="extractHint" aria-hidden="true">
+  <span class="eh-dot"></span>
+  <span>CLICK SHEET OR PRESS <span class="eh-key">SPACE</span> TO INSPECT DOSSIER · <span class="eh-key">ESC</span> FILE BACK</span>
+</button>
 
 <aside class="panel" id="panel" aria-hidden="true">
   <div class="p-head">
-    <span class="p-no" id="p-no">X-000</span>
-    <span class="p-dept" id="p-dept">—</span>
-    <button class="p-close" id="p-close">CLOSE ✕</button>
+    <span class="p-no" id="p-no">X-001</span>
+    <span class="p-class" id="p-class">BUSINESS USE</span>
+    <button type="button" class="p-close" id="p-close">CLOSE ✕</button>
   </div>
+  <div class="p-dept" id="p-dept">—</div>
   <h2 class="p-title" id="p-title">—</h2>
-  <div class="p-sub">INTERNAL DATABASE / RESTRICTED PREVIEW</div>
+  <div class="p-sub" id="p-sub">RHINE LAB INTERNAL ARCHIVE / 10-SECTION REGISTRY</div>
   <dl class="p-meta">
-    <div><dt>CLEARANCE</dt><dd class="warn" id="p-lv">—</dd></div>
+    <div><dt>CLEARANCE</dt><dd id="p-lv">—</dd></div>
     <div><dt>REVISION</dt><dd id="p-rev">—</dd></div>
-    <div><dt>INDEX</dt><dd id="p-idx">—</dd></div>
+    <div><dt>ROLL INDEX</dt><dd id="p-idx">—</dd></div>
     <div><dt>PAGES</dt><dd id="p-pg">—</dd></div>
   </dl>
   <p class="p-body" id="p-b1">—</p>
@@ -172,8 +356,8 @@ body{
     <canvas id="pbarcode" width="236" height="64"></canvas>
   </div>
   <div class="p-actions">
-    <button id="p-file">◂ 归位 FILE BACK</button>
-    <button id="p-print">打印 PRINT ↗</button>
+    <button type="button" id="p-file">◂ FILE BACK 归位</button>
+    <button type="button" id="p-print">PRINT ↗ 打印</button>
   </div>
 </aside>
 
@@ -188,8 +372,8 @@ body{
 
 <script type="module">
 /* ══════════════════════════════════════════════════════════════
-   RHINE LAB — ∞ ARCHIVE ROLL
-   420 张纸页沿双纽线层层叠压、逐页绕路径微旋 → 一卷 ∞ 纸卷
+   RHINE LAB — ∞ ARCHIVE ROLL (v0.18.0)
+   420 张总设十科档案纸沿双纽线层层叠压、逐页绕路径微旋 → 一卷 ∞ 档案卷
    ══════════════════════════════════════════════════════════════ */
 
 const $ = (s) => document.querySelector(s);
@@ -204,13 +388,10 @@ catch (e) {
 }
 if (!THREE) { $("#loading").classList.add("off"); $("#fallback").classList.add("on"); }
 
-/* ── 音效：颗粒化纸声（crackle grains），不是噪声扫频 ──
-   纸的声音本质是大量微小的"噼啪"颗粒，不是白噪声。
-   所以：预生成一张由上千个高通脉冲组成的颗粒底，再用窄带通塑形。 */
+/* ── 音效：颗粒化纸声（crackle grains）+ 明确的交互开关 ───────── */
 let AC = null, audioOn = false;
 let MASTER = null, CRACKLE = null, CRACKLE_SPARSE = null;
 
-/* 生成颗粒噪声：density = 每秒颗粒数 */
 function makeCrackle(dur, density) {
   const len = Math.floor(AC.sampleRate * dur);
   const buf = AC.createBuffer(1, len, AC.sampleRate);
@@ -218,16 +399,15 @@ function makeCrackle(dur, density) {
   const grains = Math.max(1, Math.round(density * dur));
   for (let g = 0; g < grains; g++) {
     const at = Math.floor(Math.random() * Math.max(1, len - 400));
-    const glen = 40 + Math.floor(Math.random() * 240);      // 0.9–6.3ms 的单颗粒
+    const glen = 40 + Math.floor(Math.random() * 240);
     const amp = Math.pow(Math.random(), 2.0) * 0.55;
     let prev = 0;
     for (let i = 0; i < glen; i++) {
       const w = Math.random() * 2 - 1;
-      const hp = w - prev; prev = w;                        // 微分 → 高通，"沙沙"的纸纤维感
+      const hp = w - prev; prev = w;
       d[at + i] += hp * amp * Math.exp(-i / (glen * 0.3));
     }
   }
-  // 峰值归一化：保证每次播放的响度一致（否则随机起点会让音量忽大忽小）
   let peak = 0;
   for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
   const k = 0.9 / (peak || 1);
@@ -244,13 +424,12 @@ function ac() {
     comp.attack.value = 0.006; comp.release.value = 0.28;
     MASTER = AC.createGain(); MASTER.gain.value = 0.5;
     MASTER.connect(comp).connect(AC.destination);
-    CRACKLE = makeCrackle(1.6, 2600);        // 密颗粒：抽/归位
-    CRACKLE_SPARSE = makeCrackle(0.8, 70);   // 疏颗粒：悬停轻响
+    CRACKLE = makeCrackle(1.6, 2600);
+    CRACKLE_SPARSE = makeCrackle(0.8, 70);
   }
   return AC;
 }
 
-/* 缓起缓落：绝不出现瞬态冲击 */
 function env(g, t, peak, attack, dur) {
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(peak, t + Math.max(0.005, attack));
@@ -261,8 +440,6 @@ function sfx(kind) {
   if (!audioOn) return;
   try {
     const ctx = ac(), t = ctx.currentTime;
-
-    /* 颗粒声：buf 选择 + 带通塑形 + 缓慢扫频（很轻，只做"气息"） */
     const grain = (dur, f0, f1, peak, q, attack, sparse, type) => {
       const src = ctx.createBufferSource();
       src.buffer = sparse ? CRACKLE_SPARSE : CRACKLE;
@@ -287,18 +464,18 @@ function sfx(kind) {
       o.start(t); o.stop(t + dur + 0.03);
     };
 
-    if (kind === "rustle") {          // 悬停：纸角被指尖碰到的一小声
+    if (kind === "rustle") {
       grain(0.06, 2400, 2000, 0.28, 0.9, 0.004, true);
       tone(2100, 1750, 0.03, "sine", 0.04, 0.003);
-    } else if (kind === "extract") {  // 抽出：纸从卷里被抽走，颗粒由疏到密
+    } else if (kind === "extract") {
       grain(0.42, 650, 2400, 0.32, 0.7, 0.055);
-      tone(1046, 1568, 0.13, "sine", 0.05, 0.02);   // 一声很轻的上行，给动作一个"确认"
-    } else if (kind === "insert") {   // 归位：滑回，颗粒由密到疏
+      tone(1046, 1568, 0.13, "sine", 0.05, 0.02);
+    } else if (kind === "insert") {
       grain(0.36, 2600, 700, 0.23, 0.7, 0.03);
       tone(988, 740, 0.12, "sine", 0.04, 0.02);
-    } else if (kind === "beep") {     // 确认
+    } else if (kind === "beep") {
       tone(1318.5, 1318.5, 0.075, "sine", 0.09, 0.006);
-    } else if (kind === "stamp") {    // 盖章：一声闷，加一点点纸的沙
+    } else if (kind === "stamp") {
       tone(110, 82, 0.12, "sine", 0.12, 0.012);
       grain(0.12, 620, 380, 0.17, 0.6, 0.006);
     } else if (kind === "close") {
@@ -307,190 +484,386 @@ function sfx(kind) {
   } catch (e) {}
 }
 
-/* ── 数据 ─────────────────────────────────────────────────── */
+function syncAudioUI() {
+  const btn = $("#btn-audio"), lbl = $("#btn-audio-lbl");
+  if (!btn || !lbl) return;
+  btn.setAttribute("aria-pressed", audioOn ? "true" : "false");
+  lbl.textContent = audioOn ? "♪ AUDIO: ON" : "♪ AUDIO: OFF";
+}
+$("#btn-audio").addEventListener("click", (e) => {
+  e.stopPropagation();
+  audioOn = !audioOn;
+  if (audioOn) { ac(); sfx("beep"); }
+  syncAudioUI();
+  e.currentTarget.blur();
+});
+
+/* ── 莱茵生命总设十科（10 Canonical Business Sections）────────── */
 const DEPTS = [
-  { code: "OA", cn: "源石技艺部", en: "ORIGINIUM ARTS", titles: ["源石技艺应用总纲", "术式回路兼容性", "法阵稳定性观测", "源石增益迭代实验", "共振阈值测定", "抗干扰场测试", "载体技艺评估", "边缘术式归档"] },
-  { code: "BT", cn: "生命科学部", en: "BIOTECH", titles: ["细胞活性培养报告", "源石病病理切片", "免疫应答观测", "基因图谱比对", "药剂配比修订", "临床前试验纪要", "组织再生评估", "样本库巡检记录"] },
-  { code: "DF", cn: "防御工程部", en: "DEFENSE", titles: ["复合装甲应力测试", "护盾发生器标定", "封锁协议演练", "结构件疲劳分析", "边境哨站布局", "紧急制动方案", "拦截弹道记录", "冗余系统检验"] },
-  { code: "EN", cn: "能源转化部", en: "ENERGY", titles: ["源石供能效率", "储能单元循环", "电网负载调度", "热力学损耗审计", "反应堆压力曲线", "耦合输电实验", "应急电源演练", "转换矩阵校准"] },
-  { code: "LG", cn: "后勤中枢", en: "LOGISTICS", titles: ["物资流转清单", "仓储温湿度台账", "运输路线优化", "耗材寿命统计", "排班与权限表", "设备巡检日志", "废弃物处理规程", "跨部门调拨单"] },
+  { file: "FILE RL-01", code: "CMPT CTRL", short: "CMPT", cn: "总辖构件科", en: "COMPONENTS CONTROL",
+    titles: ["总辖标准构件规范", "通用模块接口白皮书", "多科协同总线校准", "精密机构公差汇编"] },
+  { file: "FILE RL-02", code: "STRU", short: "STRU", cn: "结构科", en: "STRUCTURAL SECTION",
+    titles: ["移动地块桁架应力", "穹顶承重结构审计", "超高速飞行器翼梁", "抗震阻尼节点测试"] },
+  { file: "FILE RL-03", code: "ECO", short: "ECO", cn: "生态科", en: "ECOLOGICAL SECTION",
+    titles: ["闭合生态舱微循环", "源石污染土壤修复", "植物样本基因台账", "深空维生菌群观测"] },
+  { file: "FILE RL-04", code: "NRG", short: "NRG", cn: "能源科", en: "ENERGY SECTION",
+    titles: ["高密度源石堆效率", "储能阵列热耗审计", "轨道供能馈电链路", "反应堆冷却液循环"] },
+  { file: "FILE RL-05", code: "ORIG", short: "ORIG", cn: "源石技艺应用科", en: "ORIGINIUM ARTS",
+    titles: ["源石技艺增幅回路", "共鸣结晶干涉图谱", "高频术式稳定性", "边缘施术阈值测定"] },
+  { file: "FILE RL-06", code: "SCIEN", short: "SCIEN", cn: "科学考察科", en: "SCIENTIFIC INV.",
+    titles: ["高空大气层探测录", "荒原异常地质采样", "天体轨道测量简报", "孤星远征先行勘测"] },
+  { file: "FILE RL-07", code: "DEF", short: "DEF", cn: "防卫科", en: "DEFENSE SECTION",
+    titles: ["实验区物理隔离规程", "复合护盾偏转标定", "LAB-1 封锁响应演练", "非致命拦截弹道谱"] },
+  { file: "FILE RL-08", code: "ENG", short: "ENG", cn: "工程科", en: "ENGINEERING SECTION",
+    titles: ["自动化生产线标定", "真空装配臂精度表", "伺服驱动冗余测试", "模块化机库施工单"] },
+  { file: "FILE RL-09", code: "BSN", short: "BSN", cn: "商务科", en: "BUSINESS SECTION",
+    titles: ["特里蒙财团合作备忘", "军工订单交付台账", "专利授权与密级审查", "季度科研预算结算"] },
+  { file: "FILE RL-10", code: "HRI", short: "HRI", cn: "人力资源考察科", en: "HUMAN RESOURCES INV.",
+    titles: ["高级研究员准入评估", "跨科调任与保密誓约", "主任级权限年审表", "外勤干员心理评测"] },
 ];
-const BODIES = [
-  "本档案收录第七次修订后的全部观测数据。实验序列在受控条件下重复 12 次，波动幅度稳定在允许区间内；原始记录已按 IV 级保密协议归档，查阅需两名主任级授权会签。",
-  "核心结论：当前迭代方案较上一版本效率提升约 8.3%，但长期稳定性仍待验证。建议在下一年度预算周期内追加三组对照实验，并同步更新风险评估模型。",
-  "本页为公共可读摘要。完整数据表、影像资料与附属实验体名单存于独立分区；未授权访问将触发 SECTOR LOCKDOWN 并记录操作者身份。",
+
+const BODIES_PUB = [
+  "本档案为莱茵生命特里蒙总部（TRIMOUNTS HQ）标准工作记录，收录经总辖构件科统一校核后的观测参数与结构配置说明。各数据序列在受控实验室内重复采样 12 组，偏差均处于容许公差以内。",
+  "保密分级：BUSINESS USE（业务公开）。供十科认证成员进行跨部门检索、接口比对及合规审计参考；完整原始实验数据镜像存储于总部冷备磁带库。",
+  "所有图表、公差表与条码索引均遵循《莱茵生命图形与档案编制准则》归档。如需跨科借阅实体原件，请经由对应科室主官电子会签。",
 ];
+
+const BODIES_CONF = [
+  "【机密级警示 / HIGHLY CONFIDENTIAL】本卷涉及受限实验设施与高危源石反应观测数据。全部参数已依据第 IV 级隔离协议进行脱敏分片，仅授权持有双主任密匙之人员调阅摘要。",
+  "核心复核纪要：实验周期内观测到非线性共鸣跃迁，峰值超出常规安全基线 18.4%。防卫科已介入物理隔离校验，未获总辖及防卫科联合批准前严禁重开对应通道。",
+  "未经授权之检索、翻拍或外部传输将即刻触发 SECTOR LOCKDOWN，并自动回传操作终端指纹至总辖监察终端。",
+];
+
 const ROW_POOL = [
-  ["输出上限", "0.7731 GW·h⁻¹", "±0.8%"], ["收敛窗口", "1.20 s", "±0.4%"],
-  ["采样批次", "B-2026-10", "n=12"], ["环境温度", "−12.0 ℃", "±0.6"],
-  ["申报页数", "42", "—"], ["复核状态", "双盲", "通过"],
+  ["输出功率上限", "0.7731 GW·h⁻¹", "±0.8%"],
+  ["相位收敛窗口", "1.20 s", "±0.4%"],
+  ["标准采样批次", "RL-2026-10", "n=12"],
+  ["隔离舱温控", "−12.0 ℃", "±0.6"],
+  ["结构疲劳余度", "94.2 %", "+1.4%"],
+  ["双盲复核状态", "VERIFIED", "PASS"],
+  ["晶体干涉波长", "482.5 nm", "±0.2"],
+  ["气闸密封压差", "101.8 kPa", "±0.1%"],
 ];
+
 function makeData(n) {
   const list = [];
   for (let i = 0; i < n; i++) {
+    if (i === 0) {
+      list.push({
+        no: "X-001",
+        dept: DEPTS[0],
+        title: "特里蒙总辖十科宪章",
+        classification: "BUSINESS USE",
+        isConfidential: false,
+        level: 1,
+        rev: 7,
+        pages: 16,
+        accentKind: 2, // archival-slate tab
+        body1: "本档案确立莱茵生命特里蒙总部（TRIMOUNTS HQ）总设十科之架构与权限边界：由总辖构件科（CMPT CTRL）统合标准件与跨科接口，协调结构、生态、能源、源石技艺、科考、防卫、工程、商务与人资九科协同运行。",
+        body2: "保密分级：BUSINESS USE（公开业务档案）。本宪章及十科索引名录向全部在册研究人员开放；涉密项目细则须依据各科密级条例另行申请会签。",
+        rows: [
+          ["建制规模", "10 SECTIONS", "RL-01~10"],
+          ["总部坐标", "TRIMOUNTS HQ", "COLUMBIA"],
+          ["主卷容量", "420 SHEETS", "CONTINUOUS"],
+        ],
+      });
+      continue;
+    }
+    if (i === 22) {
+      list.push({
+        no: "C-023",
+        dept: DEPTS[4], // ORIG
+        title: "LAB-1 炎魔事件封锁纪要",
+        classification: "HIGHLY CONFIDENTIAL",
+        isConfidential: true,
+        level: 5,
+        rev: 4,
+        pages: 28,
+        accentKind: 1, // aerospace-orange tab
+        body1: "【高度机密 / DIαBOLIC CRISIS LOCK】本卷记录炎魔计划（DIαBOLIC PROJECT）收容失控后对 LAB-1 地下实验区实施的紧急热力封锁、高能源石残余监测与核心数据封存结论。",
+        body2: "依据总辖与防卫科联合指令，LAB-1 通道已永久锁定（SECTOR LOCKDOWN）。任何未经双主任级以上密钥授权的调档尝试均会被直接拦截并登记审计。",
+        rows: [
+          ["封锁区域", "LAB-1 // SECTOR 04", "LOCKED"],
+          ["异常热流峰值", "2.48 GW", "+412%"],
+          ["密级协议", "DIαBOLIC LOCK", "LV.05"],
+        ],
+      });
+      continue;
+    }
+
     const dept = DEPTS[i % DEPTS.length];
     const title = dept.titles[Math.floor(i / DEPTS.length) % dept.titles.length];
+    const isConf = (i % 9 === 4) || (hash(i * 11.3) > 0.90);
+    const noPrefix = isConf ? "C-" : "X-";
+    const no = noPrefix + String(i + 1).padStart(3, "0");
+    const classification = isConf
+      ? (hash(i * 5.9) > 0.45 ? "HIGHLY CONFIDENTIAL" : "RESTRICTED")
+      : (hash(i * 3.7) > 0.5 ? "BUSINESS USE" : "INTERNAL USE");
+    // ~5.5% spaced index dividers carry visible corner tab (1 = orange, 2 = slate)
+    let accentKind = 0;
+    if (i % 19 === 6) accentKind = 1;
+    else if (i % 23 === 11) accentKind = 2;
+
     list.push({
-      no: "X-" + String(i + 1).padStart(3, "0"), dept, title,
-      level: 2 + (i % 3), rev: 1 + (i % 9), pages: 4 + (i % 9),
-      body1: BODIES[i % BODIES.length], body2: BODIES[(i + 2) % BODIES.length],
-      rows: [ROW_POOL[i % ROW_POOL.length], ROW_POOL[(i + 3) % ROW_POOL.length], ROW_POOL[(i + 5) % ROW_POOL.length]],
+      no,
+      dept,
+      title,
+      classification,
+      isConfidential: isConf,
+      level: isConf ? 4 + (i % 2) : 1 + (i % 3),
+      rev: 1 + (i % 9),
+      pages: 4 + (i % 14),
+      accentKind,
+      body1: isConf ? BODIES_CONF[i % BODIES_CONF.length] : BODIES_PUB[i % BODIES_PUB.length],
+      body2: isConf ? BODIES_CONF[(i + 1) % BODIES_CONF.length] : BODIES_PUB[(i + 2) % BODIES_PUB.length],
+      rows: [
+        ROW_POOL[i % ROW_POOL.length],
+        ROW_POOL[(i + 3) % ROW_POOL.length],
+        ROW_POOL[(i + 5) % ROW_POOL.length],
+      ],
     });
   }
   return list;
 }
 
-/* ── 纸面贴图（抽出时用） ─────────────────────────────────── */
+/* ── 抽出单页高精度贴图 ───────────────────────────────────── */
 function sheetTexture(d, seed) {
-  const W = 384, H = 264, SC = 512 / 384;
+  const W = 480, H = 330, SC = 2;
   const c = document.createElement("canvas");
-  c.width = Math.round(W * SC); c.height = Math.round(H * SC);
-  const x = c.getContext("2d"); x.scale(SC, SC);
-  x.fillStyle = "#f5f2e9"; x.fillRect(0, 0, W, H);
-  for (let i = 0; i < 900; i++) {
-    x.fillStyle = "rgba(21,21,19," + (0.01 + hash(i + seed) * 0.018) + ")";
+  c.width = W * SC; c.height = H * SC;
+  const x = c.getContext("2d");
+  x.scale(SC, SC);
+
+  x.fillStyle = "#f6f4ee";
+  x.fillRect(0, 0, W, H);
+
+  for (let i = 0; i < 1100; i++) {
+    x.fillStyle = "rgba(20,21,23," + (0.01 + hash(i + seed) * 0.016) + ")";
     x.fillRect(hash(i * 1.7 + seed) * W, hash(i * 3.1 + seed) * H, 1, 1);
   }
-  x.strokeStyle = "rgba(21,21,19,.26)"; x.lineWidth = 2; x.strokeRect(1, 1, W - 2, H - 2);
-  x.fillStyle = "#151513"; x.fillRect(20, 18, 74, 22);
-  x.fillStyle = "#f5f2e9"; x.font = "600 12px 'JetBrains Mono',Consolas,monospace";
-  x.textBaseline = "middle"; x.fillText(d.dept.code, 28, 30);
-  x.fillStyle = "#e9521c"; x.font = "700 14px 'JetBrains Mono',Consolas,monospace";
-  x.fillText(d.no, W - 86, 30);
-  x.fillStyle = "#151513"; x.font = "700 26px 'Microsoft YaHei','PingFang SC',sans-serif";
-  x.fillText(d.title, 20, 82);
-  x.fillStyle = "#7d7a72"; x.font = "500 10px 'JetBrains Mono',Consolas,monospace";
-  x.fillText(d.dept.en + " / REV." + String(d.rev).padStart(2, "0"), 20, 110);
-  x.strokeStyle = "rgba(21,21,19,.22)"; x.lineWidth = 1;
-  x.beginPath(); x.moveTo(20, 128); x.lineTo(W - 20, 128); x.stroke();
-  x.fillStyle = "rgba(21,21,19,.55)"; x.font = "500 9px 'JetBrains Mono',Consolas,monospace";
-  x.fillText("CLEARANCE LV." + d.level + "  ·  PAGES " + String(d.pages).padStart(2, "0") + "  ·  FILED 2026.10", 20, 146);
-  let bx = 20, bi = 0;
-  while (bx < 208) {
-    const w = 1 + Math.floor(hash(bi + seed) * 3);
-    if (hash(bi * 2.3 + seed) > 0.34) { x.fillStyle = "#151513"; x.fillRect(bx, 164, w, 44); }
-    bx += w + 2 + Math.floor(hash(bi + 99 + seed) * 3); bi++;
+
+  x.strokeStyle = "rgba(20,21,23,.26)";
+  x.lineWidth = 1.5;
+  x.strokeRect(1.5, 1.5, W - 3, H - 3);
+
+  // Corner tab accent on classified / divider sheets
+  if (d.accentKind === 1 || d.isConfidential) {
+    x.fillStyle = "#e9521c";
+    x.fillRect(W - 64, 0, 64, 7);
+  } else if (d.accentKind === 2) {
+    x.fillStyle = "#26282c";
+    x.fillRect(W - 64, 0, 64, 7);
   }
-  x.strokeStyle = "#151513"; x.lineWidth = 4;
-  x.beginPath(); x.arc(W - 78, 188, 15, 0, Math.PI * 2); x.stroke();
-  x.beginPath(); x.arc(W - 48, 188, 15, 0, Math.PI * 2); x.stroke();
-  x.fillStyle = "#7d7a72"; x.font = "700 9px 'JetBrains Mono',Consolas,monospace";
-  x.fillText("RHINE LAB", 20, 238);
+
+  // Section pill
+  x.fillStyle = "#141517";
+  x.fillRect(24, 22, 108, 24);
+  x.fillStyle = "#f6f4ee";
+  x.font = "700 12px 'JetBrains Mono',Consolas,monospace";
+  x.textBaseline = "middle";
+  x.fillText(d.dept.code, 33, 34);
+
+  // Classification tag
+  x.fillStyle = d.isConfidential ? "#e9521c" : "#3a3a35";
+  x.fillRect(140, 22, d.isConfidential ? 156 : 112, 24);
+  x.fillStyle = "#f6f4ee";
+  x.font = "700 10px 'JetBrains Mono',Consolas,monospace";
+  x.fillText(d.classification, 148, 34);
+
+  // Record No
+  x.fillStyle = d.isConfidential ? "#e9521c" : "#141517";
+  x.font = "700 16px 'JetBrains Mono',Consolas,monospace";
+  x.textAlign = "right";
+  x.fillText(d.no, W - 24, 34);
+  x.textAlign = "left";
+
+  // Title
+  x.fillStyle = "#141517";
+  x.font = "700 28px 'Microsoft YaHei','PingFang SC',sans-serif";
+  x.fillText(d.title, 24, 92);
+
+  // Dept English subtitle
+  x.fillStyle = "#706d65";
+  x.font = "600 10.5px 'JetBrains Mono',Consolas,monospace";
+  x.fillText(d.dept.file + " // " + d.dept.en + " · REV." + String(d.rev).padStart(2, "0"), 24, 126);
+
+  x.strokeStyle = "rgba(20,21,23,.22)";
+  x.lineWidth = 1;
+  x.beginPath(); x.moveTo(24, 148); x.lineTo(W - 24, 148); x.stroke();
+
+  x.fillStyle = "#222428";
+  x.font = "700 11px 'JetBrains Mono',Consolas,monospace";
+  x.fillText("CLEARANCE LV." + String(d.level).padStart(2, "0") + "  ·  PAGES " + String(d.pages).padStart(2, "0") + "  ·  " + d.dept.cn, 24, 170);
+
+  // Barcode
+  let bx = 24, bi = 0;
+  while (bx < 248) {
+    const w = 1.5 + Math.floor(hash(bi + seed) * 3.2);
+    if (hash(bi * 2.3 + seed) > 0.32) {
+      x.fillStyle = "#141517";
+      x.fillRect(bx, 198, w, 52);
+    }
+    bx += w + 2.2 + Math.floor(hash(bi + 99 + seed) * 3);
+    bi++;
+  }
+
+  // Bespoke dual-spool ∞ mark
+  x.strokeStyle = "#141517"; x.lineWidth = 3.2;
+  x.beginPath(); x.arc(W - 92, 224, 17, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = "#e9521c";
+  x.beginPath(); x.arc(W - 56, 224, 17, 0, Math.PI * 2); x.stroke();
+  x.strokeStyle = "#141517"; x.lineWidth = 2;
+  x.beginPath();
+  x.moveTo(W - 92, 207); x.lineTo(W - 56, 241);
+  x.moveTo(W - 92, 241); x.lineTo(W - 56, 207);
+  x.stroke();
+
+  x.fillStyle = "#706d65";
+  x.font = "700 10px 'JetBrains Mono',Consolas,monospace";
+  x.fillText("RHINE LAB // TRIMOUNTS HQ", 24, 296);
+
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
   return t;
 }
-/* ── 印刷图集：4×4 共 16 个版式（含空白纸），每张纸取其中一块 ──
-   这样 420 张纸不再全是白纸：远看是一叠带字、带表格、带条码的档案。 */
+
+/* ── 印刷图集：4×4 共 16 个高分辨版式（含 X-001 / C-023 / 总设十科） ── */
 const ATLAS_TILES = 4, ATLAS_TILE_UV = 1 / 4;
 function paperAtlas(data) {
-  const T = 256, S = T * ATLAS_TILES;      // 1024²
+  const T = 512, S = T * ATLAS_TILES; // 2048² POT texture for crisp mipmaps
   const c = document.createElement("canvas");
   c.width = c.height = S;
   const x = c.getContext("2d");
 
   const tileAt = (k) => ({ cx: (k % ATLAS_TILES) * T, cy: Math.floor(k / ATLAS_TILES) * T });
+  // Map tiles 0..14 to showcase X-001, C-023, and all 10 Rhine Lab Business Sections
+  const sampleIndices = [0, 22, 1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 25, 34, 48];
 
   for (let k = 0; k < ATLAS_TILES * ATLAS_TILES; k++) {
     const { cx, cy } = tileAt(k);
     x.save();
     x.translate(cx, cy);
 
-    // 纸底
-    x.fillStyle = "#f7f4ec"; x.fillRect(0, 0, T, T);
-    for (let i = 0; i < 900; i++) {
-      x.fillStyle = "rgba(21,21,19," + (0.008 + hash(i + k * 13) * 0.014) + ")";
-      x.fillRect(hash(i * 1.7 + k) * T, hash(i * 3.1 + k) * T, 1, 1);
+    // Pure paper margin base
+    x.fillStyle = "#f7f5ee";
+    x.fillRect(0, 0, T, T);
+
+    for (let i = 0; i < 1200; i++) {
+      x.fillStyle = "rgba(20,21,23," + (0.007 + hash(i + k * 13) * 0.013) + ")";
+      x.fillRect(hash(i * 1.7 + k) * T, hash(i * 3.1 + k) * T, 1.5, 1.5);
     }
 
-    if (k === 15) {                        // 空白纸：只有极淡的横线
-      x.strokeStyle = "rgba(21,21,19,.05)"; x.lineWidth = 1;
-      for (let y = 28; y < T - 20; y += 17) {
-        x.beginPath(); x.moveTo(18, y); x.lineTo(T - 18, y); x.stroke();
+    if (k === 15) { // Ruled archival spacer sheet (outer margin stays clean white)
+      x.strokeStyle = "rgba(20,21,23,.055)";
+      x.lineWidth = 1.5;
+      for (let y = 52; y < T - 44; y += 34) {
+        x.beginPath(); x.moveTo(40, y); x.lineTo(T - 40, y); x.stroke();
       }
       x.restore();
       continue;
     }
 
-    /* 内容内缩 7%：每张纸四周留白，侧看时边缘是白纸，不是一条条黑线 */
+    // Keep 7% outer white margin so side grazing angles never form black moiré streaks
     x.save();
     x.translate(T * 0.07, T * 0.07);
     x.scale(0.86, 0.86);
 
-    const d = data[(k * 23) % data.length];
-    // 边框发丝线
-    x.strokeStyle = "rgba(21,21,19,.16)"; x.lineWidth = 1;
-    x.strokeRect(9, 9, T - 18, T - 18);
+    const d = data[sampleIndices[k % sampleIndices.length] % data.length];
 
-    // 部门黑签
-    x.fillStyle = "#2e2e28"; x.fillRect(16, 16, 48, 16);
-    x.fillStyle = "#f7f4ec"; x.font = "600 10px 'JetBrains Mono',Consolas,monospace";
-    x.textBaseline = "middle"; x.fillText(d.dept.code, 23, 25);
+    // Inner hairline frame
+    x.strokeStyle = "rgba(20,21,23,.18)";
+    x.lineWidth = 2;
+    x.strokeRect(18, 18, T - 36, T - 36);
 
-    // 橙色编号
-    x.fillStyle = "#e9521c"; x.font = "700 11px 'JetBrains Mono',Consolas,monospace";
-    x.textAlign = "right"; x.fillText(d.no, T - 16, 25);
+    // Section badge
+    x.fillStyle = "#18191b";
+    x.fillRect(32, 32, 118, 32);
+    x.fillStyle = "#f7f5ee";
+    x.font = "700 18px 'JetBrains Mono',Consolas,monospace";
+    x.textBaseline = "middle";
+    x.fillText(d.dept.code, 42, 48);
 
-    // 标题（最多两行）
-    x.fillStyle = "#1f1f1b"; x.textAlign = "left";
-    x.font = "700 16px 'Microsoft YaHei','PingFang SC',sans-serif";
+    // File record ID
+    x.fillStyle = d.isConfidential ? "#e9521c" : "#18191b";
+    x.font = "700 22px 'JetBrains Mono',Consolas,monospace";
+    x.textAlign = "right";
+    x.fillText(d.no, T - 32, 48);
+    x.textAlign = "left";
+
+    // Title
+    x.fillStyle = "#141517";
+    x.font = "700 32px 'Microsoft YaHei','PingFang SC',sans-serif";
     const t1 = d.title.slice(0, 9);
-    x.fillText(t1, 16, 52);
-    if (d.title.length > 9) x.fillText(d.title.slice(9, 18), 16, 72);
+    x.fillText(t1, 32, 104);
+    if (d.title.length > 9) x.fillText(d.title.slice(9, 18), 32, 144);
 
-    // 小字行
-    x.fillStyle = "#8b8781"; x.font = "500 7.5px 'JetBrains Mono',Consolas,monospace";
-    x.fillText(d.dept.en + " / REV." + String(d.rev).padStart(2, "0") + " / LV." + d.level, 16, 90);
+    // Classification & section meta line
+    x.fillStyle = d.isConfidential ? "#e9521c" : "#6b6860";
+    x.font = "600 14px 'JetBrains Mono',Consolas,monospace";
+    x.fillText(d.dept.file + " / " + d.classification + " / LV." + d.level, 32, 182);
 
-    // 分隔线
-    x.strokeStyle = "rgba(21,21,19,.22)";
-    x.beginPath(); x.moveTo(16, 100); x.lineTo(T - 16, 100); x.stroke();
+    // Divider
+    x.strokeStyle = "rgba(20,21,23,.26)";
+    x.lineWidth = 1.8;
+    x.beginPath(); x.moveTo(32, 204); x.lineTo(T - 32, 204); x.stroke();
 
     if (k % 3 === 0) {
-      // 版式 A：正文两栏（灰色假文）
-      x.fillStyle = "rgba(21,21,19,.34)";
+      // Layout A: Dense structured text blocks
+      x.fillStyle = "rgba(20,21,23,.52)";
       for (let r = 0; r < 7; r++) {
-        const w = (T - 32) * (0.55 + hash(k + r) * 0.42);
-        x.fillRect(16, 110 + r * 9, w, 2.2);
+        const w = (T - 64) * (0.56 + hash(k + r) * 0.41);
+        x.fillRect(32, 224 + r * 18, w, 5);
       }
-      x.fillStyle = "rgba(21,21,19,.2)";
-      for (let r = 0; r < 4; r++) x.fillRect(16, 176 + r * 9, (T - 32) * (0.5 + hash(k + 40 + r) * 0.4), 2);
+      x.fillStyle = "rgba(20,21,23,.28)";
+      for (let r = 0; r < 4; r++) {
+        x.fillRect(32, 360 + r * 18, (T - 64) * (0.5 + hash(k + 40 + r) * 0.4), 4);
+      }
     } else if (k % 3 === 1) {
-      // 版式 B：表格
-      x.strokeStyle = "rgba(21,21,19,.3)"; x.lineWidth = 1;
-      x.beginPath(); x.moveTo(16, 118); x.lineTo(T - 16, 118); x.stroke();
+      // Layout B: Observation table
+      x.strokeStyle = "rgba(20,21,23,.38)"; x.lineWidth = 1.6;
+      x.beginPath(); x.moveTo(32, 232); x.lineTo(T - 32, 232); x.stroke();
+      const labels = ["CAPACITY", "TOLERANCE", "BATCH ID", "STATUS", "ARCHIVE"];
       for (let r = 1; r <= 5; r++) {
-        const y = 118 + r * 16;
-        x.strokeStyle = "rgba(21,21,19,.12)";
-        x.beginPath(); x.moveTo(16, y); x.lineTo(T - 16, y); x.stroke();
-        x.fillStyle = "rgba(21,21,19,.42)"; x.font = "500 7px 'JetBrains Mono',Consolas,monospace";
-        x.fillText(["CAPACITY", "TOLERANCE", "BATCH", "STATUS", "REVIEW"][r - 1], 18, y - 5);
-        x.textAlign = "right"; x.fillText((0.6 + hash(k * 7 + r) * 0.4).toFixed(4), T - 18, y - 5);
+        const y = 232 + r * 34;
+        x.strokeStyle = "rgba(20,21,23,.16)";
+        x.beginPath(); x.moveTo(32, y); x.lineTo(T - 32, y); x.stroke();
+        x.fillStyle = "rgba(20,21,23,.68)";
+        x.font = "600 14px 'JetBrains Mono',Consolas,monospace";
+        x.fillText(labels[r - 1], 36, y - 12);
+        x.textAlign = "right";
+        x.fillText((0.6 + hash(k * 7 + r) * 0.4).toFixed(4), T - 36, y - 12);
         x.textAlign = "left";
       }
     } else {
-      // 版式 C：条码 + 印章
-      let bx = 16;
-      while (bx < T - 96) {
-        const w = 1 + Math.floor(hash(bx + k) * 3);
-        if (hash(bx * 0.7 + k) > 0.32) { x.fillStyle = "#33332d"; x.fillRect(bx, 112, w, 42); }
-        bx += w + 2;
+      // Layout C: Barcode + Filed Seal
+      let bx = 32;
+      while (bx < T - 180) {
+        const w = 2 + Math.floor(hash(bx + k) * 6);
+        if (hash(bx * 0.7 + k) > 0.32) { x.fillStyle = "#1f2023"; x.fillRect(bx, 226, w, 86); }
+        bx += w + 4;
       }
-      x.strokeStyle = "rgba(233,82,28,.5)"; x.lineWidth = 1.6;
-      x.beginPath(); x.arc(T - 52, 190, 22, 0, Math.PI * 2); x.stroke();
-      x.fillStyle = "rgba(233,82,28,.55)"; x.font = "700 7px 'JetBrains Mono',Consolas,monospace";
-      x.textAlign = "center"; x.fillText("FILED", T - 52, 192); x.textAlign = "left";
+      x.strokeStyle = d.isConfidential ? "rgba(233,82,28,.75)" : "rgba(176,36,59,.62)";
+      x.lineWidth = 3;
+      x.beginPath(); x.arc(T - 102, 376, 44, 0, Math.PI * 2); x.stroke();
+      x.fillStyle = d.isConfidential ? "rgba(233,82,28,.82)" : "rgba(176,36,59,.72)";
+      x.font = "700 14px 'JetBrains Mono',Consolas,monospace";
+      x.textAlign = "center";
+      x.fillText(d.isConfidential ? "LOCK" : "FILED", T - 102, 380);
+      x.textAlign = "left";
     }
 
-    // 底部：∞ 与机构
-    x.strokeStyle = "rgba(21,21,19,.4)"; x.lineWidth = 1.4;
-    x.beginPath(); x.arc(T - 40, T - 34, 6, 0, Math.PI * 2); x.stroke();
-    x.beginPath(); x.arc(T - 26, T - 34, 6, 0, Math.PI * 2); x.stroke();
-    x.fillStyle = "#8b8781"; x.font = "600 6.5px 'JetBrains Mono',Consolas,monospace";
-    x.fillText("RHINE LAB", 16, T - 30);
+    // Bottom footer + dual-spool ∞
+    x.strokeStyle = "rgba(20,21,23,.48)"; x.lineWidth = 2.4;
+    x.beginPath(); x.arc(T - 80, T - 68, 12, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = "rgba(233,82,28,.72)";
+    x.beginPath(); x.arc(T - 52, T - 68, 12, 0, Math.PI * 2); x.stroke();
+    x.fillStyle = "#706d65";
+    x.font = "700 13px 'JetBrains Mono',Consolas,monospace";
+    x.fillText("RHINE LAB // " + d.dept.short, 32, T - 62);
 
-    x.restore();   // 内容缩放
-    x.restore();   // 图块偏移
+    x.restore();
+    x.restore();
   }
 
   const t = new THREE.CanvasTexture(c);
@@ -499,10 +872,9 @@ function paperAtlas(data) {
   return t;
 }
 
-/* 图集里"空白纸"那一块的 uv 原点（k=15 → 右下角） */
-const BLANK_TILE_UV = [3 * ATLAS_TILE_UV, 0];   // canvas 底行 → uv y=0
+const BLANK_TILE_UV = [3 * ATLAS_TILE_UV, 0];
 
-/* ── ± 标志：真三维挤出几何（带倒角与厚度），不是贴图 ────── */
+/* ── ＋ / − 精密三维挤出几何（带多段倒角） ────────────────── */
 function glyphGeometry(ch, size, depth) {
   const L = size / 2, w = size * 0.145;
   const sh = new THREE.Shape();
@@ -518,9 +890,9 @@ function glyphGeometry(ch, size, depth) {
   const geo = new THREE.ExtrudeGeometry(sh, {
     depth,
     bevelEnabled: true,
-    bevelThickness: depth * 0.3,
-    bevelSize: size * 0.014,
-    bevelSegments: 2,
+    bevelThickness: depth * 0.34,
+    bevelSize: size * 0.018,
+    bevelSegments: 3,
     curveSegments: 1,
   });
   geo.center();
@@ -528,81 +900,67 @@ function glyphGeometry(ch, size, depth) {
   return geo;
 }
 
-/* ── 背景：纸面穹顶（45° 网点 / 刻度尺 / 套准靶 / 暗角） ───── */
+/* ── 背景：纸面穹顶（真 45° 网屏四周渐层 / 刻度尺 / 套准靶） ── */
 function backdropTexture() {
   const W = 2048, H = 1024;
-  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
   const x = c.getContext("2d");
 
   const grad = x.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, "#f6f2e8");
-  grad.addColorStop(0.5, "#eee9dd");
-  grad.addColorStop(1, "#d6cfbf");
-  x.fillStyle = grad; x.fillRect(0, 0, W, H);
+  grad.addColorStop(0, "#eeeae0");
+  grad.addColorStop(0.45, "#e8e4da");
+  grad.addColorStop(1, "#cdc7b6");
+  x.fillStyle = grad;
+  x.fillRect(0, 0, W, H);
 
-  // 网点：错行排布模拟 45° 网屏，越靠下越密（像渐层印刷）
-  const cell = 9, r0 = cell * 0.40;
-  for (let gy = 0, row = 0; gy < H; gy += cell, row++) {
-    const off = row % 2 ? cell * 0.5 : 0;
-    const dens = Math.min(1, 0.35 + (gy / H) * 0.9);
-    for (let gx = -cell; gx < W + cell; gx += cell) {
-      const r = r0 * dens * (0.8 + Math.random() * 0.45);
-      x.fillStyle = "rgba(21,21,19,0.030)";
-      x.beginPath(); x.arc(gx + off, gy, r, 0, Math.PI * 2); x.fill();
+  // True 45° halftone perimeter vignette (clear center stage, crisp 45° screen at edges)
+  const invS2 = Math.SQRT1_2;
+  const step = 12;
+  const uMin = -H * invS2, uMax = W * invS2;
+  const vMin = 0, vMax = (W + H) * invS2;
+  x.fillStyle = "rgba(20,21,23,0.065)";
+  for (let v = vMin; v <= vMax; v += step) {
+    for (let u = uMin; u <= uMax; u += step) {
+      const px = (u + v) * invS2;
+      const py = (v - u) * invS2;
+      if (px < -10 || px > W + 10 || py < -10 || py > H + 10) continue;
+      const nx = (px / W - 0.5) * 1.35;
+      const ny = (py / H - 0.44) * 1.15;
+      const dist = Math.hypot(nx, ny);
+      const bottomBias = Math.max(0, (py / H - 0.62) * 1.1);
+      const mask = Math.min(1, Math.max(0, (dist - 0.36) * 1.35) + bottomBias * 0.45);
+      if (mask < 0.08) continue;
+      const r = 0.7 + mask * 2.55;
+      x.beginPath();
+      x.arc(px, py, r, 0, Math.PI * 2);
+      x.fill();
     }
   }
 
-  // 印版边框 + 边缘刻度（把整屏读成一块版，而不是空场）
-  const ins = { x: W * 0.035, y: H * 0.07 };
+  // Minimal hairline framing (no dense ruler ticks or corner bullseye noise)
+  const ins = { x: W * 0.045, y: H * 0.08 };
   x.save();
-  x.strokeStyle = "rgba(21,21,19,0.075)";
-  x.lineWidth = 3;
+  x.strokeStyle = "rgba(20,21,23,0.065)";
+  x.lineWidth = 1.5;
   x.strokeRect(ins.x, ins.y, W - ins.x * 2, H - ins.y * 2);
-  x.lineWidth = 2;
-  x.strokeStyle = "rgba(21,21,19,0.05)";
-  for (let i = 0; i <= 96; i++) {                      // 上/下边缘刻度
-    const px = ins.x + (i / 96) * (W - ins.x * 2);
-    const len = i % 8 === 0 ? 26 : 12;
-    x.beginPath(); x.moveTo(px, ins.y); x.lineTo(px, ins.y + len); x.stroke();
-    x.beginPath(); x.moveTo(px, H - ins.y); x.lineTo(px, H - ins.y - len); x.stroke();
-  }
-  for (let i = 0; i <= 40; i++) {                      // 左/右边缘刻度
-    const py = ins.y + (i / 40) * (H - ins.y * 2);
-    const len = i % 5 === 0 ? 20 : 9;
-    x.beginPath(); x.moveTo(ins.x, py); x.lineTo(ins.x + len, py); x.stroke();
-    x.beginPath(); x.moveTo(W - ins.x, py); x.lineTo(W - ins.x - len, py); x.stroke();
-  }
+  x.fillStyle = "rgba(233,82,28,0.45)";
+  x.beginPath(); x.arc(W - ins.x - 18, ins.y + 18, 3.5, 0, Math.PI * 2); x.fill();
   x.restore();
 
-  // 套准靶：其中一枚用专色橙（莱茵的"唯一强调色"）
-  const reg = (cx, cy, col, rad) => {
-    x.strokeStyle = col; x.lineWidth = 2;
-    x.beginPath(); x.arc(cx, cy, rad, 0, Math.PI * 2); x.stroke();
-    x.beginPath(); x.arc(cx, cy, rad * 0.45, 0, Math.PI * 2); x.stroke();
-    x.beginPath();
-    x.moveTo(cx - rad * 1.9, cy); x.lineTo(cx - rad * 1.15, cy);
-    x.moveTo(cx + rad * 1.15, cy); x.lineTo(cx + rad * 1.9, cy);
-    x.moveTo(cx, cy - rad * 1.9); x.lineTo(cx, cy - rad * 1.15);
-    x.moveTo(cx, cy + rad * 1.15); x.lineTo(cx, cy + rad * 1.9);
-    x.stroke();
-  };
-  reg(W * 0.085, H * 0.2, "rgba(21,21,19,0.20)", 24);
-  reg(W * 0.915, H * 0.2, "rgba(21,21,19,0.20)", 24);
-  reg(W * 0.085, H * 0.8, "rgba(233,82,28,0.30)", 27);
-  reg(W * 0.915, H * 0.8, "rgba(21,21,19,0.20)", 24);
-
-  // 细颗粒：烘进贴图，替代原来的全屏 CSS 混合层
-  for (let i = 0; i < 26000; i++) {
-    const a = 0.012 + Math.random() * 0.03;
-    x.fillStyle = "rgba(21,21,19," + a.toFixed(3) + ")";
+  // Subtle paper grain
+  for (let i = 0; i < 24000; i++) {
+    const a = 0.01 + Math.random() * 0.024;
+    x.fillStyle = "rgba(20,21,23," + a.toFixed(3) + ")";
     x.fillRect(Math.random() * W, Math.random() * H, 1, 1);
   }
 
-  // 暗角
-  const vig = x.createRadialGradient(W * 0.5, H * 0.46, H * 0.2, W * 0.5, H * 0.5, H * 0.9);
-  vig.addColorStop(0, "rgba(21,21,19,0)");
-  vig.addColorStop(1, "rgba(21,21,19,0.18)");
-  x.fillStyle = vig; x.fillRect(0, 0, W, H);
+  // Perimeter studio vignette
+  const vig = x.createRadialGradient(W * 0.5, H * 0.45, H * 0.22, W * 0.5, H * 0.5, H * 0.92);
+  vig.addColorStop(0, "rgba(20,21,23,0)");
+  vig.addColorStop(1, "rgba(20,21,23,0.20)");
+  x.fillStyle = vig;
+  x.fillRect(0, 0, W, H);
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -610,7 +968,7 @@ function backdropTexture() {
   return t;
 }
 
-/* ── 地面：会向四周淡出的测绘网格 ───────────────────────────── */
+/* ── 地面：测绘网格 ─────────────────────────────────────────── */
 function groundTexture() {
   const S = 1024;
   const c = document.createElement("canvas"); c.width = c.height = S;
@@ -619,36 +977,110 @@ function groundTexture() {
   x.lineWidth = 2;
   for (let i = 0; i <= n; i++) {
     const p = i * step;
-    x.strokeStyle = i % 8 === 0 ? "rgba(21,21,19,0.34)" : "rgba(21,21,19,0.14)";
+    x.strokeStyle = i % 8 === 0 ? "rgba(20,21,23,0.34)" : "rgba(20,21,23,0.14)";
     x.beginPath(); x.moveTo(p, 0); x.lineTo(p, S); x.stroke();
     x.beginPath(); x.moveTo(0, p); x.lineTo(S, p); x.stroke();
   }
-  x.strokeStyle = "rgba(233,82,28,0.20)"; x.lineWidth = 2;
+  x.strokeStyle = "rgba(233,82,28,0.24)"; x.lineWidth = 2;
   x.beginPath(); x.moveTo(S / 2 - 26, S / 2); x.lineTo(S / 2 + 26, S / 2); x.stroke();
   x.beginPath(); x.moveTo(S / 2, S / 2 - 26); x.lineTo(S / 2, S / 2 + 26); x.stroke();
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(14, 14);           // 平铺 → 网格在世界尺度上均匀
+  t.repeat.set(14, 14);
   t.anisotropy = 8;
   return t;
+}
+
+/* ── GPU 名称安全解析（兼容嵌套括号如 Intel(R) / SwiftShader） ── */
+function formatGpuName(raw) {
+  if (!raw) return "UNKNOWN";
+  let s = String(raw).trim();
+  const angleIdx = s.indexOf("ANGLE (");
+  if (angleIdx !== -1) {
+    let depth = 0, start = angleIdx + 7, end = -1;
+    for (let i = angleIdx + 6; i < s.length; i++) {
+      if (s[i] === "(") depth++;
+      else if (s[i] === ")") {
+        depth--;
+        if (depth === 0) { end = i; break; }
+      }
+    }
+    const inner = end > start ? s.slice(start, end) : s.slice(start);
+    const parts = [];
+    let cur = "", d = 0;
+    for (let i = 0; i < inner.length; i++) {
+      const ch = inner[i];
+      if (ch === "(") d++;
+      else if (ch === ")" && d > 0) d--;
+      if (ch === "," && d === 0) { parts.push(cur.trim()); cur = ""; }
+      else cur += ch;
+    }
+    if (cur.trim()) parts.push(cur.trim());
+    if (parts.length >= 2 && !/^(D3D\d*|Direct3D\d*|OpenGL|Metal|Vulkan)$/i.test(parts[1])) {
+      s = parts[1];
+    } else if (parts.length >= 1) {
+      s = parts[0];
+    }
+  }
+  if (/swiftshader/i.test(s)) return "SwiftShader (SW)";
+  s = s
+    .replace(/\s*\(0x[0-9a-f]+\)/gi, "")
+    .replace(/\s+(Direct3D\d*|D3D\d*|OpenGL|Vulkan(?:\s+[\d.]+)?|Metal|vs_\d+_\d+|ps_\d+_\d+).*$/i, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  if (!s) s = String(raw).trim();
+  return s.length > 32 ? s.slice(0, 31) + "…" : s;
 }
 
 /* ── 主程序 ─────────────────────────────────────────────────── */
 function boot() {
   const canvas = $("#c");
+
+  function probeGPU() {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl2", { powerPreference: "high-performance" })
+              || c.getContext("webgl", { powerPreference: "high-performance" });
+      if (!gl) return { name: "WEBGL UNAVAILABLE", dgpu: false };
+      const ext = gl.getExtension("WEBGL_debug_renderer_info");
+      const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : (gl.getParameter(gl.RENDERER) || ""));
+      const lose = gl.getExtension("WEBGL_lose_context");
+      if (lose) lose.loseContext();
+      const s = name.toLowerCase();
+      const dgpu = /nvidia|geforce|rtx|gtx|quadro|tesla|radeon\s+(rx|pro|vii)|arc[^\d]*a\d/.test(s);
+      return { name: name || "UNKNOWN", dgpu };
+    } catch (e) { return { name: "UNKNOWN", dgpu: false }; }
+  }
+  const GPU = probeGPU();
+
+  const HW = {
+    cores: navigator.hardwareConcurrency || 4,
+    mem: navigator.deviceMemory || 8,
+    dgpu: GPU.dgpu,
+    wide: screen.width * screen.height * (window.devicePixelRatio || 1) > 3.8e6,
+  };
+  const hwScore =
+    (HW.cores >= 12 ? 3 : HW.cores >= 8 ? 2 : HW.cores >= 4 ? 1 : 0) +
+    (HW.mem >= 8 ? 2 : HW.mem >= 4 ? 1 : 0) +
+    (HW.dgpu ? 4 : 0) + (HW.wide ? 1 : 0);
+  const TIER_CAP = HW.dgpu ? (hwScore >= 9 ? 3 : 2) : (hwScore >= 5 ? 2 : hwScore >= 3 ? 1 : 0);
+  const START_TIER = HW.dgpu && hwScore >= 9 ? 3 : Math.min(TIER_CAP, HW.dgpu ? 2 : 1);
+
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 
-  /* 画质档位：像素比是第一成本（实测），其次是阴影分辨率与 sheen */
   const TIERS = [
-    { name: "HIGH", dpr: 1.75, shadow: 2048, radius: 2.5, sheen: 0.55, every: 1 },
-    { name: "MID", dpr: 1.25, shadow: 1024, radius: 1.5, sheen: 0.28, every: 2 },
-    { name: "LOW", dpr: 1.0, shadow: 512, radius: 1.0, sheen: 0.0, every: 3 },
+    { name: "LOW",   dpr: 1.0,  shadow: 512,  radius: 1.0, every: 3, dust: 0.35, aniso: 1 },
+    { name: "MID",   dpr: 1.25, shadow: 1024, radius: 1.6, every: 2, dust: 0.65, aniso: 4 },
+    { name: "HIGH",  dpr: 1.75, shadow: 2048, radius: 2.5, every: 1, dust: 1.0,  aniso: 8 },
+    { name: "ULTRA", dpr: 3.0,  shadow: 4096, radius: 4.0, every: 1, dust: 1.6,  aniso: 16 },
   ];
-  let tier = 0, autoTier = true, shadowEvery = 1;
-  const perfEl = $("#hudfps"), qEl = $("#hudq");
-  function applyTier(i, auto) {
+  let tier = START_TIER, autoTier = true, shadowEvery = 1;
+  const perfEl = $("#hudfps"), qEl = $("#hudq"), gpuEl = $("#hudgpu"), btnQLbl = $("#btn-q-lbl");
+  const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
+
+  function applyTier(i) {
     tier = Math.max(0, Math.min(TIERS.length - 1, i));
     const t = TIERS[tier];
     renderer.setPixelRatio(Math.min(t.dpr, window.devicePixelRatio || 1));
@@ -656,62 +1088,117 @@ function boot() {
     key.shadow.mapSize.set(t.shadow, t.shadow);
     if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
     key.shadow.radius = t.radius;
-    MAT.sheen = t.sheen;
-    MAT.needsUpdate = true;
+    ATLAS.anisotropy = Math.min(t.aniso, MAX_ANISO);
+    ATLAS.needsUpdate = true;
+    if (scene.userData.dust) scene.userData.dust.geometry.setDrawRange(0, Math.floor(DUST_N * t.dust));
     shadowEvery = t.every;
-    if (qEl) qEl.textContent = t.name;
-    if (auto) autoTier = false;
+    const label = (autoTier ? "AUTO·" : "MAN·") + t.name;
+    if (qEl) qEl.textContent = label;
+    if (btnQLbl) btnQLbl.textContent = label;
   }
+
+  function cycleQuality() {
+    autoTier = false;
+    applyTier((tier + 1) % TIERS.length);
+  }
+  $("#btn-quality").addEventListener("click", (e) => {
+    e.stopPropagation();
+    cycleQuality();
+    if (audioOn) sfx("beep");
+    e.currentTarget.blur();
+  });
+
+  if (gpuEl) {
+    gpuEl.textContent = formatGpuName(GPU.name);
+    gpuEl.title = GPU.name;
+    console.debug("[RHINE LAB] WebGL Renderer:", GPU.name);
+  }
+
   renderer.setSize(innerWidth, innerHeight);
-  renderer.shadowMap.autoUpdate = false;          // 手动节流：隔帧更新阴影
+  renderer.shadowMap.autoUpdate = false;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.14;
+  renderer.toneMappingExposure = 1.12;
 
   const scene = new THREE.Scene();
-  const PAPER = new THREE.Color(0xe6e2d6);
+  const PAPER = new THREE.Color(0xe8e4da);
   scene.background = PAPER;
-  scene.fog = new THREE.Fog(PAPER, 46, 104);
+  scene.fog = new THREE.Fog(PAPER, 48, 108);
+
+  /* ── 程序化摄影棚柔光箱环境贴图（赋予 ± 金属陶瓷边缘精确高光） ── */
+  {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    pmrem.compileEquirectangularShader();
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0xd8d3c6);
+    const addCard = (col, x, y, z, w, h) => {
+      const m = new THREE.Mesh(
+        new THREE.PlaneGeometry(w, h),
+        new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide })
+      );
+      m.position.set(x, y, z);
+      m.lookAt(0, 0, 0);
+      envScene.add(m);
+      return m;
+    };
+    const c1 = addCard(new THREE.Color(2.4, 2.35, 2.25), 14, 18, 18, 22, 16);
+    const c2 = addCard(new THREE.Color(1.4, 1.48, 1.6), -18, 10, 14, 18, 14);
+    const c3 = addCard(new THREE.Color(2.2, 1.95, 1.65), -8, 8, -22, 24, 12);
+    const c4 = addCard(new THREE.Color(0.95, 0.9, 0.82), 0, -20, 0, 40, 40);
+    const envRT = pmrem.fromScene(envScene, 0.04);
+    scene.environment = envRT.texture;
+    [c1, c2, c3, c4].forEach((m) => { m.geometry.dispose(); m.material.dispose(); });
+    pmrem.dispose();
+  }
 
   const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.5, 200);
   const cam = { theta: 0.2, phi: 1.36, r: 34, vt: 0, vp: 0, rt: 34 };
 
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xded8ca, 0.95));
-  scene.add(new THREE.AmbientLight(0xffffff, 0.5));
-  const key = new THREE.DirectionalLight(0xfff8ee, 1.5); key.position.set(12, 18, 22);
-  key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);                    // 由画质档位接管（见 applyTier）
-  key.shadow.camera.left = -22; key.shadow.camera.right = 22;
-  key.shadow.camera.top = 22; key.shadow.camera.bottom = -22;
-  key.shadow.camera.near = 1; key.shadow.camera.far = 90;
-  key.shadow.bias = -0.00035;
-  key.shadow.normalBias = 0.012;
-  key.shadow.radius = 4;                               // PCFSoft 的柔化半径
-  scene.add(key);
-  const fill = new THREE.DirectionalLight(0xf2f5fa, 0.55); fill.position.set(-16, -8, 12); scene.add(fill);
-  /* 暖色轮廓光：从背后擦过纸边，让每张纸的边缘发亮 */
-  const rim = new THREE.DirectionalLight(0xffe2bd, 1.05); rim.position.set(-10, 6, -20); scene.add(rim);
-  const rim2 = new THREE.DirectionalLight(0xfff4e6, 0.45); rim2.position.set(14, -6, -14); scene.add(rim2);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d1c2, 0.92));
+  scene.add(new THREE.AmbientLight(0xffffff, 0.42));
 
-  /* ── 背景：纸面穹顶 + 地面测绘网格（"档案大厅"而不是空场） ── */
+  const key = new THREE.DirectionalLight(0xfff7ec, 1.55);
+  key.position.set(12, 18, 22);
+  key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.camera.left = -25; key.shadow.camera.right = 25;
+  key.shadow.camera.top = 25;  key.shadow.camera.bottom = -25;
+  key.shadow.camera.near = 1;  key.shadow.camera.far = 100;
+  key.shadow.bias = -0.0003;
+  key.shadow.normalBias = 0.012;
+  key.shadow.radius = 2.5;
+  scene.add(key);
+
+  const fill = new THREE.DirectionalLight(0xeef3fa, 0.65);
+  fill.position.set(-16, -6, 14);
+  scene.add(fill);
+
+  // Warm rim & crisp top-edge specular kicker for sculpted + / - bevels and paper edges
+  const rim = new THREE.DirectionalLight(0xffe1bc, 1.15);
+  rim.position.set(-10, 7, -20);
+  scene.add(rim);
+
+  const rim2 = new THREE.DirectionalLight(0xfff5e8, 0.58);
+  rim2.position.set(15, 10, -14);
+  scene.add(rim2);
+
+  /* ── 背景穹顶 + 地面测绘网格 + 清晰着地投影 ── */
   {
-    const bg = backdropTexture();
-    scene.background = bg;             // 平面铺满：网点/水印/套准保持正确比例                 // 整屏纸面贴图：网点/水印/套准都在，且无球面接缝
+    scene.background = backdropTexture();
 
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(900, 900),
-      new THREE.MeshBasicMaterial({ map: groundTexture(), transparent: true, opacity: 0.3, depthWrite: false })
+      new THREE.MeshBasicMaterial({ map: groundTexture(), transparent: true, opacity: 0.34, depthWrite: false })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.position.y = -15.5;
     scene.add(ground);
     scene.userData.ground = ground;
 
-    /* 同一高度的软阴影承接层：纸卷把影子落在网格上，悬浮才"站得住" */
     const shadowCatcher = new THREE.Mesh(
-      new THREE.PlaneGeometry(140, 140),
-      new THREE.ShadowMaterial({ opacity: 0.05, color: 0x2b2418 })
+      new THREE.PlaneGeometry(150, 150),
+      new THREE.ShadowMaterial({ opacity: 0.085, color: 0x241e14 })
     );
     shadowCatcher.rotation.x = -Math.PI / 2;
     shadowCatcher.position.y = -15.42;
@@ -720,7 +1207,8 @@ function boot() {
     scene.userData.shadowCatcher = shadowCatcher;
   }
 
-  const root = new THREE.Group(); scene.add(root);
+  const root = new THREE.Group();
+  scene.add(root);
 
   /* 双纽线 + 等弧长查找表 */
   const A = 15.0, B = 8.2;
@@ -747,44 +1235,40 @@ function boot() {
     return { x: dx / d, y: dy / d };
   }
 
-  /* ── 纸卷：N 张纸沿路径叠压，逐页绕路径微旋 ── */
+  /* ── 420 张档案纸阵列 ── */
   const N = 420, TOTAL = N;
   const DATA = makeData(N);
   const PW = 2.38, PH = 1.7, PD = 0.03;
-  const GEO_SINGLE = new THREE.BoxGeometry(PW, PH, PD);   // 抽出用（不带实例属性）
-  const GEO = GEO_SINGLE.clone();                          // 阵列用
+  const GEO_SINGLE = new THREE.BoxGeometry(PW, PH, PD);
+  const GEO = GEO_SINGLE.clone();
   GEO.setAttribute("aTile", new THREE.InstancedBufferAttribute(new Float32Array(N * 2), 2));
+  GEO.setAttribute("aAccent", new THREE.InstancedBufferAttribute(new Float32Array(N), 1));
 
-  /* 纸的材质：图集印刷 + 纤维颗粒 + 边缘压暗 + 一点 sheen（纸的绒光） */
   const ATLAS = paperAtlas(DATA);
-  const MAT = new THREE.MeshPhysicalMaterial({
+  const MAT = new THREE.MeshStandardMaterial({
     map: ATLAS,
     color: 0xffffff,
-    roughness: 0.93,
-    metalness: 0,
-    sheen: 0.55,
-    sheenRoughness: 0.85,
-    sheenColor: new THREE.Color(0xfff2df),
+    roughness: 0.96,
+    metalness: 0.0,
+    envMapIntensity: 0.14,
   });
   MAT.onBeforeCompile = (sh) => {
     sh.uniforms.uBlank = { value: new THREE.Vector2(BLANK_TILE_UV[0] + 0.031, BLANK_TILE_UV[1] + 0.031) };
     sh.vertexShader = sh.vertexShader
       .replace("#include <common>", `#include <common>
         attribute vec2 aTile;
+        attribute float aAccent;
         varying vec2 vTile;
         varying vec2 vSheetUv;
         varying vec3 vNormalObj;
         varying vec3 vLocal;
-        varying vec3 vViewN;
-        varying vec3 vViewDir;`)
+        varying float vAccent;`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>
         vTile = aTile;
         vSheetUv = uv;
         vNormalObj = normal;
         vLocal = position;
-        vViewN = normalize(normalMatrix * normal);
-        vec4 mvPos = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
-        vViewDir = normalize(-mvPos.xyz);`);
+        vAccent = aAccent;`);
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
         uniform vec2 uBlank;
@@ -792,32 +1276,40 @@ function boot() {
         varying vec2 vSheetUv;
         varying vec3 vNormalObj;
         varying vec3 vLocal;
-        varying vec3 vViewN;
-        varying vec3 vViewDir;
+        varying float vAccent;
         float rlHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }`)
       .replace("#include <map_fragment>", `
-        float isFace = step(0.5, abs(vNormalObj.z));            // ±Z 面才是"纸面"
+        float isFace = step(0.5, abs(vNormalObj.z));
         vec2 suv = vNormalObj.z > 0.0
-          ? vec2(vSheetUv.x, vSheetUv.y)                       // 正面
-          : vec2(1.0 - vSheetUv.x, vSheetUv.y);                // 背面：水平镜像，字不倒
+          ? vec2(vSheetUv.x, vSheetUv.y)
+          : vec2(1.0 - vSheetUv.x, vSheetUv.y);
         vec2 auv = isFace > 0.5 ? vTile + suv * ${ATLAS_TILE_UV.toFixed(6)} : uBlank;
         vec4 paperTexel = texture2D(map, auv);
-        // 墨色向纸色混淡 22%：远看是浅灰的密排字，而不是一片黑线
-        vec3 paperBase = vec3(0.958, 0.949, 0.918);
-        paperTexel.rgb = mix(paperBase, paperTexel.rgb, 0.95);
+        vec3 paperBase = vec3(0.962, 0.953, 0.924);
+        paperTexel.rgb = mix(paperBase, paperTexel.rgb, 0.97);
         diffuseColor *= paperTexel;
-        // 纸纤维：极细的颗粒，近看才有
+
+        // Single top-right corner index tab / spine stripe on ~5.5% divider sheets (no moiré banding)
+        if (vAccent > 0.5) {
+          float nx = vLocal.x / ${(PW / 2).toFixed(3)};
+          float ny = vLocal.y / ${(PH / 2).toFixed(3)};
+          float inCorner = step(0.62, nx) * step(0.84, ny);
+          float onTopEdge = step(0.5, vNormalObj.y) * step(0.62, nx);
+          float onSideCorner = step(0.5, vNormalObj.x) * step(0.84, ny);
+          float tabMask = clamp(inCorner + onTopEdge + onSideCorner, 0.0, 1.0);
+          vec3 tabCol = vAccent < 1.5 ? vec3(0.914, 0.322, 0.110) : vec3(0.149, 0.157, 0.173);
+          diffuseColor.rgb = mix(diffuseColor.rgb, tabCol, tabMask * 0.94);
+        }
+
+        // Fine paper fiber
         float fiber = rlHash(floor(vLocal.xy * 300.0));
-        diffuseColor.rgb *= 0.972 + fiber * 0.056;
-        // 纸边内侧压暗 → 每张纸有厚度、有独立的轮廓
-        float ex = smoothstep(0.80, 1.0, abs(vLocal.x) / ${(PW / 2).toFixed(3)});
-        float ey = smoothstep(0.80, 1.0, abs(vLocal.y) / ${(PH / 2).toFixed(3)});
-        diffuseColor.rgb *= 1.0 - 0.12 * max(ex, ey);
-        // 背面（-Z）略暗：正反可分辨
-        diffuseColor.rgb *= mix(1.0, 0.965, step(vLocal.z, 0.0));
-        // 边缘菲涅尔：逆光时纸边发亮（纸张的绒边感）
-        float fres = pow(1.0 - abs(dot(normalize(vViewN), normalize(vViewDir))), 2.6);
-        diffuseColor.rgb += fres * vec3(0.085, 0.078, 0.062);
+        diffuseColor.rgb *= 0.975 + fiber * 0.05;
+        // Subtle edge bevel shading
+        float ex = smoothstep(0.82, 1.0, abs(vLocal.x) / ${(PW / 2).toFixed(3)});
+        float ey = smoothstep(0.82, 1.0, abs(vLocal.y) / ${(PH / 2).toFixed(3)});
+        diffuseColor.rgb *= 1.0 - 0.065 * max(ex, ey);
+        // Back-face subtle differentiation
+        diffuseColor.rgb *= mix(1.0, 0.968, step(vLocal.z, 0.0));
       `);
   };
 
@@ -835,81 +1327,103 @@ function boot() {
   const qTmp = new THREE.Quaternion();
   const qTwist = new THREE.Quaternion();
   const AXIS_Z = new THREE.Vector3(0, 0, 1);
-  const look = new THREE.Object3D();       // 仅用于算"朝向相机"的四元数
+  const look = new THREE.Object3D();
   const zAxis = new THREE.Vector3(0, 0, 1);
 
   for (let i = 0; i < N; i++) {
     const t = tAt((i / N) * ARC.L);
     const p = lem(t);
     const tg = tangentAt(t);
-    // 页面法线沿路径 → 每张纸都与路径垂直（像被穿在一卷纸上）
     const q = new THREE.Quaternion().setFromUnitVectors(zAxis, new THREE.Vector3(tg.x, tg.y, 0));
-    // 逐页绕自身法线微旋 → 卷起的层理
     q.multiply(new THREE.Quaternion().setFromAxisAngle(zAxis, i * 0.024));
     q.multiply(new THREE.Quaternion().setFromAxisAngle(zAxis, (hash(i * 7.3) - 0.5) * 0.05));
     const scale = 1 + (hash(i * 3.1) - 0.5) * 0.03;
 
-    /* 版式分配：约 32% 是空白纸，其余取 15 块印刷版式之一 */
-    const r = hash(i * 12.7);
-    const tile = r < 0.10 ? 15 : Math.floor(hash(i * 5.3) * 15);
+    // Assign atlas tiles (X-001 -> tile 0, C-023 -> tile 1, ~10% ruled blank, rest distributed)
+    let tile;
+    if (i === 0) tile = 0;
+    else if (i === 22) tile = 1;
+    else {
+      const r = hash(i * 12.7);
+      tile = r < 0.10 ? 15 : Math.floor(hash(i * 5.3) * 15);
+    }
     GEO.attributes.aTile.setXY(
       i,
       (tile % ATLAS_TILES) * ATLAS_TILE_UV,
       1 - (Math.floor(tile / ATLAS_TILES) + 1) * ATLAS_TILE_UV
     );
+    GEO.attributes.aAccent.setX(i, DATA[i].accentKind);
+
     const basePos = new THREE.Vector3(p.x, p.y, (hash(i * 5.7) - 0.5) * 0.05);
     pages.push({
       i, data: DATA[i], basePos, quat: q, scale,
-      wave: 0,        // 指针靠近的鼓起
-      hover: 0,       // 悬停抽出量 0..1
-      kick: 0,        // 点击时的波浪冲量（弹簧衰减）
-      kickWhen: 0, kickAmp: 0, kickPending: false,
+      wave: 0, hover: 0, kick: 0, kickWhen: 0, kickAmp: 0, kickPending: false,
     });
     tmpM.compose(basePos, q, new THREE.Vector3(scale, scale, 1));
     mesh.setMatrixAt(i, tmpM);
   }
   mesh.instanceMatrix.needsUpdate = true;
 
-  /* 每张纸的纸色微差：绝大多数是纸白，少量偏暖、极少数带橙（对应部门标签） */
+  /* 纸色微差：~8% 暖牛皮档案衬页（warm manila） + 纸白自然微差 */
   {
     const col = new THREE.Color();
     for (let i = 0; i < N; i++) {
       const r = hash(i * 9.7);
-      if (r > 0.975) col.setRGB(1.0, 0.905, 0.855);        // 极少数：暖橙纸
-      else {
-        const v = 0.962 + hash(i * 4.3) * 0.038;           // 纸白微差
-        col.setRGB(v, v * (0.995 - hash(i * 2.1) * 0.012), v * (0.985 - hash(i * 6.9) * 0.02));
+      if (r > 0.92) {
+        // ~8% warm manila / archival buff tint
+        col.setRGB(0.985, 0.935, 0.835);
+      } else {
+        const v = 0.965 + hash(i * 4.3) * 0.035;
+        col.setRGB(v, v * (0.996 - hash(i * 2.1) * 0.01), v * (0.986 - hash(i * 6.9) * 0.018));
       }
       mesh.setColorAt(i, col);
     }
     mesh.instanceColor.needsUpdate = true;
   }
   GEO.attributes.aTile.needsUpdate = true;
-  applyTier(0);                      // 材质已就绪 → 首次套用画质档位
+  GEO.attributes.aAccent.needsUpdate = true;
 
-  /* ± 环内标志：三维挤出（有厚度、有倒角、投阴影、可绕看） */
+  /* ── ± 环内极简实体块（无表面多余分割细线） ── */
   const glyphs = new THREE.Group();
   {
-    const matFace = new THREE.MeshStandardMaterial({ color: 0x151513, roughness: 0.5, metalness: 0.1 });
-    const matSide = new THREE.MeshStandardMaterial({ color: 0x0c0c0b, roughness: 0.62, metalness: 0.14 });
+    const matPlusFace = new THREE.MeshStandardMaterial({
+      color: 0x202226, roughness: 0.46, metalness: 0.22, envMapIntensity: 0.9,
+    });
+    const matPlusSide = new THREE.MeshStandardMaterial({
+      color: 0x131417, roughness: 0.38, metalness: 0.32, envMapIntensity: 1.0,
+    });
+    const matMinusFace = new THREE.MeshStandardMaterial({
+      color: 0xe9521c, roughness: 0.38, metalness: 0.16, envMapIntensity: 0.78,
+    });
+    const matMinusSide = new THREE.MeshStandardMaterial({
+      color: 0xc23f11, roughness: 0.34, metalness: 0.24, envMapIntensity: 0.85,
+    });
+
+    const SIZE = 4.1, DEPTH = 0.72;
     const mk = (ch, px) => {
-      const m = new THREE.Mesh(glyphGeometry(ch, 4.0, 0.68), [matFace, matSide]);
-      m.position.set(px, 0.05, -2.5);
-      m.userData.cant = -0.34 * Math.sign(px);     // 朝环内微倾：始终能看见厚度
-      m.userData.baseYaw = m.userData.cant;
-      m.rotation.y = m.userData.baseYaw;
-      m.castShadow = true; m.receiveShadow = true;
-      glyphs.add(m);
-      return m;
+      const g = new THREE.Group();
+      const mats = ch === "-" ? [matMinusFace, matMinusSide] : [matPlusFace, matPlusSide];
+      const body = new THREE.Mesh(glyphGeometry(ch, SIZE, DEPTH), mats);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      g.add(body);
+
+      g.position.set(px, 0.05, -2.5);
+      g.userData.cant = -0.34 * Math.sign(px);
+      g.userData.baseYaw = g.userData.cant;
+      g.rotation.y = g.userData.baseYaw;
+      glyphs.add(g);
+      return g;
     };
-    mk("+", -8.84);   // 左瓣面心
-    mk("-", 8.84);    // 右瓣面心
+    mk("+", -8.84);
+    mk("-", 8.84);
     root.add(glyphs);
   }
 
-  /* 尘埃 */
+  /* ── 尘埃微粒 ── */
+  const DUST_N = 460;
   {
-    const cnt = 240, pos = new Float32Array(cnt * 3);
+    const cnt = DUST_N, pos = new Float32Array(cnt * 3);
     for (let i = 0; i < cnt; i++) {
       pos[i * 3] = (hash(i) - 0.5) * 46;
       pos[i * 3 + 1] = (hash(i + 91) - 0.5) * 26;
@@ -917,11 +1431,13 @@ function boot() {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8b8781, size: 0.07, transparent: true, opacity: 0.35, depthWrite: false }));
-    scene.add(dust); scene.userData.dust = dust;
+    const dust = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8b8781, size: 0.07, transparent: true, opacity: 0.34, depthWrite: false }));
+    scene.add(dust);
+    scene.userData.dust = dust;
   }
+  applyTier(START_TIER);
 
-  /* 相机 */
+  /* ── 相机轨道控制 ── */
   let dragging = false, moved = 0;
   function updateCamera(dt) {
     if (!dragging) { cam.vt *= 0.94; cam.vp *= 0.94; }
@@ -938,13 +1454,14 @@ function boot() {
     camera.lookAt(0, 0, 0);
   }
 
-  /* 交互 */
+  /* ── 交互与射线拾取 ── */
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2(-9, -9);
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const wavePt = new THREE.Vector3(999, 999, 0);
   let waveOn = false, hovered = null, selected = null, panelOpen = false;
   const tip = $("#tip");
+  const extractHint = $("#extractHint");
 
   function hitPage() {
     ray.setFromCamera(ndc, camera);
@@ -965,18 +1482,19 @@ function boot() {
     if (!pg || selected) { tip.classList.remove("on"); return; }
     tip.classList.add("on");
     tip.style.left = cx + "px"; tip.style.top = cy + "px";
-    tip.innerHTML = "<b>" + pg.data.no + "</b> " + pg.data.title;
+    tip.innerHTML = "<b>" + pg.data.no + "</b> " + pg.data.title + "<span class='t-sec'>" + pg.data.dept.code + "</span>";
   }
 
   canvas.addEventListener("pointerdown", (e) => {
-    dragging = true; moved = 0; audioOn = true; ac();
+    dragging = true; moved = 0;
+    if (audioOn) ac();
     canvas.classList.add("dragging");
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
   canvas.addEventListener("pointerup", () => {
     dragging = false; canvas.classList.remove("dragging");
     if (moved >= 6) return;
-    if (selected && hitOut()) { panelOpen ? closePanel() : openPanel(); return; }   // 再点抽出的这一页
+    if (selected && hitOut()) { panelOpen ? closePanel() : openPanel(); return; }
     const pg = hitPage();
     if (!pg) { if (selected) (panelOpen ? closePanel() : fileBack()); return; }
     if (selected && pg === selected) { panelOpen ? closePanel() : openPanel(); }
@@ -989,7 +1507,7 @@ function boot() {
     if (dragging) {
       moved += Math.abs(e.movementX || 0) + Math.abs(e.movementY || 0);
       cam.vt -= (e.movementX || 0) * 0.0032;
-      cam.vp -= (e.movementY || 0) * 0.0026;   // 上下反向：往下拖 = 镜头抬起
+      cam.vp -= (e.movementY || 0) * 0.0026;
     }
     const h = hitPage();
     if (h !== hovered) {
@@ -1012,18 +1530,19 @@ function boot() {
     cam.rt = Math.min(48, Math.max(20, cam.rt + e.deltaY * 0.014));
   }, { passive: false });
 
-  /* 抽出 / 归位 / 面板 */
+  /* ── 抽出 / 归位 / 档案面板 ── */
   let outMesh = null, outFrom = null, outT = 0, lastRustle = 0;
-  const returning = [];                    // 正在飞回原位的旧纸页
+  const returning = [];
   const vDir = new THREE.Vector3(), vRight = new THREE.Vector3(), vTarget = new THREE.Vector3();
-  const vScale = new THREE.Vector3();
+  const vScale = new THREE.Vector3(), vProj = new THREE.Vector3();
+
   function extractPose() {
     camera.getWorldDirection(vDir);
     vRight.crossVectors(vDir, camera.up).normalize();
     const p = camera.position.clone()
       .add(vDir.clone().multiplyScalar(10.5))
-      .add(vRight.clone().multiplyScalar(panelOpen ? -3.0 : -1.2));
-    p.y += 0.2;
+      .add(vRight.clone().multiplyScalar(panelOpen ? -2.8 : -0.4));
+    p.y += 0.05;
     return p;
   }
   function restoreInstance(pg) {
@@ -1040,7 +1559,6 @@ function boot() {
     const k = returning.findIndex((r) => r.pg === pg);
     if (k >= 0) { disposeSheet(returning[k].mesh); returning.splice(k, 1); }
   }
-  /* 飞回原位：0.3s 内插值回槽位，落位后恢复实例矩阵 */
   function sendBack(pg, m, quiet) {
     if (!m) { restoreInstance(pg); return; }
     returning.push({
@@ -1051,22 +1569,54 @@ function boot() {
     });
     if (!quiet) sfx("insert");
   }
+  function updateExtractHint() {
+    const show = Boolean(selected && !panelOpen && outMesh && outT > 0.25);
+    extractHint.classList.toggle("on", show);
+    extractHint.setAttribute("aria-hidden", show ? "false" : "true");
+    if (show && outMesh) {
+      vProj.copy(outMesh.position);
+      vProj.y -= 1.55;
+      vProj.project(camera);
+      const sx = (vProj.x * 0.5 + 0.5) * innerWidth;
+      const sy = (-vProj.y * 0.5 + 0.5) * innerHeight;
+      const clampedX = Math.max(250, Math.min(innerWidth - 250, sx));
+      const clampedY = Math.max(96, Math.min(innerHeight - 134, sy));
+      extractHint.style.left = clampedX + "px";
+      extractHint.style.top = clampedY + "px";
+      extractHint.style.bottom = "auto";
+    }
+  }
+
   function select(pg) {
     if (selected === pg) return;
-    if (selected) {                         // ★ 打开新档案时，上一张自动放回
+    if (selected) {
       const prev = selected, pm = outMesh;
       selected = null; outMesh = null;
       sendBack(prev, pm, true);
     }
     cancelReturn(pg);
     selected = pg;
-    $("#hudsel").textContent = pg.data.no;
+    const selEl = $("#hudsel");
+    selEl.textContent = pg.data.no + " // " + pg.data.dept.code;
+    selEl.classList.add("active");
+
     tmpM.makeScale(0, 0, 0);
     mesh.setMatrixAt(pg.i, tmpM);
     mesh.instanceMatrix.needsUpdate = true;
 
-    const face = new THREE.MeshStandardMaterial({ map: sheetTexture(pg.data, pg.i + 1), roughness: 0.94 });
-    const edge = new THREE.MeshStandardMaterial({ color: 0xefe9db, roughness: 0.95, transparent: true });
+    const face = new THREE.MeshStandardMaterial({
+      map: sheetTexture(pg.data, pg.i + 1),
+      roughness: 0.94,
+      metalness: 0.0,
+      envMapIntensity: 0.16,
+    });
+    const edgeColor = pg.data.isConfidential ? 0xe9521c : 0xe5decb;
+    const edge = new THREE.MeshStandardMaterial({
+      color: edgeColor,
+      roughness: 0.96,
+      envMapIntensity: 0.14,
+      transparent: true,
+    });
     const m = new THREE.Mesh(GEO_SINGLE, [edge, edge, edge, edge, face, edge]);
     m.position.copy(pg.basePos);
     m.quaternion.copy(pg.quat);
@@ -1075,7 +1625,6 @@ function boot() {
     root.add(m);
     outMesh = m; outFrom = m.position.clone(); outT = 0;
 
-    /* 抽取动作产生一圈外扩的波：按距离延迟 0~320ms、幅度高斯衰减 */
     const nowMs = performance.now();
     for (const pg2 of pages) {
       if (pg2 === pg) continue;
@@ -1089,25 +1638,36 @@ function boot() {
     sfx("extract");
     setTimeout(() => { if (selected === pg) sfx("beep"); }, 170);
     tip.classList.remove("on");
+    updateExtractHint();
   }
+
   function fileBack(quiet) {
     if (!selected) return;
     const pg = selected, m = outMesh;
     selected = null; outMesh = null;
-    $("#hudsel").textContent = "—";
+    const selEl = $("#hudsel");
+    selEl.textContent = "NONE";
+    selEl.classList.remove("active");
     sendBack(pg, m, quiet);
+    updateExtractHint();
   }
 
   function openPanel() {
     if (!selected) return;
     const d = selected.data;
     $("#p-no").textContent = d.no;
-    $("#p-dept").textContent = d.dept.cn + " / " + d.dept.en;
+    const clsEl = $("#p-class");
+    clsEl.textContent = d.classification;
+    clsEl.classList.toggle("conf", d.isConfidential);
+
+    $("#p-dept").textContent = d.dept.file + " // " + d.dept.code + " · " + d.dept.cn + " / " + d.dept.en;
     $("#p-title").textContent = d.title;
-    $("#p-lv").textContent = "LEVEL " + d.level;
+    const lvEl = $("#p-lv");
+    lvEl.textContent = "LEVEL " + String(d.level).padStart(2, "0");
+    lvEl.classList.toggle("warn", d.isConfidential);
     $("#p-rev").textContent = "REV." + String(d.rev).padStart(2, "0");
     $("#p-idx").textContent = String(selected.i + 1).padStart(3, "0") + " / " + TOTAL;
-    $("#p-pg").textContent = String(d.pages).padStart(2, "0");
+    $("#p-pg").textContent = String(d.pages).padStart(2, "0") + " PP.";
     $("#p-b1").textContent = d.body1;
     $("#p-b2").textContent = d.body2;
     $("#p-rows").innerHTML = d.rows.map((r) => "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td class='n'>" + r[2] + "</td></tr>").join("");
@@ -1115,25 +1675,81 @@ function boot() {
     $("#panel").classList.add("on");
     $("#panel").setAttribute("aria-hidden", "false");
     panelOpen = true;
+    updateExtractHint();
     sfx("stamp");
   }
+
   function closePanel(keep) {
     $("#panel").classList.remove("on");
     $("#panel").setAttribute("aria-hidden", "true");
     panelOpen = false;
+    updateExtractHint();
     if (!keep) sfx("close");
   }
+
+  extractHint.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (selected) { panelOpen ? closePanel() : openPanel(); }
+    extractHint.blur();
+  });
   $("#p-close").addEventListener("click", () => closePanel());
   $("#p-file").addEventListener("click", () => { closePanel(); fileBack(); });
-  $("#p-print").addEventListener("click", () => sfx("stamp"));
-  addEventListener("keydown", (e) => {
-    if (e.code === "Escape") { panelOpen ? closePanel() : fileBack(); }
-    if (e.code === "KeyQ") { autoTier = false; applyTier((tier + 1) % TIERS.length); }   // 手动选定后不再自动降档
+  $("#p-print").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    const panelEl = $("#panel");
+    sfx("stamp");
+    panelEl.classList.remove("printing");
+    void panelEl.offsetWidth;
+    panelEl.classList.add("printing");
+    btn.classList.add("done");
+    btn.textContent = "QUEUED ✓ 已送印";
+    setTimeout(() => {
+      btn.classList.remove("done");
+      btn.textContent = "PRINT ↗ 打印";
+    }, 1400);
+    if (!navigator.webdriver) {
+      try { window.print(); } catch (err) {}
+    }
+    btn.blur();
   });
 
-  /* 调试：测量某个音效的实际电平（判断"放炮/听不见"） */
+  // Quick Extract Buttons
+  function extractByNo(no) {
+    const pg = pages.find((p) => p.data.no === no);
+    if (!pg) return;
+    if (panelOpen) closePanel(true);
+    select(pg);
+  }
+  document.querySelectorAll("[data-extract]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      extractByNo(btn.getAttribute("data-extract"));
+      btn.blur();
+    });
+  });
+  $("#btn-rand").addEventListener("click", (e) => {
+    e.stopPropagation();
+    let idx = Math.floor(Math.random() * pages.length);
+    if (selected && pages[idx] === selected) idx = (idx + 17) % pages.length;
+    if (panelOpen) closePanel(true);
+    select(pages[idx]);
+    e.currentTarget.blur();
+  });
+
+  addEventListener("keydown", (e) => {
+    if (e.code === "Escape") { panelOpen ? closePanel() : fileBack(); }
+    else if (e.code === "KeyQ") { cycleQuality(); }
+    else if ((e.code === "Space" || e.code === "Enter") && selected) {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === "A" || tag === "BUTTON") return;
+      e.preventDefault();
+      panelOpen ? closePanel() : openPanel();
+    }
+  });
+
+  /* ── 调试钩子 ── */
   window._rlAudioLevel = (kind) => new Promise((res) => {
-    audioOn = true; const ctx = ac();
+    audioOn = true; syncAudioUI(); const ctx = ac();
     const an = ctx.createAnalyser(); an.fftSize = 2048;
     MASTER.connect(an);
     const buf = new Float32Array(an.fftSize);
@@ -1149,22 +1765,18 @@ function boot() {
     }, 650);
   });
 
-  /* 调试：逐项开关，定位性能瓶颈 */
   window._rlTweak = (o = {}) => {
     if (o.shadow !== undefined) renderer.shadowMap.enabled = !!o.shadow;
-    if (o.sheen !== undefined) { MAT.sheen = o.sheen; MAT.needsUpdate = true; }
     if (o.dpr !== undefined) { renderer.setPixelRatio(o.dpr); renderer.setSize(innerWidth, innerHeight); }
     if (o.radius !== undefined) key.shadow.radius = o.radius;
     if (o.size !== undefined) {
       key.shadow.mapSize.set(o.size, o.size);
       if (key.shadow.map) { key.shadow.map.dispose(); key.shadow.map = null; }
     }
-    if (o.grain !== undefined) { const g = document.querySelector(".grain"); if (g) g.style.display = o.grain ? "" : "none"; }
     if (o.tone !== undefined) { renderer.toneMapping = o.tone ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping; }
-    return { shadow: renderer.shadowMap.enabled, sheen: MAT.sheen, dpr: renderer.getPixelRatio(), size: key.shadow.mapSize.x };
+    return { shadow: renderer.shadowMap.enabled, dpr: renderer.getPixelRatio(), size: key.shadow.mapSize.x };
   };
 
-  /* 调试：渲染开销（draw calls / 三角形） */
   window._rlPerf = () => ({
     calls: renderer.info.render.calls,
     tris: renderer.info.render.triangles,
@@ -1172,10 +1784,8 @@ function boot() {
     textures: renderer.info.memory.textures,
   });
 
-  /* 调试：导出图集，便于检查印刷版式 */
   window._rlAtlas = () => ATLAS.image.toDataURL("image/png");
 
-  /* 调试：看某张纸的局部轴在世界里的方向（验证横波方向） */
   window._rlAxes = (i = 0) => {
     const q = pages[i].quat;
     return {
@@ -1184,7 +1794,6 @@ function boot() {
     };
   };
 
-  /* 调试：按像素坐标做一次命中测试 */
   window._rlHit = (px, py) => {
     const r = canvas.getBoundingClientRect();
     ndc.x = ((px - r.left) / r.width) * 2 - 1;
@@ -1193,11 +1802,16 @@ function boot() {
     return h ? (h.data.no + " @" + px + "," + py) : null;
   };
 
-  /* 调试钩子（便于自动化验证：当前选中 / 抽出物 / 飞回队列） */
   window._rlState = () => ({
     sel: selected ? selected.data.no : null,
     out: !!outMesh,
     back: returning.length,
+    panelOpen,
+    tier,
+    tierName: TIERS[tier].name,
+    autoTier,
+    gpu: gpuEl ? gpuEl.textContent : null,
+    fps: perfEl ? perfEl.textContent : null,
     glyphs: glyphs.children.length,
     sheets: root.children.filter((o) => o.isMesh && o.userData.mats).length,
     pages: pages.length,
@@ -1211,8 +1825,8 @@ function boot() {
     const w = 236, h = 64;
     cv.width = w * dpr; cv.height = h * dpr;
     const x = cv.getContext("2d"); x.scale(dpr, dpr);
-    x.fillStyle = "#f6f3eb"; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#151513";
+    x.fillStyle = "#f6f4ee"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#141517";
     let bx = 2;
     for (let i = 0; i < code.length; i++) {
       const c = code.charCodeAt(i);
@@ -1226,25 +1840,29 @@ function boot() {
     }
   }
 
-  /* 动画 */
+  /* ── 动画主循环 ── */
   let last = performance.now(), tAcc = 0, firstFrame = true;
   const vAxis = new THREE.Vector3();
 
-  let frameNo = 0, accT = 0, accN = 0;
+  let frameNo = 0, accT = 0, accN = 0, goodRun = 0;
   function frame(now) {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now; tAcc += dt; frameNo++;
 
-    /* 自适应画质：连续 40 帧平均超过 24ms（<42fps）就降一档 */
+    /* 自适应画质（双向）：
+       连续 40 帧平均 >24ms（<42fps）且 tier > 0 时降一档（tier - 1）；
+       连续两窗平均 <13ms 且 tier < TIER_CAP 时升一档（tier + 1）。 */
     accT += dt; accN++;
     if (accN >= 40) {
       const avg = accT / accN;
-      if (perfEl) perfEl.textContent = Math.max(1, Math.round(1 / avg));
-      if (autoTier && avg > 0.024 && tier < TIERS.length - 1) {
-        applyTier(tier + 1);
-        accT = 0; accN = 0;
-      } else { accT = 0; accN = 0; }
+      if (perfEl) perfEl.textContent = String(Math.max(1, Math.round(1 / avg)));
+      if (autoTier) {
+        if (avg > 0.024 && tier > 0) { applyTier(tier - 1); goodRun = 0; }
+        else if (avg < 0.013 && tier < TIER_CAP) { if (++goodRun >= 2) { applyTier(tier + 1); goodRun = 0; } }
+        else goodRun = 0;
+      }
+      accT = 0; accN = 0;
     }
     if (shadowEvery === 1 || frameNo % shadowEvery === 0) renderer.shadowMap.needsUpdate = true;
 
@@ -1256,84 +1874,97 @@ function boot() {
     glyphs.rotation.y = Math.sin(tAcc * 0.24) * 0.04;
     glyphs.position.y = Math.sin(tAcc * 0.4 + 1.1) * 0.08;
 
-    /* ± 始终面向相机：不限幅，正反面都成立（挤出体是实心的，背面也是一枚完整的 ±）。
-       只保留一个很小的固定内倾，让厚度和侧面在正面观看时仍可见。 */
+    /* 相机在 root 局部坐标系里的位置：必须在 ± 朝向计算之前更新 */
+    vCam.copy(camera.position);
+    root.worldToLocal(vCam);
+
     for (const g of glyphs.children) {
       const want = Math.atan2(vCam.x - g.position.x, vCam.z - g.position.z);
       const target = want + g.userData.cant;
-      // 沿最短路径平滑跟随（不跳变，绕到背面时会自然翻过来）
       let dY = target - g.rotation.y;
       dY = Math.atan2(Math.sin(dY), Math.cos(dY));
       g.rotation.y += dY * Math.min(1, dt * 2.8);
     }
 
-    /* 相机在 root 局部坐标系里的位置：悬停抽出、± 朝向都用它 */
-    vCam.copy(camera.position);
-    root.worldToLocal(vCam);
-
     let dirty = false;
-    const idleAmp = 0.55 + 0.45 * Math.sin(tAcc * 0.31);   // 默认行波的强弱呼吸
+    const idleAmp = 0.55 + 0.45 * Math.sin(tAcc * 0.31);
+    const activeHoverPg = (hovered && !selected) ? hovered : null;
+    if (activeHoverPg) {
+      activeHoverPg.hover += (1 - activeHoverPg.hover) * Math.min(1, dt * 6.5);
+    }
+    const activeHoverIdx = activeHoverPg ? activeHoverPg.i : -1;
+    const activeHoverAmt = activeHoverPg ? activeHoverPg.hover : 0;
+
     for (const pg of pages) {
       if (pg === selected) continue;
 
-      /* 1. 指针靠近：高斯鼓包 */
       let target = 0;
-      if (waveOn && !selected) {
+      if (waveOn && !selected && !activeHoverPg) {
         const d = Math.hypot(pg.basePos.x - wavePt.x, pg.basePos.y - wavePt.y);
         target = Math.exp(-(d * d) / (2 * 4.2 * 4.2));
       }
-      if (pg === hovered && !selected) target = Math.max(target, 0.85);
       pg.wave += (target - pg.wave) * Math.min(1, dt * 7);
 
-      /* 2. 悬停：沿法线抽出一小段（点击后才完全抽出） */
-      const hT = (pg === hovered && !selected) ? 1 : 0;
-      pg.hover += (hT - pg.hover) * Math.min(1, dt * 5.5);
+      if (pg !== activeHoverPg) {
+        pg.hover += (0 - pg.hover) * Math.min(1, dt * 7.5);
+      }
 
-      /* 3. 点击冲量：按距离延迟触发，形成一圈向外扩散的波 */
       if (pg.kickPending && performance.now() >= pg.kickWhen) {
         pg.kick += pg.kickAmp;
         pg.kickPending = false;
       }
       pg.kick *= Math.exp(-dt * 3.1);
 
-      /* 4. 阵列自身的默认动态：横波 + 双频呼吸（永远在动） */
-      const idle = (Math.sin(tAcc * 1.02 - pg.i * 0.1) * 0.175
-                  + Math.sin(tAcc * 0.58 - pg.i * 0.045 + 1.7) * 0.105) * idleAmp;
+      const idle = (Math.sin(tAcc * 1.02 - pg.i * 0.1) * 0.14
+                  + Math.sin(tAcc * 0.58 - pg.i * 0.045 + 1.7) * 0.085) * idleAmp;
 
-      vNormal.set(0, 0, 1).applyQuaternion(pg.quat);     // 路径切线方向
-      vUp.set(0, 1, 0).applyQuaternion(pg.quat);         // 垂直于纸带（≈ 世界 Z）
+      vNormal.set(0, 0, 1).applyQuaternion(pg.quat);
+      vUp.set(0, 1, 0).applyQuaternion(pg.quat);
       vAxis.set(1, 0, 0).applyQuaternion(pg.quat);
 
-      vToCam.copy(vCam).sub(pg.basePos);
-      const dl = vToCam.length() || 1;
-      vToCam.multiplyScalar(1 / dl);                     // 指向相机的单位向量
+      // Pure coplanar drawer pull: outward radially on lobes, pure +Z clearance at center crossover (zero clipping)
+      const camZSign = vCam.z >= 0 ? 1 : -1;
+      const focusX = pg.basePos.x >= 0 ? 8.84 : -8.84;
+      const lobeBlend = Math.min(1, Math.max(0, (Math.abs(pg.basePos.x) - 2.2) / 3.8));
+      vToCam.set(
+        (pg.basePos.x - focusX) * lobeBlend * 0.14,
+        pg.basePos.y * lobeBlend * 0.14,
+        camZSign
+      ).normalize();
+      const cU = vToCam.dot(vUp), cA = vToCam.dot(vAxis);
+      vToCam.copy(vUp).multiplyScalar(cU).addScaledVector(vAxis, cA);
+      const pullLen = vToCam.length();
+      if (pullLen > 0.001) vToCam.multiplyScalar(1 / pullLen);
+      else vToCam.set(0, 0, camZSign);
 
-      /* 横波：位移垂直于纸带（起伏），只在纵向上留极小分量，避免完全僵硬 */
-      const trans = pg.wave * 0.62 + pg.kick * 1.15 + idle;
-      const longi = pg.wave * 0.06 + pg.kick * 0.12;
-      const s = pg.scale * (1 + pg.wave * 0.05 + pg.hover * 0.075 + pg.kick * 0.02);
+      let slotPart = 0;
+      if (activeHoverIdx >= 0 && pg.i !== activeHoverIdx && activeHoverAmt > 0.005) {
+        let diff = pg.i - activeHoverIdx;
+        if (diff > N / 2) diff -= N;
+        if (diff < -N / 2) diff += N;
+        const absD = Math.abs(diff);
+        if (absD <= 7) {
+          slotPart = (diff > 0 ? 1 : -1) * Math.pow(1 - absD / 8, 2) * activeHoverAmt * 0.46;
+        }
+      }
+
+      const trans = pg.wave * 0.48 + pg.kick * 1.0 + idle * (1 - pg.hover * 0.9);
+      const longi = pg.wave * 0.015 + pg.kick * 0.04 + slotPart;
+      const s = pg.scale * (1 + pg.wave * 0.03 + pg.hover * 0.03 + pg.kick * 0.015);
       tmpP.copy(pg.basePos)
         .addScaledVector(vUp, trans)
         .addScaledVector(vNormal, longi)
-        .addScaledVector(vToCam, pg.hover * 2.2);        // 悬停：朝镜头抽出一段
+        .addScaledVector(vToCam, pg.hover * 2.15);
 
-      /* 纸页绕自身法线微扭（像被气流带动的纸角），叠在默认动态上 */
-      const twist = Math.sin(tAcc * 1.25 - pg.i * 0.093) * 0.045 * idleAmp;
+      const twist = Math.sin(tAcc * 1.25 - pg.i * 0.093) * 0.035 * idleAmp * (1 - pg.hover);
       qTmp.copy(pg.quat).multiply(qTwist.setFromAxisAngle(AXIS_Z, twist));
 
-      /* 悬停时纸面转向镜头（像把一张纸从卷里抽出来看） */
-      if (pg.hover > 0.01) {
-        look.position.copy(tmpP);
-        look.lookAt(vCam);
-        qTmp.slerp(look.quaternion, pg.hover * 0.42);
-      }
       tmpM.compose(tmpP, qTmp, tmpS.set(s, s, 1));
       mesh.setMatrixAt(pg.i, tmpM);
       dirty = true;
     }
     if (dirty) mesh.instanceMatrix.needsUpdate = true;
 
-    /* 旧纸页飞回原位 */
     for (let k = returning.length - 1; k >= 0; k--) {
       const r = returning[k];
       r.t = Math.min(1, r.t + dt * 3.6);
@@ -1345,12 +1976,15 @@ function boot() {
     }
 
     if (outMesh && selected) {
+      const wasDone = outT >= 1;
       outT = Math.min(1, outT + dt * 2.2);
       const e = 1 - Math.pow(1 - outT, 3);
       vTarget.copy(extractPose());
-      outMesh.position.lerpVectors(outFrom, vTarget, e);
+      if (wasDone) outMesh.position.lerp(vTarget, Math.min(1, dt * 10));
+      else outMesh.position.lerpVectors(outFrom, vTarget, e);
       outMesh.quaternion.slerpQuaternions(selected.quat, camera.quaternion, e);
       outMesh.scale.setScalar(selected.scale * (1 + 0.55 * e));
+      updateExtractHint();
     }
 
     if (scene.userData.dust) {

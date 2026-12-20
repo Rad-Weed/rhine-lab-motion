@@ -24,22 +24,23 @@
 
 ```css
 :root {
-  --rl-paper:#e7e5e1; --rl-card:#f6f5f2; --rl-tab:#e2e0dc; --rl-faint:#c9c6c0;
-  --rl-mute:#8b8882; --rl-ink:#111214; --rl-ink-inv:#f2f0eb; --rl-plate:#101112;
-  --rl-orange:#ff7b00; --rl-orange-deep:#e35d00; --rl-lime:#b9e432;
-  --rl-font-sans:"Montserrat","MiSans","Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;
-  --rl-font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --rl-bed:#e2dfd6; --rl-sheet:#f6f4ee; --rl-tab:#ebe8df; --rl-faint:rgba(20,21,23,.18);
+  --rl-mute:#706d65; --rl-ink:#141517; --rl-ivory:#f4f1ea; --rl-plate:#0e1114;
+  --rl-orange:#e9521c; --rl-orange-deep:#c74112; --rl-crimson:#b0243b; --rl-amber:#d4a259;
+  --rl-font-disp:"Oswald","Bahnschrift","Helvetica Neue",Arial,sans-serif;
+  --rl-font-sans:"Source Han Sans SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --rl-font-mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
 }
 ```
 
-1. **橙是唯一主强调**（警告/当前/机械交互），lime 只做点缀（光标/在线确认）；暗色场景强调换琥珀 `#c5a16b`（底 `#11181b`）。色彩即状态，永不做装饰
-2. **一切皆档案**：编号、日志行、进度条、取景框四角、机密涂抹条、双语字幕、步骤指示器——内容装进档案框架再展示
-3. **动效是机械的**：入场 outCubic（stagger 100ms）、数字用里程计、线条按进度绘制、警告闪烁 4Hz、乱码 tick 32ms；至多过冲一次，禁止 bounce
-4. **文字入场 = 乱码解码**（字符集 `A-Z0-9#%&*+=/<>`）或打字机（块状 lime 光标）；中文不用乱码，逐字淡入上滑 0.25em
-5. **全大写英文标签带宽字距**（0.08–0.3em），章节代号负字距 -0.045em；等宽数字加 `font-variant-numeric:tabular-nums`
-6. **idle 永不静止但低频**（<0.2Hz、<5% 位移）：旋转环、扫描线、呼吸、套准点
-7. **深色板只允许 白字 + 橙/lime/琥珀 强调**，不做全屏反色
-8. 音效一律 **WebAudio 合成**（17 种配方见 rhinelab.js 的 RL_SFX），首次手势后才出声；禁止使用任何原片采样
+1. **莱茵谱系与方舟本体的区别**：方舟本体官网（`ak.hypergryph.com`）用暗场 + 电光青 `#18d1ff`；莱茵生命（`莱茵生命：访问` + `孤星`）是**实验暖白纸 `#f6f4ee` × 深碳终端 `#0e1114` × 航天安全橙 `#e9521c`**（暗态换校准琥珀 `#d4a259`），融汇 NASA 图形手册、迪特·拉姆斯与磁带盒未来主义（`＋ − ＝ ∞` 双转轴符号）。禁止滥用荧光绿与赛博霓虹。
+2. **Hypergryph 结构线框与一切皆档案**：1px 连续结构分割线 + 编号（`X-001` 公开 / `C-023` 高密）+ 总设十科（`CMPT CTRL / STRU / ECO / NRG / ORIG / SCIEN / DEF / ENG / BSN / HRI`）+ 取景框四角 + 机密涂抹条（墨底悬停显字）+ 真 45° 网点图版。
+3. **动效是机械的**：入场 outCubic（stagger 60–100ms）、数字用里程计（tabular-nums）、线条按进度绘制、警告闪烁 4Hz、乱码 2D hash2 tick 32ms；至多过冲一次，禁止 bounce。
+4. **文字入场 = 乱码解码**（字符集 `A-Z0-9#%&*+=/<>`，必须确保结束时稳定锁定原文）或打字机；中文不用乱码，逐字淡入上滑 0.25em。
+5. **字距光学曲线**：超大/标题 -0.02~-0.05em，正文 +0.015~0.02em，全大写微排版 0.16~0.26em；双语导航英文大字在上、中文微字在下。
+6. **idle 永不静止但低频**（<0.2Hz、<5% 位移）：旋转权限环、45° 网点背景、呼吸横波、套准点闪烁。
+7. **防碰撞与完备兜底**：印章贴纸不压死正文字值；浮层不挡标题；`?skip=1` 与 `prefers-reduced-motion` 立即呈现终态。
+8. 音效一律 **WebAudio 合成**（21 种配方：电子音 + 纸声），**默认静音**，显式开关或首次手势后才出声；禁止使用任何原片采样。
 
 ## 交付自检 / Checklist
 

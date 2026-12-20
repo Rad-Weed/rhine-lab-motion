@@ -4,51 +4,103 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RHINE LAB — ARCHIVE DOSSIER / 档案集成 第一卷</title>
-<meta name="description" content="莱茵生命风格印刷档案册：网格、字阶、网点图版、套印错位、印章与装订的完整编辑设计系统。非官方同人作品。">
+<meta name="description" content="莱茵生命风格印刷档案册 v0.18.1：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
 <style>
 __INLINE_CSS__
 </style>
 <style>
-/* ══ 页面专属版式：封面 / 索引 / 图版 / 海报 / 版权页 ══ */
-.cover{padding-top:34px}
-.cover .cropmarks{position:absolute;inset:0;pointer-events:none}
-.cover-body{display:grid;grid-template-columns:1fr 262px;gap:38px;margin-top:30px;align-items:start}
-@media (max-width:900px){.cover-body{grid-template-columns:1fr}}
-.cv-rule{height:1px;background:var(--ink);margin:20px 0 14px}
-.cv-lockup{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.cv-lockup span{font:600 10.5px/1 var(--f-mono);letter-spacing:.30em;text-transform:uppercase}
-.cv-cn{max-width:30em;margin-top:22px}
-.cv-right{position:relative;padding-top:4px}
-.cv-inf{width:100%;height:auto;display:block;margin-bottom:18px}
-.cv-inf circle{fill:none;stroke:var(--ink);stroke-width:2.4;opacity:.9}
-.cv-inf .ghost{stroke:var(--accent);stroke-width:1;opacity:.5}
-.meta-rows{border-top:1px solid var(--ink)}
-.meta-rows div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--hair-2)}
-.meta-rows dt{font:500 8.5px/1.6 var(--f-mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
-.meta-rows dd{font:600 9.5px/1.6 var(--f-mono);letter-spacing:.1em;text-align:right}
-.barcode{width:100%;height:auto;display:block;margin-top:14px;image-rendering:pixelated}
-.cv-sticker{right:-6px;bottom:96px;max-width:190px;line-height:1.7}
-.cv-tape{left:-26px;top:-12px}
-.cv-marks{display:flex;align-items:center;justify-content:space-between;margin-top:26px;gap:16px;flex-wrap:wrap}
-.cv-foot{display:flex;justify-content:space-between;gap:16px;margin-top:16px;flex-wrap:wrap}
+/* ══ 页面专属版式：封面 / 索引 / 正文 / 图版 / 海报 / 版权页 ══ */
+.cover{padding-top:28px;padding-bottom:46px}
+.cover-wm{
+  position:absolute;right:-18px;top:36px;pointer-events:none;user-select:none;
+  font:700 clamp(96px,15vw,196px)/.82 var(--f-disp);letter-spacing:-.05em;
+  color:rgba(20,21,23,.032);z-index:0;white-space:nowrap;
+}
+.cover-cross{
+  position:absolute;left:59.6%;top:34px;width:24px;height:24px;
+  transform:translateX(-50%);pointer-events:none;opacity:.32;
+}
+.cover-cross::before,.cover-cross::after{content:"";position:absolute;background:var(--ink)}
+.cover-cross::before{left:12px;top:0;width:1px;height:24px}
+.cover-cross::after{left:0;top:12px;width:24px;height:1px}
 
-/* 索引 */
-.ix{margin-top:6px}
-.ix-row{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--hair-2);text-decoration:none;color:inherit}
-.ix-row .code{font:700 10px/1 var(--f-mono);letter-spacing:.14em;color:var(--accent);width:26px;flex:none}
-.ix-row .nm{font:600 13px/1.4 var(--f-sans);letter-spacing:.03em}
-.ix-row .en{font:500 8.5px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
-.ix-row .lead{flex:1;border-bottom:1px dotted var(--hair);transform:translateY(-3px)}
-.ix-row .pg{font:600 10px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-2)}
+.cover-body{
+  display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
+  gap:64px;margin-top:20px;align-items:start;
+}
+@media (max-width:900px){
+  .cover-body{grid-template-columns:1fr;gap:32px}
+  .cover-wm,.cover-cross{display:none}
+}
+.cv-rule{height:1px;background:var(--ink);margin:18px 0 13px}
+.cv-lockup{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.cv-lockup span{font:600 10px/1 var(--f-mono);letter-spacing:.26em;text-transform:uppercase}
+.cv-synergy-mini{width:104px;height:18px;display:block;flex:none}
+.cv-cn{max-width:31em;margin-top:16px}
+.cv-right{position:relative;padding-top:4px;padding-bottom:74px}
+.cv-inf{width:100%;height:auto;display:block;margin-bottom:14px}
+.cv-inf circle{fill:none;stroke:var(--ink);stroke-width:2.3;opacity:.92}
+.cv-inf .ghost{stroke:var(--accent);stroke-width:1;opacity:.48}
+.meta-rows{border-top:1px solid var(--ink)}
+.meta-rows div{display:flex;justify-content:space-between;gap:10px;padding:6.5px 0;border-bottom:1px solid var(--hair-2)}
+.meta-rows dt{font:500 8.5px/1.6 var(--f-mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase}
+.meta-rows dd{font:600 9.5px/1.6 var(--f-mono);letter-spacing:.08em;text-align:right;color:var(--ink)}
+.barcode{width:100%;height:auto;display:block;margin-top:14px;image-rendering:pixelated}
+.cv-sticker{right:-6px;bottom:0;max-width:200px;line-height:1.65;transform:rotate(-4deg)}
+.cv-tape{left:18px;top:-13px;transform:rotate(-2.5deg)}
+.cv-marks{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:16px;flex-wrap:wrap}
+.cv-foot{display:flex;justify-content:space-between;gap:16px;margin-top:14px;flex-wrap:wrap}
+
+/* 索引（总设十科 + 摘要 + 描边大数） */
+.ix-group{margin-top:4px}
+.ix-group + .ix-group{margin-top:18px}
+.ix-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding-bottom:6px;border-bottom:1px solid var(--ink);
+  font:600 8.5px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);
+}
+.ix-head .ref{color:var(--accent);font-weight:700}
+.ix-head .ref.sec{color:var(--crimson)}
+.ix-row{
+  display:flex;align-items:baseline;gap:10px;padding:7.5px 0;
+  border-bottom:1px solid var(--hair-2);text-decoration:none;color:inherit;
+}
+.ix-row .fcode{font:600 8.5px/1 var(--f-mono);letter-spacing:.12em;color:var(--mute);width:66px;flex:none}
+.ix-row .code{font:700 9.5px/1 var(--f-mono);letter-spacing:.12em;color:var(--accent);width:82px;flex:none}
+.ix-row .nm{font:600 12.5px/1.4 var(--f-sans);letter-spacing:.03em;white-space:nowrap}
+.ix-row .en{font:500 8px/1 var(--f-mono);letter-spacing:.16em;color:var(--mute);text-transform:uppercase;white-space:nowrap}
+.ix-row .lead{flex:1;min-width:16px;border-bottom:1px dotted var(--hair);transform:translateY(-3px)}
+.ix-row .pg{font:600 9.5px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-2);flex:none}
 .ix-row:hover .nm{color:var(--accent)}
-.abstract{margin-top:26px;padding-top:14px;border-top:1px solid var(--ink)}
-.abstract .t-body{column-count:2;column-gap:26px}
-@media (max-width:760px){.abstract .t-body{column-count:1}}
-.big-no{position:relative;text-align:right}
-.big-no .t-outline{display:block;margin-top:-22px}
-.big-no .anno{position:absolute;right:0;top:46%;width:64%;height:1px;background:var(--hair)}
-.big-no .anno::before{content:"";position:absolute;left:0;top:-3px;width:7px;height:7px;border:1px solid var(--accent);border-radius:50%}
-.big-no .anno span{position:absolute;right:0;top:-18px;font:500 8px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute)}
+
+.abstract{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink)}
+.abstract-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.abstract-cols .t-body{text-indent:0;margin-top:0;word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:760px){
+  .abstract-cols{grid-template-columns:1fr;gap:12px}
+  .ix-row .en{display:none}
+}
+
+.big-no{text-align:right}
+.big-no .t-outline{display:block;margin-top:4px;line-height:.84}
+.anno-bar{
+  position:relative;margin-top:18px;padding-top:10px;
+  border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:flex-end;
+  font:500 8.5px/1.4 var(--f-mono);letter-spacing:.18em;color:var(--mute);text-transform:uppercase;
+}
+.anno-bar::before{
+  content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;
+  border:1.5px solid var(--accent);border-radius:50%;background:var(--sheet);
+}
+.xref-box{
+  margin-top:20px;border:1px solid var(--hair);background:var(--sheet-2);
+  padding:11px 13px;text-align:left;
+}
+.xref-box h5{font:700 8.5px/1 var(--f-mono);letter-spacing:.2em;color:var(--ink);margin-bottom:8px;text-transform:uppercase}
+.xref-row{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font:500 8.5px/1.5 var(--f-mono);letter-spacing:.08em;color:var(--ink-2)}
+.xref-row b{color:var(--accent)}
+.xref-row b.sec{color:var(--crimson)}
 
 /* 正文跨栏 */
 .body-cols{column-count:2;column-gap:30px}
@@ -63,36 +115,133 @@ __INLINE_CSS__
   padding:14px 0;margin:20px 0;font:600 15px/1.9 var(--f-sans);letter-spacing:.02em;
 }
 .pull em{font-style:normal;color:var(--accent)}
+.s02-signoff{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;margin-top:22px;padding-bottom:10px;
+}
 
-/* 图版集 */
+/* 图版集（对齐清晰无错位遮挡） */
 .plates{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 @media (max-width:760px){.plates{grid-template-columns:1fr}}
-.plates .plate{aspect-ratio:4/3}
-.plates .plate:nth-child(2){transform:translateY(18px)}
-.plates .plate:nth-child(3){transform:translateY(-10px)}
-.plates .plate:nth-child(4){transform:translateY(8px)}
-.plates .plate:hover{transform:translateY(-4px)}
 
-/* 海报版 */
-.poster .glyphs{display:flex;gap:.06em;flex-wrap:wrap;align-items:flex-end;margin:26px 0 10px}
-.poster .glyphs span{font:700 clamp(64px,13.5vw,190px)/.86 var(--f-disp);letter-spacing:-.03em;display:inline-block}
-.poster .glyphs span:nth-child(2){color:var(--accent)}
-.poster .cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px;border-top:1px solid rgba(246,243,235,.22);padding-top:16px}
-@media (max-width:820px){.poster .cap-grid{grid-template-columns:repeat(2,1fr)}}
-.poster .cap-grid div{font:500 8.5px/1.9 var(--f-mono);letter-spacing:.16em;color:rgba(246,243,235,.6);text-transform:uppercase}
-.poster .cap-grid b{display:block;color:var(--inv);letter-spacing:.24em;margin-bottom:4px}
-.poster .p-seal{position:absolute;right:48px;top:52px;transform:rotate(8deg)}
-.poster .p-seal .stamp{border-color:var(--accent);color:var(--accent);mix-blend-mode:screen;opacity:.9}
-.poster .sticker{background:#f7f4ec;right:64px;bottom:54px;transform:rotate(-6deg)}
+/* 海报版（Carbon Slate + 精密几何 SVG 标志） */
+.poster-emblem-wrap{margin:28px 0 12px;position:relative}
+.poster-emblem{width:100%;height:auto;display:block;max-width:960px}
+.poster .cap-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  margin-top:34px;border-top:1px solid rgba(244,241,234,.22);padding-top:16px;
+  padding-right:210px;
+}
+@media (max-width:920px){.poster .cap-grid{grid-template-columns:repeat(2,1fr);padding-right:0}}
+.poster .cap-grid div{font:500 8.5px/1.9 var(--f-mono);letter-spacing:.15em;color:rgba(244,241,234,.64);text-transform:uppercase}
+.poster .cap-grid b{display:block;color:var(--inv);letter-spacing:.22em;margin-bottom:4px}
+.poster .p-seal{position:absolute;right:56px;top:102px;transform:rotate(7deg);z-index:3}
+.poster .p-seal .stamp{border-color:var(--accent);color:var(--accent);mix-blend-mode:screen;opacity:.92}
+.poster .sticker{background:#f6f4ee;right:56px;bottom:50px;transform:rotate(-4.5deg)}
+@media (max-width:920px){
+  .poster .p-seal{position:static;margin-top:16px;display:inline-block}
+  .poster .sticker{position:static;margin-top:16px;display:inline-block}
+}
 
 /* 版权页 */
-.colo{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:8px}
+.colo{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
 @media (max-width:820px){.colo{grid-template-columns:repeat(2,1fr)}}
-.colo h4{font:600 8.5px/1 var(--f-mono);letter-spacing:.24em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.colo h4{font:600 8.5px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .colo p,.colo li{font:500 9.5px/1.95 var(--f-mono);letter-spacing:.04em;color:var(--ink-2);list-style:none}
 .colo a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
 .colo a:hover{color:var(--accent)}
-.disc{border-top:1px solid var(--ink);margin-top:22px;padding-top:12px;font:500 9px/1.9 var(--f-mono);letter-spacing:.06em;color:var(--mute)}
+.colo-reg{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.disc{border-top:1px solid var(--ink);margin-top:32px;padding-top:14px;font:500 9px/1.9 var(--f-mono);letter-spacing:.05em;color:var(--mute)}
+/* ══ 07 附录：官方母题对照（0.18.1 自 pattern-board.html 并入） ══ */
+.ap-kicker{display:block;font:500 8.5px/1 var(--f-mono);letter-spacing:.2em;color:var(--mute);margin-top:7px}
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;margin-top:20px}
+.ap-s{position:relative;height:104px;border:1px solid var(--hair);overflow:hidden;background:var(--sheet)}
+.ap-t{margin:0}
+.ap-t figcaption{margin-top:7px;display:flex;flex-direction:column;gap:3px}
+.ap-t figcaption b{font:600 11px/1.3 var(--f-sans);letter-spacing:.01em;color:var(--ink)}
+.ap-t figcaption b i{font:500 8px/1 var(--f-mono);letter-spacing:.1em;color:var(--accent);font-style:normal;margin-right:5px}
+.ap-t figcaption span{font:400 8px/1.5 var(--f-mono);letter-spacing:.04em;color:var(--mute)}
+.ap-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 4px}
+.ap-mx{border:1px solid var(--hair);padding:11px 13px 10px;background:var(--sheet-2)}
+.ap-mx.hot{border-color:var(--ink);background:var(--sheet)}
+.ap-mx b{display:block;font:700 12.5px/1.3 var(--f-sans);letter-spacing:.02em}
+.ap-mx .ap-src{display:block;font:500 7.5px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--mute);margin-top:3px;word-break:break-all}
+.ap-mx p{font:400 10px/1.8 var(--f-sans);color:var(--ink-2);margin-top:7px}
+.ap-mx code{font:500 8px/1 var(--f-mono);color:var(--accent);background:var(--accent-ink);padding:1px 3px;white-space:nowrap}
+.ap-mx .sw{display:inline-block;width:9px;height:9px;vertical-align:-1px;margin:0 2px;border:1px solid rgba(21,21,19,.18)}
+.ap-anno{font:400 8.5px/1.9 var(--f-mono);letter-spacing:.04em;color:var(--mute);margin-top:12px}
+.ap-anno a{color:var(--ink);border-bottom:1px solid var(--accent);text-decoration:none}
+
+.ap-dark{background:#16181a}
+.ap-paper{background:var(--sheet)}
+.ap-mono{position:absolute;font:500 6px/1 var(--f-mono);letter-spacing:.12em;color:rgba(244,241,234,.55)}
+/* 01 chrome */
+.ap-chrome .ap-r{position:absolute;left:0;right:0;height:1px;background:rgba(244,241,234,.22)}
+.ap-chrome .ap-r.t{top:13px}.ap-chrome .ap-r.b{bottom:13px}
+.ap-chrome b{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font:700 10px/1 var(--f-sans);letter-spacing:.42em;padding-left:.42em;color:#f4f1ea;white-space:nowrap}
+.ap-chrome .ap-bar{position:absolute;left:50%;top:58%;transform:translateX(-50%);width:56px;height:2px;background:rgba(244,241,234,.18)}
+.ap-chrome .ap-bar::after{content:"";position:absolute;left:0;top:0;height:100%;width:34%;background:var(--accent)}
+.ap-chrome .bl{left:9px;bottom:17px}.ap-chrome .br{right:9px;bottom:17px}
+/* 02 nav */
+.ap-nav{display:flex;align-items:center;gap:12px;padding:0 12px}
+.ap-nav b{display:block;font:700 7px/1 var(--f-disp);letter-spacing:.12em;color:var(--ink);padding-bottom:4px;border-bottom:2px solid transparent;white-space:nowrap}
+.ap-nav i{display:block;font:400 6px/1 var(--f-sans);color:var(--mute);margin-top:3px;font-style:normal}
+.ap-nav .on b{border-bottom-color:var(--accent)}
+.ap-nav .on i{color:var(--accent)}
+/* 03 type */
+.ap-type b{position:absolute;left:-4%;bottom:-12%;font:700 56px/.8 var(--f-disp);letter-spacing:-.06em;color:#f4f1ea;opacity:.94;white-space:nowrap}
+.ap-type em{position:absolute;left:-1%;bottom:-3%;font:700 56px/.8 var(--f-disp);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(233,82,28,.6);white-space:nowrap;font-style:normal}
+/* 04 block */
+.ap-block i{position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--accent)}
+.ap-block i::after{content:"BLOCK";position:absolute;left:7px;bottom:6px;font:500 5.5px/1 var(--f-mono);letter-spacing:.1em;color:#fff}
+.ap-block p{position:absolute;right:10px;bottom:13px;text-align:right;font:600 8px/1.5 var(--f-sans);color:#f4f1ea;letter-spacing:.04em}
+/* 05 card */
+.ap-card .bg{position:absolute;inset:-8px;background:radial-gradient(60% 70% at 30% 40%,rgba(200,150,120,.55),transparent 70%),radial-gradient(50% 60% at 75% 60%,rgba(90,130,160,.45),transparent 70%),#242628;filter:blur(9px) brightness(.68)}
+.ap-card .sheet{position:absolute;left:50%;top:50%;width:44%;height:58%;transform:translate(-50%,-50%);background:#f4f1e9;box-shadow:0 6px 14px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.55)}
+.ap-card .sheet::before{content:"";position:absolute;inset:4px;border:1px solid rgba(21,21,19,.16)}
+/* 06 rule */
+.ap-rule{padding:17px 13px}
+.ap-rule p{font:700 12px/1.2 var(--f-sans);letter-spacing:.02em;color:var(--ink)}
+.ap-rule i{display:block;width:118px;height:1px;background:var(--ink);margin-top:9px;position:relative}
+.ap-rule i::after{content:"";position:absolute;right:-5px;top:-2px;width:5px;height:5px;background:var(--accent)}
+.ap-rule span{display:block;margin-top:10px;height:20px;background:repeating-linear-gradient(180deg,rgba(21,21,19,.24) 0 1px,transparent 1px 6px);opacity:.7}
+/* 07 capsules */
+.ap-cap{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:11px 11px;align-content:start}
+.ap-cap div{border:1px solid var(--hair);height:21px;display:flex;align-items:center;gap:5px;padding:0 5px}
+.ap-cap s{text-decoration:none;font:500 6px/1 var(--f-mono);color:var(--mute)}
+.ap-cap b{font:500 7.5px/1 var(--f-sans);color:var(--ink);white-space:nowrap}
+.ap-cap div:first-child::after{content:"";width:4px;height:4px;background:var(--accent);margin-left:auto}
+/* 08 cta */
+.ap-cta{display:flex;align-items:center;justify-content:center;gap:9px}
+.ap-cta b{background:var(--accent);color:#fff;font:600 7.5px/1 var(--f-sans);letter-spacing:.1em;padding:9px 11px}
+.ap-cta i{font:500 7px/1 var(--f-sans);color:var(--ink);border:1px solid var(--hair);padding:8px 9px;font-style:normal}
+/* 09 rail */
+.ap-rail div{position:absolute;left:12px;right:12px;height:38px;background:#e9e5da;border:1px solid rgba(0,0,0,.22);box-shadow:0 4px 8px rgba(0,0,0,.35);padding:5px}
+.ap-rail div::before{content:"";position:absolute;left:6px;top:5px;width:26px;height:26px;background:linear-gradient(135deg,#b9b19f,#d6cfbf)}
+.ap-rail div::after{content:"";position:absolute;left:40px;top:10px;width:54px;height:2px;background:rgba(21,21,19,.55);box-shadow:0 6px 0 rgba(21,21,19,.25),0 12px 0 rgba(21,21,19,.25)}
+.ap-rail div:nth-child(1){top:8px;z-index:4}
+.ap-rail div:nth-child(2){top:30px;z-index:3;filter:brightness(.92)}
+.ap-rail div:nth-child(3){top:52px;z-index:2;filter:brightness(.84)}
+.ap-rail div:nth-child(4){top:74px;z-index:1;filter:brightness(.76)}
+/* 10 desk */
+.ap-desk{background:linear-gradient(160deg,#cdc7b8,#b8b2a2 60%,#aaa494);display:flex;align-items:center;justify-content:center}
+.ap-desk .sheet{position:relative;width:54%;height:66%;background:#f6f3eb;transform:perspective(600px) rotateX(5deg) rotate(-7deg);box-shadow:0 10px 16px rgba(0,0,0,.35)}
+.ap-desk .sheet::before{content:"RHINE LAB / PERSONNEL";position:absolute;left:8px;top:6px;font:500 5px/1 var(--f-mono);letter-spacing:.12em;color:rgba(21,21,19,.45);white-space:nowrap}
+.ap-desk .sheet::after{content:"已归档";position:absolute;right:5px;top:11px;border:1px solid var(--accent);color:var(--accent);font:600 5.5px/1 var(--f-sans);letter-spacing:.08em;padding:3px 4px;transform:rotate(-11deg)}
+.ap-desk .sheet span{position:absolute;left:8px;right:8px;bottom:9px;height:1px;background:rgba(21,21,19,.2);box-shadow:0 -6px 0 rgba(21,21,19,.14),0 -12px 0 rgba(21,21,19,.14)}
+/* 11 pager */
+.ap-pager{display:flex;align-items:flex-end;gap:5px;padding:0 12px 13px}
+.ap-pager b{position:relative;font:600 58px/.8 var(--f-disp);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+.ap-pager b::after{content:"SECTION";position:absolute;left:0;right:-4px;bottom:22%;height:15px;line-height:15px;padding-left:4px;background:var(--sheet);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font:500 5.5px/15px var(--f-mono);letter-spacing:.16em;color:var(--ink-2)}
+.ap-pager i{font:500 9px/1 var(--f-mono);color:var(--mute);padding-bottom:1px;font-style:normal}
+.ap-pager em{font:500 11px/1 var(--f-mono);color:var(--mute);padding-bottom:0;font-style:normal}
+/* 12 fbar */
+.ap-fbar{padding:12px;display:flex;flex-direction:column;justify-content:center}
+.ap-fbar div{display:flex;align-items:center;background:#fff;height:20px;padding:0 6px;border-bottom:1px solid rgba(0,0,0,.12);font:500 6.5px/1 var(--f-sans);color:#111}
+.ap-fbar div:last-child{border-bottom:none}
+.ap-fbar div::before{content:"";width:6px;height:6px;border:1px solid #111;margin-right:6px;flex:none}
+.ap-fbar s{text-decoration:none;margin-left:auto;font:500 5px/1 var(--f-mono);color:#6d6a62;letter-spacing:.08em}
+@media (max-width:900px){.ap-grid{grid-template-columns:repeat(2,1fr)}.ap-matrix{grid-template-columns:1fr}}
 </style>
 <script>
 /* 防白屏保险：主脚本若异常，8 秒后强制拆封并显示全部内容 */
@@ -108,35 +257,78 @@ setTimeout(function () {
 
 <div class="binding" aria-hidden="true"><i style="top:16%"></i><i style="top:36%"></i><i style="top:56%"></i><i style="top:76%"></i></div>
 
-<!-- ══ 拆封 ══ -->
+<!-- ══ 拆封覆盖层 ══ -->
 <div class="unseal" id="unseal" role="dialog" aria-label="拆封档案">
-  <div class="band"><span>RHINE LAB.LLC — ARCHIVE TRANSFER</span><span>SEALED · DO NOT BEND</span></div>
+  <div class="unseal-frame" aria-hidden="true">
+    <span class="ct tl"></span><span class="ct tr"></span>
+    <span class="ct bl"></span><span class="ct br"></span>
+  </div>
+  <div class="unseal-rail top" aria-hidden="true">
+    <span>RHINE LAB.LLC // TRIMOUNTS HQ</span>
+    <span class="hi">CAT. RL-X000 // ARCHIVE X-001 &amp; C-023</span>
+    <span class="or">CL. IV / REV. 07 · SEALED</span>
+  </div>
+
+  <div class="band" aria-hidden="true">
+    <span>RHINE LAB.LLC — ARCHIVE TRANSFER</span>
+    <span>DO NOT BEND · SEALED CL. IV</span>
+  </div>
+
+  <div class="kraft-tape kt-l" aria-hidden="true"></div>
+  <div class="kraft-tape kt-r" aria-hidden="true"></div>
+
   <div class="unseal-inner">
-    <button class="seal" id="seal" aria-label="拆封">
-      <span class="mark">∞</span>
-      <span class="un">UNSEAL</span>
-      <span class="sub">CL.IV / 第 7 次修订</span>
+    <button class="seal" id="seal" aria-label="拆封档案">
+      <span class="seal-top">RHINE LAB ARCHIVE</span>
+      <svg class="seal-svg" viewBox="0 0 88 40" aria-hidden="true">
+        <circle cx="29" cy="20" r="14" fill="none" stroke="#b0243b" stroke-width="3.2"/>
+        <circle cx="59" cy="20" r="14" fill="none" stroke="#b0243b" stroke-width="3.2"/>
+        <circle cx="29" cy="20" r="4.5" fill="none" stroke="#141517" stroke-width="1.2"/>
+        <circle cx="59" cy="20" r="4.5" fill="none" stroke="#141517" stroke-width="1.2"/>
+        <line x1="6" y1="20" x2="15" y2="20" stroke="#141517" stroke-width="1"/>
+        <line x1="73" y1="20" x2="82" y2="20" stroke="#141517" stroke-width="1"/>
+      </svg>
+      <span class="un">UNSEAL // 拆封档案</span>
+      <span class="sub">X-001 · C-023 // REV. 07</span>
     </button>
-    <p class="hint">点击印章拆封 · <b>ENTER</b> · 开封后自动登记</p>
+    <p class="hint">点击印章拆封 · <b>ENTER / SPACE</b> · GESTURE UNLOCKS 21 SYNTHESIZED AUDIO CHANNELS</p>
+  </div>
+
+  <div class="unseal-rail bot" aria-hidden="true">
+    <span>10 SECTIONS CHARTER · 42 FOLIOS</span>
+    <span>GESTURE UNLOCKS 21 SYNTHESIZED AUDIO CHANNELS</span>
+    <span>INTERNAL CIRCULATION ONLY</span>
   </div>
 </div>
 
+<!-- ══ 报头（1px 结构骨架 + 双语副标 + 外链 + 音频开关 + 00 // 08） ══ -->
 <header class="masthead">
   <div class="inner">
-    <div class="logo">RHINE LAB<span class="inf">∞</span></div>
-    <div class="mh-sub"><span data-scramble>SYNTHESIZE INFORMATION</span><br><span data-scramble>ANALYSIS OS</span></div>
+    <div class="logo">
+      <span>RHINE LAB</span>
+      <svg class="logo-inf" viewBox="0 0 38 20" aria-hidden="true">
+        <circle cx="12" cy="10" r="7.2" fill="none" stroke="#e9521c" stroke-width="2.1"/>
+        <circle cx="26" cy="10" r="7.2" fill="none" stroke="#e9521c" stroke-width="2.1"/>
+      </svg>
+    </div>
+    <div class="mh-sub"><span data-scramble data-seed="1">SYNTHESIZE INFORMATION</span><br><span data-scramble data-seed="2">ANALYSIS OS</span></div>
     <nav class="mh-nav" id="nav">
-      <a href="#s00" class="on"><i>00</i>封面</a>
-      <a href="#s01"><i>01</i>索引</a>
-      <a href="#s02"><i>02</i>正文</a>
-      <a href="#s03"><i>03</i>数据</a>
-      <a href="#s04"><i>04</i>图版</a>
-      <a href="#s05"><i>05</i>海报</a>
-      <a href="#s06"><i>06</i>版权</a>
-      <a href="motion-lab.html"><i>↗</i>动效手册</a>
-      <a href="scene3d.html"><i>↗</i>3D 档案库</a>
+      <a href="#s00" class="on"><span class="m-top"><i>00</i>COVER</span><span class="m-cn">封面</span></a>
+      <a href="#s01"><span class="m-top"><i>01</i>INDEX</span><span class="m-cn">十科索引</span></a>
+      <a href="#s02"><span class="m-top"><i>02</i>DOSSIER</span><span class="m-cn">研究正文</span></a>
+      <a href="#s03"><span class="m-top"><i>03</i>DATA</span><span class="m-cn">能效数据</span></a>
+      <a href="#s04"><span class="m-top"><i>04</i>PLATES</span><span class="m-cn">网点图版</span></a>
+      <a href="#s05"><span class="m-top"><i>05</i>POSTER</span><span class="m-cn">展陈海报</span></a>
+      <a href="#s06"><span class="m-top"><i>06</i>COLOPHON</span><span class="m-cn">版权说明</span></a>
+      <a href="#s07"><span class="m-top"><i>07</i>APPENDIX</span><span class="m-cn">母题附录</span></a>
+      <span class="mh-sep" aria-hidden="true"></span>
+      <a href="motion-lab.html" class="ext"><span class="m-top"><i>↗</i>MOTION</span><span class="m-cn">动效页</span></a>
+      <a href="scene3d.html" class="ext"><span class="m-top"><i>↗</i>3D</span><span class="m-cn">3D 档案册</span></a>
     </nav>
-    <div class="mh-meta">CAT. RL-X000<br>CL. IV / REV. 07</div>
+    <div class="mh-util">
+      <span class="mh-spread" id="mhSpread"><b>00</b><i>// 08</i></span>
+      <button type="button" class="sfx-pill" id="sfxBtn" aria-pressed="false" title="切换 WebAudio 合成音效">SFX: OFF</button>
+    </div>
   </div>
 </header>
 
@@ -145,23 +337,32 @@ setTimeout(function () {
   <!-- ══════════ 00 封面 ══════════ -->
   <section class="spread cover" id="s00">
     <div class="cropmarks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
+    <div class="cover-wm" aria-hidden="true">RL-X000</div>
+    <div class="cover-cross" aria-hidden="true"></div>
+
     <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap" class="t-micro">
-      <span>RHINE LAB.LLC / 档案集成 · 第一卷</span>
-      <span>INTERNAL CIRCULATION ONLY</span>
+      <span>RHINE LAB.LLC / TRIMOUNTS HQ · 档案集成 第一卷</span>
+      <span>ARCHIVE X-001 &amp; C-023 // INTERNAL CIRCULATION</span>
     </div>
 
     <div class="cover-body">
       <div class="cv-left">
-        <div class="t-micro" data-rev>VOL. 01 — ORIGINIUM ARTS &amp; LIFE SCIENCE</div>
+        <div class="t-micro" data-rev>VOL. 01 — ORIGINIUM ARTS &amp; LIFE SCIENCE // 10 SECTIONS</div>
         <h1 class="t-cover" data-rev style="--d:90ms">RHINE<br>LAB<span class="accent">.</span></h1>
         <div class="cv-rule" data-rev style="--d:170ms"></div>
         <div class="cv-lockup" data-rev style="--d:230ms">
-          <span data-scramble>SYNTHESIZE INFORMATION</span>
-          <span data-scramble>ANALYSIS OS</span>
-          <span class="accent">＋ − ＝ ∞</span>
+          <span data-scramble data-seed="3">SYNTHESIZE INFORMATION</span>
+          <span data-scramble data-seed="4">ANALYSIS OS</span>
+          <svg class="cv-synergy-mini" viewBox="0 0 110 20" aria-label="加知识减边界等于无限">
+            <path d="M9 4v12M3 10h12" stroke="#141517" stroke-width="2.1"/>
+            <line x1="27" y1="10" x2="39" y2="10" stroke="#e9521c" stroke-width="2.3"/>
+            <path d="M51 7.2h12M51 12.8h12" stroke="#141517" stroke-width="2.1"/>
+            <circle cx="83" cy="10" r="6.2" fill="none" stroke="#e9521c" stroke-width="2"/>
+            <circle cx="95" cy="10" r="6.2" fill="none" stroke="#e9521c" stroke-width="2"/>
+          </svg>
         </div>
         <p class="t-lead cv-cn" data-rev style="--d:300ms">
-          本卷收录第 7 次修订后的全部观测记录。档案经四名主任级研究员会签，
+          本卷收录特里蒙总部总设十科第 7 次修订后的全部观测记录。档案经四名主任级研究员会签，
           按 IV 级保密协议归档；复制、外借与引用均须登记。
         </p>
         <p class="t-body cv-cn" data-rev style="--d:360ms">
@@ -169,7 +370,7 @@ setTimeout(function () {
           任何未标注来源的数值一律视为无效观测。
         </p>
         <div class="cv-kw" data-rev style="--d:390ms">
-          <span>KEYWORDS</span><span>ORIGINIUM ARTS / SYNERGY / DOSSIER / CL.IV / REV.07</span>
+          <span>KEYWORDS</span><span>TRIMOUNTS / X-001 · C-023 / ORIGINIUM ARTS / CL.IV / REV.07</span>
         </div>
         <div class="cv-marks" data-rev style="--d:440ms">
           <div class="reg" aria-hidden="true"><i></i><b></b></div>
@@ -179,26 +380,29 @@ setTimeout(function () {
       </div>
 
       <aside class="cv-right">
-        <svg class="cv-inf" viewBox="0 0 220 120" aria-hidden="true">
-          <circle class="ghost" cx="82" cy="60" r="31"></circle>
-          <circle class="ghost" cx="138" cy="60" r="31"></circle>
-          <circle cx="82" cy="60" r="31" data-inf-1></circle>
-          <circle cx="138" cy="60" r="31" data-inf-2></circle>
+        <div class="tape cv-tape" aria-hidden="true"></div>
+        <svg class="cv-inf" viewBox="0 0 220 112" aria-hidden="true">
+          <line x1="12" y1="56" x2="208" y2="56" stroke="rgba(20,21,23,.14)" stroke-width="1"/>
+          <line x1="110" y1="10" x2="110" y2="102" stroke="rgba(20,21,23,.14)" stroke-width="1"/>
+          <circle class="ghost" cx="82" cy="56" r="31"></circle>
+          <circle class="ghost" cx="138" cy="56" r="31"></circle>
+          <circle cx="82" cy="56" r="31" data-inf-1></circle>
+          <circle cx="138" cy="56" r="31" data-inf-2></circle>
         </svg>
         <dl class="meta-rows">
           <div><dt>CAT. NO.</dt><dd>RL-X000</dd></div>
+          <div><dt>ARCHIVE</dt><dd>X-001 / C-023</dd></div>
           <div><dt>CLASS</dt><dd>IV / 限制</dd></div>
-          <div><dt>REVISION</dt><dd>07</dd></div>
-          <div><dt>PAGES</dt><dd>42</dd></div>
+          <div><dt>SECTIONS</dt><dd>10 (总设十科)</dd></div>
+          <div><dt>REVISION</dt><dd>07 · 42 PAGES</dd></div>
           <div><dt>ISSUED</dt><dd>2026.10.21</dd></div>
           <div><dt>SIGN.</dt><dd>4 / 4 会签</dd></div>
         </dl>
-        <canvas class="barcode" data-barcode="RL-X000-2026-IV" width="440" height="88"></canvas>
+        <canvas class="barcode" data-barcode="RL-X000-2026-IV" width="440" height="80"></canvas>
         <div class="t-micro" style="margin-top:6px;text-align:right">RL-X000-2026-IV</div>
         <div class="sticker cv-sticker">
-          <b>已归档 / FILED</b><br>2026.10.21 · 第 7 次修订<br>复制须登记
+          <b>已归档 / FILED</b><br>2026.10.21 · 第 7 次修订<br>复制须登记 · X-001
         </div>
-        <div class="tape cv-tape"></div>
       </aside>
     </div>
 
@@ -207,41 +411,59 @@ setTimeout(function () {
       <div class="t-micro">PRINTED BY RHINE LAB PRINT BUREAU</div>
       <div class="t-micro accent">DO NOT DUPLICATE</div>
     </div>
-    <div class="fold" style="left:63%"><em>FOLD</em></div>
+    <div class="fold" style="left:60.2%"><em>FOLD</em></div>
     <div class="folio">P.00 — COVER</div>
   </section>
 
-  <!-- ══════════ 01 索引 ══════════ -->
+  <!-- ══════════ 01 索引（总设十科） ══════════ -->
   <section class="spread" id="s01">
-    <div class="rh"><span class="no">01</span><span class="ti">INDEX / 目录</span><span class="en">DEPT. RECORDS · 5 CHANNELS</span></div>
+    <div class="rh"><span class="no">01</span><span class="ti">INDEX / 总设十科目录</span><span class="en">10 SECTIONS CHARTER · X-001 &amp; C-023</span></div>
     <div class="g">
       <div class="c1-7">
-        <div class="ix" data-rev>
-          <a class="ix-row" href="#s02"><span class="code">OA</span><span class="nm">源石技艺部 · 应用总纲</span><span class="en">ORIGINIUM ARTS</span><span class="lead"></span><span class="pg">04</span></a>
-          <a class="ix-row" href="#s03"><span class="code">BT</span><span class="nm">生命科学部 · 临床前记录</span><span class="en">BIOTECH</span><span class="lead"></span><span class="pg">09</span></a>
-          <a class="ix-row" href="#s04"><span class="code">DF</span><span class="nm">防御工程部 · 应力测试</span><span class="en">DEFENSE</span><span class="lead"></span><span class="pg">14</span></a>
-          <a class="ix-row" href="#s04"><span class="code">EN</span><span class="nm">能源转化部 · 供能效率</span><span class="en">ENERGY</span><span class="lead"></span><span class="pg">21</span></a>
-          <a class="ix-row" href="#s04"><span class="code">LG</span><span class="nm">后勤中枢 · 流转与巡检</span><span class="en">LOGISTICS</span><span class="lead"></span><span class="pg">28</span></a>
+        <div class="ix-group" data-rev>
+          <div class="ix-head"><span>GROUP I // RESEARCH &amp; CONTROL</span><span class="ref">ARCHIVE X-001 · BUSINESS USE</span></div>
+          <a class="ix-row" href="#s02"><span class="fcode">FILE RL-01</span><span class="code">CMPT CTRL</span><span class="nm">总辖构件科</span><span class="en">COMPONENTS CONTROL</span><span class="lead"></span><span class="pg">04</span></a>
+          <a class="ix-row" href="#s02"><span class="fcode">FILE RL-02</span><span class="code">STRU</span><span class="nm">结构科</span><span class="en">STRUCTURAL</span><span class="lead"></span><span class="pg">06</span></a>
+          <a class="ix-row" href="#s03"><span class="fcode">FILE RL-03</span><span class="code">ECO</span><span class="nm">生态科</span><span class="en">ECOLOGICAL</span><span class="lead"></span><span class="pg">09</span></a>
+          <a class="ix-row" href="#s03"><span class="fcode">FILE RL-04</span><span class="code">NRG</span><span class="nm">能源科</span><span class="en">ENERGY</span><span class="lead"></span><span class="pg">11</span></a>
+          <a class="ix-row" href="#s02"><span class="fcode">FILE RL-05</span><span class="code">ORIG</span><span class="nm">源石技艺应用科</span><span class="en">ORIGINIUM ART</span><span class="lead"></span><span class="pg">13</span></a>
         </div>
-        <div class="abstract" data-rev style="--d:120ms">
-          <div class="t-micro" style="margin-bottom:8px">ABSTRACT / 摘要</div>
-          <div class="t-body">
-            本卷以「可复核」为唯一编排原则。凡进入正文的数值，均须附观测条件、采样批次与偏差区间；凡未通过双盲复核的结论，一律降级为脚注并以<em class="accent" style="font-style:normal">橙色标记</em>。
-          </div>
-          <div class="t-body">
-            图像部分采用 45° 单色网点制版，网点直径随密度连续变化，不作锐化处理——保留观测时的噪声，是档案可信度的一部分。
+
+        <div class="ix-group" data-rev style="--d:80ms">
+          <div class="ix-head"><span>GROUP II // OPERATIONS &amp; SECURITY</span><span class="ref sec">ARCHIVE C-023 · HIGHLY CONFIDENTIAL</span></div>
+          <a class="ix-row" href="#s04"><span class="fcode">FILE RL-06</span><span class="code">SCIEN</span><span class="nm">科学考察科</span><span class="en">SCIENTIFIC INV.</span><span class="lead"></span><span class="pg">14</span></a>
+          <a class="ix-row" href="#s04"><span class="fcode">FILE RL-07</span><span class="code">DEF</span><span class="nm">防卫科</span><span class="en">DEFENSE</span><span class="lead"></span><span class="pg">16</span></a>
+          <a class="ix-row" href="#s04"><span class="fcode">FILE RL-08</span><span class="code">ENG</span><span class="nm">工程科</span><span class="en">ENGINEERING</span><span class="lead"></span><span class="pg">18</span></a>
+          <a class="ix-row" href="#s05"><span class="fcode">FILE RL-09</span><span class="code">BSN</span><span class="nm">商务科</span><span class="en">BUSINESS</span><span class="lead"></span><span class="pg">21</span></a>
+          <a class="ix-row" href="#s06"><span class="fcode">FILE RL-10</span><span class="code">HRI</span><span class="nm">人力资源考察科</span><span class="en">HUMAN RESOURCES INV.</span><span class="lead"></span><span class="pg">42</span></a>
+        </div>
+
+        <div class="abstract" data-rev style="--d:140ms">
+          <div class="t-micro" style="margin-bottom:10px">ABSTRACT / 编排原则摘要</div>
+          <div class="abstract-cols">
+            <p class="t-body">
+              本卷以「可复核」为唯一编排原则。凡进入正文的数值，均须附观测条件、采样批次与偏差区间；凡未通过双盲复核的结论，一律降级为脚注并以<em class="accent" style="font-style:normal">橙色标记</em>。
+            </p>
+            <p class="t-body">
+              图像部分采用真 45° 单色网点制版，网点直径随局部密度连续变化，不作锐化处理——保留观测时的<span style="white-space:nowrap">噪声</span>特征，是档案可信度的一部分。
+            </p>
           </div>
         </div>
       </div>
 
       <div class="c9-12 big-no" data-rev style="--d:200ms">
-        <div class="t-micro" style="text-align:right">TOTAL RECORDS</div>
-        <span class="t-outline" data-ode="42">42</span>
-        <div class="anno">含附表 18 / 图版 24</div>
-        <div class="sidenote" style="margin-top:26px">
-          <b>注 01</b>　编号连续，缺号即销毁。<br>
-          <b>注 02</b>　REV.05 曾撤回两项结论，见 P.11 修订栏。<br>
-          <b>注 03</b>　本卷不含附录 C（权限不足）。
+        <div class="t-micro" style="text-align:right">TOTAL SECTIONS / 总设十科</div>
+        <span class="t-outline" data-ode="10">10</span>
+        <div class="anno-bar"><span>含 42 页主卷 · 附表 18 · 图版 24</span></div>
+        <div class="xref-box">
+          <h5>ARCHIVE CROSS-REF / 馆藏交联</h5>
+          <div class="xref-row"><b>X-001</b><span>BUSINESS USE · TRIMOUNTS HQ</span></div>
+          <div class="xref-row"><b class="sec">C-023</b><span>HIGHLY CONFIDENTIAL · LAB-1 LOCK</span></div>
+        </div>
+        <div class="sidenote" style="margin-top:20px;text-align:left">
+          <b>注 01</b>　总设十科编号连续，缺号即销毁。<br>
+          <b>注 02</b>　REV.05 曾撤回 R5 样本结论，见 P.09。<br>
+          <b>注 03</b>　C-023 炎魔事件涉密锁卷暂不公开。
         </div>
       </div>
     </div>
@@ -250,10 +472,10 @@ setTimeout(function () {
 
   <!-- ══════════ 02 正文 ══════════ -->
   <section class="spread" id="s02">
-    <div class="rh"><span class="no">02</span><span class="ti">DOSSIER / 研究记录</span><span class="en">OA-0417 · REV.07</span></div>
+    <div class="rh"><span class="no">02</span><span class="ti">DOSSIER / 研究记录</span><span class="en">ORIG-0417 · X-001 / REV.07</span></div>
     <div class="g">
       <div class="c1-7">
-        <h2 class="t-h1" data-rev style="margin-bottom:14px">源石技艺应用总纲<br><span class="t-cap" style="display:block;margin-top:8px">GENERAL SPECIFICATION OF ORIGINIUM ARTS</span></h2>
+        <h2 class="t-h1" data-rev style="margin-bottom:14px">源石技艺应用总纲<br><span class="t-cap" style="display:block;margin-top:8px">GENERAL SPECIFICATION OF ORIGINIUM ARTS (ORIG)</span></h2>
         <div class="body-cols t-body">
           <p class="dropcap" data-rev style="--d:60ms">术式回路的稳定性并不取决于输出上限，而取决于回路在负载变化时的收敛速度。第七次修订将收敛窗口从 <span class="mono">1.8s</span> 收窄至 <span class="mono">1.2s</span>，代价是法阵边缘出现<span class="redact">低频共振</span>的阈值下降约 <span class="mono">6.4%</span><span class="q-note">[2]</span>。</p>
           <p data-rev style="--d:120ms">三次对照实验均在受控低温工况下进行。对照组采用旧版回路，实验组的差异仅限于导流层的<span class="redact">材料替换</span>；其余参数（供能、环境、操作者）保持一致。</p>
@@ -261,34 +483,36 @@ setTimeout(function () {
         </div>
         <div class="pull" data-rev style="--d:240ms">「先计量，再判断。<em>未标注来源的数值，一律无效。</em>」</div>
         <div class="footnote" data-rev style="--d:300ms">
-          <sup>[2]</sup> 边缘共振的观测方法见 P.06，采样率 48kHz。<br>
-          <sup>[3]</sup> 风险模型版本 R7-3；旧版已于 REV.05 撤回，撤回记录附于 P.11。
+          <sup>[2]</sup> 边缘共振的观测方法见 P.06（STRU 结构科协测），采样率 48kHz。<br>
+          <sup>[3]</sup> 风险模型版本 R7-3；旧版 R5 数据已于 REV.05 撤回，撤回记录附于 P.09。
         </div>
       </div>
 
       <div class="c8-12">
-        <figure class="plate" data-rev style="--d:120ms;aspect-ratio:5/4">
-          <canvas data-halftone="figure" data-cell="4.4"></canvas>
-          <span class="plate-tag">FIG.02</span>
-          <figcaption class="plate-cap">实验体观测影像 / SUBJECT 07 — 45° 单色网点，密度 38%</figcaption>
-        </figure>
-        <div class="figcap"><b>FIG.02</b><span>网点直径随局部密度连续变化；橙色点为制版套准标记的溢出，属工艺痕迹而非数据。</span></div>
-
-        <div data-rev style="position:relative;margin-top:26px;--d:240ms">
-          <div class="sidenote">
-            <b>边注</b>　观测者在记录第 12 分钟出现手部震颤，数据段已标注为<span class="strike">可用</span>待复核。
+        <figure class="plate" data-rev style="--d:120ms">
+          <div class="tape" style="right:-18px;top:-11px;transform:rotate(3.5deg)" aria-hidden="true"></div>
+          <div class="plate-stage tall">
+            <canvas data-halftone="figure" data-cell="4.4"></canvas>
+            <span class="plate-tag">FIG.02</span>
           </div>
-          <div class="stamp" style="position:absolute;right:0;bottom:-42px">已阅 / APPROVED</div>
-          <div class="tape" style="left:-14px;bottom:-30px;transform:rotate(2.5deg)"></div>
+          <figcaption class="plate-cap">BIOMETRIC CONTAINMENT SCAN / SUBJECT 07 — TRUE 45° HALFTONE</figcaption>
+        </figure>
+        <div class="figcap"><b>FIG.02</b><span>生物特征遥测与光学准星扫描；橙色点为制版套准标记的工艺溢出，不构成数据。</span></div>
+
+        <div class="s02-signoff" data-rev style="--d:240ms">
+          <div class="sidenote">
+            <b>边注</b>　观测者在记录第 12 分钟出现手部震颤，数据段已标注为 <span class="strike">可用</span> 待复核。
+          </div>
+          <div class="stamp" style="flex:none;margin-top:2px">已阅 / APPROVED</div>
         </div>
       </div>
     </div>
-    <div class="folio">P.04 — OA-0417</div>
+    <div class="folio">P.04 — ORIG-0417</div>
   </section>
 
   <!-- ══════════ 03 数据 ══════════ -->
   <section class="spread" id="s03">
-    <div class="rh"><span class="no">03</span><span class="ti">DATA PLATE / 数据</span><span class="en">TAB.03 · FIG.03</span></div>
+    <div class="rh"><span class="no">03</span><span class="ti">DATA PLATE / 数据</span><span class="en">NRG · TAB.03 &amp; FIG.03</span></div>
     <div class="g">
       <div class="c1-6" data-rev>
         <table class="tab">
@@ -297,7 +521,7 @@ setTimeout(function () {
           <tbody>
             <tr><td>R1</td><td>−12.0</td><td class="n">0.6410</td><td class="n">±2.4</td><td class="n">基线</td></tr>
             <tr><td>R3</td><td>−12.0</td><td class="n">0.6832</td><td class="n">±1.9</td><td class="n">通过</td></tr>
-            <tr><td>R5</td><td>−8.5</td><td class="n">0.7114</td><td class="n">±3.1</td><td class="n">撤回</td></tr>
+            <tr class="withdrawn"><td>R5</td><td>−8.5</td><td class="n">0.7114</td><td class="n">±3.1</td><td class="n">撤回</td></tr>
             <tr class="hot"><td>R7</td><td>−12.0</td><td class="n">0.7731</td><td class="n">±0.8</td><td class="n">待验证</td></tr>
             <tr><td>R7-b</td><td>−18.0</td><td class="n">0.7509</td><td class="n">±1.1</td><td class="n">观察中</td></tr>
           </tbody>
@@ -308,33 +532,72 @@ setTimeout(function () {
       <div class="c8-12" data-rev style="--d:120ms">
         <div class="t-micro">ANCHOR VALUE / 主读数</div>
         <div class="t-num"><span data-ode="0.7731" data-dec="4">0.7731</span><span class="mono" style="font-size:12px;letter-spacing:.1em;color:var(--mute)"> GW·h⁻¹</span></div>
-        <div class="t-cap" style="margin-top:2px">R7 / 偏差 ±0.8% · 待验证</div>
+        <div class="t-cap" style="margin-top:4px">R7 / 偏差 ±0.8% · 待验证</div>
       </div>
     </div>
 
-    <div class="g" data-rev style="margin-top:30px;--d:180ms">
+    <div class="g" data-rev style="margin-top:28px;--d:180ms">
       <div class="c1-12">
-        <svg class="chart" viewBox="0 0 1080 210" aria-label="能效迭代趋势">
-          <line class="axis" x1="0" y1="180" x2="1080" y2="180"></line>
-          <line class="axis" x1="0" y1="10" x2="0" y2="180"></line>
+        <svg class="chart" viewBox="0 0 1080 230" aria-label="能效迭代趋势图：R5 已撤回并做虚线旁路">
+          <!-- 坐标轴 -->
+          <line class="axis" x1="56" y1="186" x2="1052" y2="186"></line>
+          <line class="axis" x1="56" y1="20" x2="56" y2="186"></line>
+          <!-- Y 轴水平网格与刻度 (0.50 / 0.60 / 0.70 / 0.80) -->
           <g class="grid">
-            <line x1="0" y1="140" x2="1080" y2="140"></line>
-            <line x1="0" y1="100" x2="1080" y2="100"></line>
-            <line x1="0" y1="60" x2="1080" y2="60"></line>
-            <line x1="0" y1="20" x2="1080" y2="20"></line>
+            <line x1="56" y1="132" x2="1052" y2="132"></line>
+            <line x1="56" y1="78" x2="1052" y2="78"></line>
+            <line x1="56" y1="24" x2="1052" y2="24"></line>
           </g>
-          <polyline class="line" points="20,150 290,128 560,104 830,38 1060,58"></polyline>
-          <circle class="dot" cx="830" cy="38" r="4.5"></circle>
-          <line x1="830" y1="38" x2="830" y2="180" stroke="rgba(233,82,28,.5)" stroke-width="1" stroke-dasharray="3 4"></line>
-          <text x="842" y="30" class="note">R7 — 0.7731</text>
-          <text x="20" y="198">R1</text>
-          <text x="290" y="198">R3</text>
-          <text x="560" y="198">R5</text>
-          <text x="830" y="198">R7</text>
-          <text x="1032" y="198">R7-b</text>
-          <text x="0" y="8">GW·h⁻¹</text>
+          <line class="axis" x1="50" y1="186" x2="56" y2="186"></line>
+          <line class="axis" x1="50" y1="132" x2="56" y2="132"></line>
+          <line class="axis" x1="50" y1="78" x2="56" y2="78"></line>
+          <line class="axis" x1="50" y1="24" x2="56" y2="24"></line>
+          <text x="44" y="189" text-anchor="end">0.50</text>
+          <text x="44" y="135" text-anchor="end">0.60</text>
+          <text x="44" y="81" text-anchor="end">0.70</text>
+          <text x="44" y="27" text-anchor="end">0.80</text>
+          <text x="56" y="10">GW·h⁻¹</text>
+
+          <!-- 诚实拟合曲线：R1->R3 实线，R3->R7 虚线旁路（跳过已撤回 R5），R7->R7-b 实线 -->
+          <line class="line" x1="120" y1="109.9" x2="340" y2="87.1"></line>
+          <line class="line-bypass" x1="340" y1="87.1" x2="780" y2="38.5"></line>
+          <line class="line" x1="780" y1="38.5" x2="1000" y2="50.5"></line>
+
+          <!-- R7 垂直引导线 -->
+          <line x1="780" y1="38.5" x2="780" y2="186" stroke="rgba(233,82,28,.45)" stroke-width="1" stroke-dasharray="3 4"></line>
+
+          <!-- 有效数据点 R1 / R3 / R7 / R7-b -->
+          <circle class="pt" cx="120" cy="109.9" r="3.6"></circle>
+          <text x="120" y="98" text-anchor="middle">0.6410</text>
+
+          <circle class="pt" cx="340" cy="87.1" r="3.6"></circle>
+          <text x="340" y="75" text-anchor="middle">0.6832</text>
+
+          <!-- 已撤回样本 R5 空心标记（不连入实线） -->
+          <circle class="withdrawn-pt" cx="560" cy="71.8" r="4.5"></circle>
+          <line x1="560" y1="78" x2="560" y2="88" stroke="rgba(112,109,101,.5)" stroke-width="1"></line>
+          <text x="560" y="100" text-anchor="middle" class="w-note">R5 (WITHDRAWN) · 0.7114</text>
+
+          <circle cx="780" cy="38.5" r="8" fill="none" stroke="rgba(233,82,28,.35)" stroke-width="1"></circle>
+          <circle class="dot" cx="780" cy="38.5" r="4.4"></circle>
+          <text x="780" y="22" text-anchor="middle" class="note">R7 — 0.7731 GW·h⁻¹</text>
+
+          <circle class="pt" cx="1000" cy="50.5" r="3.6"></circle>
+          <text x="1000" y="38" text-anchor="middle">0.7509</text>
+
+          <!-- X 轴刻度与标签 -->
+          <line class="axis" x1="120" y1="186" x2="120" y2="192"></line>
+          <line class="axis" x1="340" y1="186" x2="340" y2="192"></line>
+          <line class="axis" x1="560" y1="186" x2="560" y2="192"></line>
+          <line class="axis" x1="780" y1="186" x2="780" y2="192"></line>
+          <line class="axis" x1="1000" y1="186" x2="1000" y2="192"></line>
+          <text x="120" y="207" text-anchor="middle">R1</text>
+          <text x="340" y="207" text-anchor="middle">R3</text>
+          <text x="560" y="207" text-anchor="middle">R5</text>
+          <text x="780" y="207" text-anchor="middle" class="note">R7</text>
+          <text x="1000" y="207" text-anchor="middle">R7-b</text>
         </svg>
-        <div class="figcap"><b>FIG.03</b><span>趋势按 R1 / R3 / R7 / R7-b 拟合，R5 已撤回故留空。</span></div>
+        <div class="figcap"><b>FIG.03</b><span>趋势仅按 R1 / R3 / R7 / R7-b 拟合；R5 已撤回并以空心圆及 R3→R7 虚线旁路明示。</span></div>
       </div>
     </div>
     <div class="folio">P.09 — TAB.03</div>
@@ -342,76 +605,143 @@ setTimeout(function () {
 
   <!-- ══════════ 04 图版集 ══════════ -->
   <section class="spread" id="s04">
-    <div class="rh"><span class="no">04</span><span class="ti">PLATES / 图版</span><span class="en">24 PLATES · 45° SCREEN</span></div>
+    <div class="rh"><span class="no">04</span><span class="ti">PLATES / 图版</span><span class="en">SCIEN · 24 PLATES · TRUE 45° SCREEN</span></div>
     <div class="g">
       <div class="c1-4">
-        <h2 class="t-h2" data-rev>图版按 45° 单色网点制版</h2>
+        <h2 class="t-h2" data-rev>图版按真 45° 单色网点制版</h2>
         <p class="t-body" data-rev style="--d:60ms;margin-top:10px">
-          网点直径 0.8–4.4px，随局部密度连续变化；不锐化、不插值。
-          橙色点仅用于制版套准，出现位置不构成数据。
+          网点沿 45° 旋转栅格分布，直径随局部密度连续变化；不锐化、不插值。
+          橙色点仅用于制版套准溢出，出现位置不构成数据。
         </p>
         <div class="sidenote" data-rev style="--d:120ms;margin-top:18px">
-          <b>PL.01</b> 观测阵列 / ORBIT<br>
-          <b>PL.02</b> 干涉条纹 / WAVE<br>
-          <b>PL.03</b> 噪声底 / NOISE<br>
-          <b>PL.04</b> 实验体 / SUBJECT
+          <b>PL.01</b> ORBITAL HORIZON / 孤星轨道视界<br>
+          <b>PL.02</b> ORIGINIUM LATTICE / 源石晶格干涉<br>
+          <b>PL.03</b> SPECTROGRAM / 校正光谱带<br>
+          <b>PL.04</b> BIOMETRIC SCAN / 生物特征遥测
         </div>
       </div>
       <div class="c6-12">
         <div class="plates">
-          <figure class="plate" data-rev style="--d:80ms"><canvas data-halftone="orbit" data-cell="4"></canvas><span class="plate-tag">PL.01</span><figcaption class="plate-cap">观测阵列 · ORBIT</figcaption></figure>
-          <figure class="plate" data-rev style="--d:160ms"><canvas data-halftone="wave" data-cell="4"></canvas><span class="plate-tag">PL.02</span><figcaption class="plate-cap">干涉条纹 · WAVE</figcaption></figure>
-          <figure class="plate" data-rev style="--d:240ms"><canvas data-halftone="noise" data-cell="3.6"></canvas><span class="plate-tag">PL.03</span><figcaption class="plate-cap">噪声底 · NOISE FLOOR</figcaption></figure>
-          <figure class="plate" data-rev style="--d:320ms"><canvas data-halftone="figure" data-cell="5"></canvas><span class="plate-tag">PL.04</span><figcaption class="plate-cap">实验体 · SUBJECT 07</figcaption></figure>
+          <figure class="plate" data-rev style="--d:80ms">
+            <div class="plate-stage"><canvas data-halftone="orbit" data-cell="4"></canvas><span class="plate-tag">PL.01</span></div>
+            <figcaption class="plate-cap">PL.01 ORBITAL HORIZON · 特里蒙高空轨道</figcaption>
+          </figure>
+          <figure class="plate" data-rev style="--d:160ms">
+            <div class="plate-stage"><canvas data-halftone="wave" data-cell="4"></canvas><span class="plate-tag">PL.02</span></div>
+            <figcaption class="plate-cap">PL.02 ORIGINIUM LATTICE · 源石晶格干涉</figcaption>
+          </figure>
+          <figure class="plate" data-rev style="--d:240ms">
+            <div class="plate-stage"><canvas data-halftone="spectrum" data-cell="3.8"></canvas><span class="plate-tag">PL.03</span></div>
+            <figcaption class="plate-cap">PL.03 SPECTROGRAM · 多通道光谱校正带</figcaption>
+          </figure>
+          <figure class="plate" data-rev style="--d:320ms">
+            <div class="plate-stage"><canvas data-halftone="figure" data-cell="4.4"></canvas><span class="plate-tag">PL.04</span></div>
+            <figcaption class="plate-cap">PL.04 BIOMETRIC SCAN · 生物特征遥测</figcaption>
+          </figure>
         </div>
       </div>
     </div>
     <div class="folio">P.14 — PLATES</div>
   </section>
 
-  <!-- ══════════ 05 海报 ══════════ -->
+  <!-- ══════════ 05 海报（精密几何 SVG ＋ − ＝ ∞） ══════════ -->
   <section class="spread poster" id="s05">
     <div class="cropmarks"><span class="tl"></span><span class="tr"></span><span class="bl"></span><span class="br"></span></div>
-    <div class="rh"><span class="no">05</span><span class="ti">EXHIBITION PLATE / 展陈</span><span class="en">SECTION 05 — SYNERGY · 1:16</span></div>
-    <div class="glyphs" data-rev>
-      <span>＋</span><span>−</span><span>＝</span><span>∞</span>
+    <div class="rh"><span class="no">05</span><span class="ti">EXHIBITION PLATE / 展陈</span><span class="en">BSN · SECTION 05 — SYNERGY · 1:16</span></div>
+
+    <div class="poster-emblem-wrap" data-rev>
+      <svg class="poster-emblem" viewBox="0 0 960 240" role="img" aria-label="加知识减边界等于无限：精密几何标识">
+        <!-- 工程制图背景辅助线与刻度 -->
+        <g stroke="rgba(244,241,234,0.13)" stroke-width="1" fill="none">
+          <line x1="0" y1="36" x2="960" y2="36"/>
+          <line x1="0" y1="120" x2="960" y2="120" stroke-dasharray="4 6"/>
+          <line x1="0" y1="204" x2="960" y2="204"/>
+          <line x1="108" y1="10" x2="108" y2="230"/>
+          <line x1="292" y1="10" x2="292" y2="230"/>
+          <line x1="478" y1="10" x2="478" y2="230"/>
+          <circle cx="718" cy="120" r="82" stroke-dasharray="3 5"/>
+          <circle cx="826" cy="120" r="82" stroke-dasharray="3 5"/>
+          <line x1="620" y1="62" x2="924" y2="62"/>
+          <line x1="620" y1="178" x2="924" y2="178"/>
+        </g>
+        <!-- 微标尺文字 -->
+        <g fill="rgba(244,241,234,0.36)" font-family="JetBrains Mono,Consolas,monospace" font-size="9" letter-spacing="2">
+          <text x="16" y="28">01 // ADD KNOWLEDGE</text>
+          <text x="218" y="28">02 // SUBTRACT BOUNDARIES</text>
+          <text x="412" y="28">03 // EQUAL</text>
+          <text x="646" y="28">04 // DUAL-REEL INFINITE SYNERGY</text>
+        </g>
+
+        <!-- 1. ＋ (Plus) -->
+        <g fill="#f4f1ea">
+          <rect x="96" y="58" width="24" height="124"/>
+          <rect x="46" y="108" width="124" height="24"/>
+        </g>
+
+        <!-- 2. − (Safety Orange Minus) -->
+        <g>
+          <rect x="234" y="108" width="116" height="24" fill="#e9521c"/>
+          <line x1="234" y1="92" x2="234" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
+          <line x1="350" y1="92" x2="350" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
+        </g>
+
+        <!-- 3. ＝ (Equals) -->
+        <g fill="#f4f1ea">
+          <rect x="422" y="88" width="112" height="22"/>
+          <rect x="422" y="130" width="112" height="22"/>
+        </g>
+
+        <!-- 4. ∞ (Dual-Spindle Magnetic Reel) -->
+        <g fill="none">
+          <circle cx="718" cy="120" r="54" stroke="#f4f1ea" stroke-width="21"/>
+          <circle cx="826" cy="120" r="54" stroke="#f4f1ea" stroke-width="21"/>
+          <!-- 内圈磁带轴心与精密辐条 -->
+          <circle cx="718" cy="120" r="20" stroke="#e9521c" stroke-width="1.6"/>
+          <circle cx="826" cy="120" r="20" stroke="#e9521c" stroke-width="1.6"/>
+          <circle cx="718" cy="120" r="5" fill="#f4f1ea"/>
+          <circle cx="826" cy="120" r="5" fill="#f4f1ea"/>
+          <line x1="718" y1="88" x2="718" y2="152" stroke="rgba(244,241,234,0.45)" stroke-width="1"/>
+          <line x1="826" y1="88" x2="826" y2="152" stroke="rgba(244,241,234,0.45)" stroke-width="1"/>
+        </g>
+      </svg>
     </div>
-    <div class="t-cap" style="color:rgba(246,243,235,.62);letter-spacing:.22em">加知识 · 减边界 · 等于无限</div>
+
+    <div class="t-cap" style="color:rgba(244,241,234,.66);letter-spacing:.22em">加知识 · 减边界 · 等于无限</div>
     <div class="cap-grid" data-rev style="--d:140ms">
       <div><b>01 / METHOD</b>先归档，再命名</div>
-      <div><b>02 / SCREEN</b>45° 单色网点</div>
+      <div><b>02 / SCREEN</b>真 45° 单色网点</div>
       <div><b>03 / INK</b>单黑 + 专橙</div>
       <div><b>04 / TONE</b>冷静 · 可复核</div>
     </div>
     <div class="p-seal"><span class="stamp">展陈 2026 / RHINE</span></div>
-    <div class="sticker">＋ − ＝ ∞<br><span class="accent">SYNERGY</span></div>
-    <div class="fold" style="left:50%;border-color:rgba(246,243,235,.22);color:rgba(246,243,235,.45)"><em>FOLD</em></div>
+    <div class="sticker">＋ − ＝ ∞<br><span class="accent">SYNERGY · 1:16</span></div>
+    <div class="fold" style="left:50%;border-color:rgba(244,241,234,.20);color:rgba(244,241,234,.4)"><em>FOLD</em></div>
     <div class="folio">P.21 — PLATE 05</div>
   </section>
 
   <!-- ══════════ 06 版权页 ══════════ -->
   <section class="spread" id="s06">
-    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">PRINT SPECIFICATION</span></div>
+    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.18.1</span></div>
     <div class="colo" data-rev>
       <div>
         <h4>出版 / ISSUE</h4>
-        <p>RHINE LAB.LLC<br>档案集成 第一卷<br>第 7 次修订<br>2026.10.21</p>
+        <p>RHINE LAB.LLC · v0.18.1<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
       </div>
       <div>
         <h4>印刷 / PRINT</h4>
-        <p>单色胶印 + 专橙<br>105g 米色胶版纸<br>45° 网点 · 175 lpi<br>套准误差 ≤0.1mm</p>
+        <p>单色胶印 + 专橙 + 朱红印记<br>105g 米色胶版纸<br>True 45° Halftone · 175 lpi<br>Zero External Dependencies</p>
       </div>
       <div>
         <h4>字体 / TYPE</h4>
-        <p>拉丁 Helvetica Neue<br>中文 思源黑体 / 苹方<br>数据 JetBrains Mono<br>字距随字号光学收紧</p>
+        <p>拉丁 Helvetica Neue<br>中文 思源黑体 / 苹方<br>数据 JetBrains Mono<br>光学字距曲线 · Tabular</p>
       </div>
       <div>
         <h4>声音 / AUDIO</h4>
-        <p>全部由 WebAudio<br>振荡器与噪声实时合成<br>翻页 / 盖章 / 划擦 / 撕封<br>无任何原片采样</p>
+        <p>21 WebAudio 合成通道<br>振荡器与噪声实时合成<br>手势解锁 · 默认静音<br>无任何原片采样</p>
       </div>
     </div>
 
-    <div class="colo" data-rev style="margin-top:24px;--d:120ms">
+    <div class="colo" data-rev style="margin-top:26px;--d:120ms">
       <div style="grid-column:1/3">
         <h4>参考出处 / SOURCES</h4>
         <ul>
@@ -423,29 +753,107 @@ setTimeout(function () {
       </div>
       <div style="grid-column:3/5">
         <h4>登记 / REGISTRY</h4>
-        <p>CAT. RL-X000<br>CL. IV — 限制<br>REV. 07 / 42 页<br>复制须登记 · 外借须会签</p>
-        <div class="stamp ink" style="margin-top:12px">REV.07 / 已校</div>
+        <div class="colo-reg">
+          <p>CAT. RL-X000 · CL. IV<br>10 Sections (总设十科)<br>REV. 07 / 42 页<br>复制须登记 · 外借须会签</p>
+          <div class="stamp ink" style="margin:6px 10px 6px 0">REV.07 / 已校</div>
+        </div>
       </div>
     </div>
 
     <div class="disc" data-rev style="--d:180ms">
-      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示，与官方无隶属关系；
-      页面中的机构、编号、数值与结论均为虚构。音效为 WebAudio 合成，未使用任何原片采样；
+      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.18.1 · 单文件自包含），与官方无隶属关系；
+      页面中的实验编号、观测数值与结论均为虚构。21 路音效由 WebAudio 实时合成，未使用任何原片采样；
       字体优先使用系统字体，未分发任何商业字体文件。
     </div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:16px;flex-wrap:wrap">
-      <div class="t-micro">RHINE LAB ARCHIVE · FAN STYLE KIT · NOT AFFILIATED WITH HYPERGRYPH</div>
-      <canvas data-barcode="RL-X000-REV07" width="300" height="60" style="width:150px;height:auto"></canvas>
+      <div class="t-micro">RHINE LAB ARCHIVE · v0.18.1 · SINGLE-FILE SELF-CONTAINED</div>
+      <canvas data-barcode="RL-X000-REV07" width="300" height="56" style="width:150px;height:auto"></canvas>
     </div>
     <div class="folio">P.42 — COLOPHON</div>
   </section>
 
+  <!-- ══════════ 07 附录：官方母题对照（0.18.1 自 pattern-board.html 并入） ══════════ -->
+  <section class="spread" id="s07">
+    <div class="rh"><span class="no">07</span><span class="ti">APPENDIX / 官方母题对照 12 项</span><span class="en">HYPERGRYPH LIVE CSS · 2026-10 · 3 SYSTEMS × 12 MOTIFS</span></div>
+
+    <div class="g" data-rev>
+      <div class="c1-7">
+        <h2 class="t-h1">校准用母题表<span class="ap-kicker" data-scramble data-seed="31">PATTERN BOARD / LINEAGE MATRIX + 12 PLATES</span></h2>
+        <p class="t-body">这页是给「像不像官方」打分的尺子：12 个母题各一版小样，来源是 2026-10 对 ak.hypergryph.com、泰拉记事社与鹰角官网线上 CSS 的实测（色值、字阶、时值见官方母题对照文档）。原独立页 pattern-board.html 在此收编为附录，旧链接自动跳转到这里。</p>
+      </div>
+      <div class="c9-12" data-rev style="--d:90ms">
+        <div class="t-micro" style="text-align:right">MOTIFS / 母题</div>
+        <span class="t-outline" data-ode="12">12</span>
+        <div class="anno-bar"><span>3 系谱系 · 12 母题 · 1 页附录</span></div>
+      </div>
+    </div>
+
+    <div class="ap-matrix" data-rev style="--d:120ms">
+      <div class="ap-mx"><b>明日方舟官网</b><span class="ap-src">ak.hypergryph.com</span><p>黑场 <i class="sw" style="background:#0d0d0f"></i> + 唯一高亮青 <code>#18D1FF</code>；巨型裁切字、对角菱形线框、右功能轨、<code>00 // 05</code> 页码。</p></div>
+      <div class="ap-mx"><b>泰拉记事社</b><span class="ap-src">comic.hypergryph.com/terra-historicus</span><p>冷纸 <i class="sw" style="background:#f7f7f7"></i> + 朱红 <code>#B0243B</code>；桌面透视纸、旋转印章、章节胶囊、唯一实心 CTA。</p></div>
+      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.18.1</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
+    </div>
+
+    <div class="ap-grid">
+    <figure class="ap-t" data-rev style="--d:0ms">
+      <div class="ap-s ap-dark ap-chrome"><i class="ap-r t"></i><i class="ap-r b"></i><b>RHINE LAB</b><i class="ap-bar"></i><span class="ap-mono bl">© HYPERGRYPH</span><span class="ap-mono br">&gt;&gt; LOADING 38%</span></div>
+      <figcaption><b><i>01</i>装载屏 chrome</b><span>Loading Chrome · ak.hypergryph.com 首屏</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:28ms">
+      <div class="ap-s ap-paper ap-nav"><div class="on"><b>INFORMATION</b><i>情报</i></div><div><b>OPERATOR</b><i>干员</i></div><div><b>WORLD</b><i>设定</i></div></div>
+      <figcaption><b><i>02</i>双语导航</b><span>英文 11px/字距 2px + 中文 9px 副标；active 加 2px 线</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:56ms">
+      <div class="ap-s ap-dark ap-type"><b>RHINE</b><em>RHINE</em></div>
+      <figcaption><b><i>03</i>巨型字裁切</b><span>200px+ 出血字 + 1.4px 描边错位套印</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:84ms">
+      <div class="ap-s ap-dark ap-block"><i></i><p>真理之影<br>映于特里蒙上空</p></div>
+      <figcaption><b><i>04</i>纯色几何块压影像</b><span>硬边单色块 15–36%，一页只允许一次</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:112ms">
+      <div class="ap-s ap-card"><div class="bg"></div><div class="sheet"></div></div>
+      <figcaption><b><i>05</i>模糊背景 + 前景纸卡</b><span>blur(26px) brightness(.62) + 纸卡角标</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:140ms">
+      <div class="ap-s ap-paper ap-rule"><p>罗德岛源石记事</p><i></i><span></span></div>
+      <figcaption><b><i>06</i>固定长度分隔线</b><span>320px 实线不随标题变长，末端 6px 方块</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:168ms">
+      <div class="ap-s ap-paper ap-cap"><div><s>01</s><b>实验疗法</b></div><div><s>02</s><b>如愿以偿</b></div><div><s>03</s><b>如你，如我</b></div><div><s>04</s><b>祸不单行</b></div></div>
+      <figcaption><b><i>07</i>章节胶囊网格</b><span>1px 描边 · 2 列等宽 · 编号左置 · 未读方块</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:196ms">
+      <div class="ap-s ap-paper ap-cta"><b>开始阅读</b><i>加入收藏</i></div>
+      <figcaption><b><i>08</i>唯一实心 CTA</b><span>整页只一个实心主按钮，其余 ghost</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:224ms">
+      <div class="ap-s ap-dark ap-rail"><div></div><div></div><div></div><div></div></div>
+      <figcaption><b><i>09</i>索引卡竖排露边</b><span>每张仅露 48px 窄条，悬停左滑 16px</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:252ms">
+      <div class="ap-s ap-desk"><div class="sheet"><span></span></div></div>
+      <figcaption><b><i>10</i>桌面透视纸</b><span>perspective(1200px) rotateX(7deg) rotate(−7deg)</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:280ms">
+      <div class="ap-s ap-paper ap-pager"><b>03</b><i>//</i><em>12</em></div>
+      <figcaption><b><i>11</i>裁切叠加页码指示</b><span>巨型两位数被 // 12 SECTION 徽标条压住裁切</span></figcaption>
+    </figure>
+    <figure class="ap-t" data-rev style="--d:308ms">
+      <div class="ap-s ap-dark ap-fbar"><div>PC 下载<s>WIN</s></div><div>App Store<s>IOS</s></div><div>官方社区<s>SKL</s></div></div>
+      <figcaption><b><i>12</i>白色功能条</b><span>34px 行高 · 无圆角 · 1px 灰色行线 · 图标左置</span></figcaption>
+    </figure>
+    </div>
+
+    <div class="ap-anno">SOURCE — references/official-pages.md（复测脚本与全部实测值） · 旧独立页 pattern-board.html 现为跳转（→ #s07）· 对应实机：assets/previews/06-pattern-board.png</div>
+    <div class="folio">P.43 — APPENDIX / PATTERN BOARD</div>
+  </section>
 </main>
 
 <div class="hud">
   <span>X <b id="hx">0000</b> · Y <b id="hy">0000</b></span>
   <span>·</span>
-  <span id="hsec">SEC.00</span>
+  <span id="hsec">00 // 08</span>
   <button id="gridbtn" title="网格/基线 (G)">GRID</button>
 </div>
 <div class="grid-overlay" id="gridov"><div class="base"></div><div class="cols" id="gridcols"></div></div>

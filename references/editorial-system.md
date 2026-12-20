@@ -102,23 +102,22 @@
 
 ---
 
-## 5. 网点制版（图像的唯一合法形态）
+## 5. 网点制版（真 45° 旋转网格，图像的唯一合法形态）
 
 ```
-格距 cell        3.6 – 5px
-点径 radius      min(cell*0.63, sqrt(density) * cell*0.63)
-抖动             ±0.16 cell（避免摩尔纹）
-密度采样 figure  人体剪影 alpha × 0.72（不要 0.9，会糊成黑块）
-             orbit  |sin(r*26)| × 径向衰减
-             wave   |sin(v*7.2 + sin(u*3.4)*1.35)| × 边缘窗
-             noise  伪随机 × 垂直渐变衰减
-套准橙点         阈值 0.994，半径 × 0.34（1–2% 面积，像工艺溢出）
-纸底             #efece2    墨 #151513    橙 #e9521c
+45° 旋转采样      u' = (x + y) / √2,  v' = (y - x) / √2（严禁 0° 正交点阵）
+格距 cell        4.4 – 5.2px（45° 旋转后对角间距更均匀）
+点径 radius      min(cell*0.48, sqrt(density) * cell*0.48)
+确定性抖动       hash2 ±0.08 cell（消除莫尔纹）
+题材白名单       biometric 生物特征靶标扫描（替代简笔画小人）/
+                 orbit 孤星双曲线轨道 / lattice 源石晶格干涉 / spectrum 光谱波形遥测
+套准橙点         稀有阈值 0.992，半径 × 0.36（1–2% 面积，或靶心十字刻度）
+纸底             #ebe8df    墨 #141517    橙 #e9521c
 显影             按行揭示，780ms，outCubic
 ```
 
-- 图像**必须**带 `PL.01 / FIG.02` 编号与双行图注。
-- 禁止：彩色照片、锐化、滤镜、圆角遮罩、发光。
+- 图像**必须**带 `PL.01 / FIG.02` 编号与双行图注，或官方光学取景框四角刻度（`45° SCREEN // PHOTO CLASSIFIED`）。
+- 禁止：正交 0° 网格点阵、抽象圆头雪人剪影、彩色照片、锐化、圆角遮罩、霓虹发光。
 - 网点密度不要拉满：留 15–25% 纸白，才有印刷味。
 
 ---
@@ -192,12 +191,12 @@
 ## 12. 复用
 
 ```text
-assets/dossier/dossier.css   版式基座（token / 网格 / 字阶 / 印刷件 / 版式模板）
-assets/dossier/dossier.js    音频总线(21 音) / 网点制版 / 条码 / 拆封 / 入场 / 精确滚动 / 网格叠加
-assets/dossier/index.src.html  七版面模板（含 __INLINE_CSS__ / __INLINE_JS__ 占位）
-assets/starter/index.html    组装后的自包含成品
+assets/dossier/dossier.css     版式基座（v0.18.0 token / 12 栏网格 / 字阶 / 印刷件 / 无重叠定位）
+assets/dossier/dossier.js      音频总线(21 音) / 真 45° 网点制版 / 条码 / 拆封 / 入场 / 精确滚动 / 网格叠加
+assets/dossier/index.src.html  七版面模板（<style>__INLINE_CSS__</style> 与 <script>__INLINE_JS__</script>，组装时直接替换裸占位符）
+assets/starter/index.html      组装后的零外链自包含成品
 ```
 
 关键类：`.spread` `.rh` `.g` `.c1-7` `.c1-12` `.t-cover` `.t-num` `.t-outline` `.plate` `.sticker` `.tape` `.stamp` `.redact` `.sidenote` `.footnote` `.figcap` `.tab` `.chart` `.cropmarks` `.reg` `.colorbar` `.fold` `.binding`。
 
-JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{animate})`、`barcode(canvas)`、`unseal()`、`scrollToEl(el,done)`。
+JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{animate})`、`barcode(canvas)`、`unseal()`、`scrollToEl(el,done)`（`rhinelab.js` 中对应 `rlSfx`、`rlScramble`、`rlOdometer`、`rlHalftone`）。
