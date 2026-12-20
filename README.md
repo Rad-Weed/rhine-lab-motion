@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.18.1`)
+# Rhine Lab Motion (`v0.19.0`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.18.1-orange)]() [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.0-orange)]() [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.19.0 · 2026-12-21** — **负面约束 + 可执行验收**：新增 `references/anti-patterns.md`（10 条"看到就改"）、SKILL 负面硬规则 4 条 + 工作流第 6 步"先写断言再全局修"、测试扩到两套 56 项（风格静态扫描 / 动效探针 / 视口适配）；本仓库自清：去 emoji 图标（SFX/AUDIO/GLITCH/CLOSE×）、粗装饰条降为 1px；档案册整册 `zoom` 等比适配屏幕；门户与 3D HUD 补文字入场。
 > **v0.18.1 · 2026-12-21** — 三页归位：**视效页 / 动效页 / 3D 档案册**。`pattern-board.html` 并入视效页 **§07 附录**（旧链接自动跳转），门户只保留三张一级卡；移除 0.18.0 表中 `01b`/`04` 两个独立面板计数。
 
 ---
@@ -27,7 +28,7 @@
 
 ---
 
-## 实机预览 Showcase (`v0.18.1 · 1440×900`)
+## 实机预览 Showcase (`v0.19.0 · 1440×900`)
 
 ### 门户总览 Portal (`index.html`)
 
@@ -78,6 +79,28 @@
 
 ---
 
+
+---
+
+## 来自使用者的踩坑笔记 / Field notes from a user
+
+> 一位使用者（项目作者）在别的项目里用本 skill 时记下的失败模式，**会因人、提示词、AI 模型不同而异**，仅供对照，不代表对任何模型的评价。
+> 完整的「反模式 → 为什么错 → 替代 → 怎么检测」见 [`references/anti-patterns.md`](references/anti-patterns.md)。
+
+| 常见翻车 | 规则 / 断言 |
+|---|---|
+| 同类按钮/输入/浮层圆角、字号、内边距各写各的 | 控件族 token（`design-tokens.md` §7）；同族只变填充方式 |
+| 在按钮/卡片左侧或顶部贴 3px+ 彩色"选中/装饰条" | 禁止；选中只用底色 + 1px 描边 + 编号/压印（静态扫描 `tests/style-properties.test.js` D1b） |
+| 同组控件里"选中"那枚被放大一号 | 状态不改几何；同排高度差 ≤1px |
+| 滥用大圆角胶囊 / 大椭圆按钮 | 圆角 ≤2px；仅"已选筛选 chip"例外且同屏 ≤1 排（D1c） |
+| 胶囊/标签文字左右或上下不居中，带 × 更明显 | flex 居中 + `line-height:1` + 等 padding；文本中心误差 ≤1px |
+| 同屏堆 5 层筛选控件 | 常驻筛选组 ≤2，其余进抽屉；已选收敛成一行摘要 |
+| 固定浮层互相叠压、挡住主操作 | 安全区 ≥16px、间距 ≥12px、层级表 |
+| 用 ✅ 🤖 ⚡ ♪ 当图标/标识 | 禁止 emoji；用内联 SVG 或排印符号 `＋ − ＝ ∞ ▲ ◆ ×`（D1a） |
+| 演示页只有静态版式，没有文字入场 | 每个演示页至少 1 种文字入场 + reduced-motion 直落（D3 动效探针） |
+| 只修被截图指出的那一个按钮 | **一类问题 → 一条全局断言 → 全局修 → 跑测试**（`tests/` 守住） |
+| 固定 1180 版心在小屏上太大 | 档案册整册 `zoom` 按宽/高双约束等比缩放（0.62–1.0，D2） |
+
 ## 安装与使用 Quick Start
 
 ### 方式一：本地直接试用演示面板
@@ -109,7 +132,8 @@ rhine-lab-motion/
 ├── LICENSE                      # MIT License
 ├── THIRD_PARTY_NOTICES.md       # 开源致谢与版权 boundary 说明
 ├── tests/
-│   └── ui-properties.test.js   # 属性测试（警告板折叠 / 过界滚动 / 风格断言可扩）
+│   ├── ui-properties.test.js   # 属性测试 46 项：警告板折叠 / 过界滚动 / s07 归位
+│   └── style-properties.test.js# 0.19.0 风格断言 10 项：emoji/色条/圆角 + 视口适配 + 动效探针
 ├── integrations/
 │   ├── README.md                # Claude / Codex / Cursor / WorkBuddy 适配清单
 │   └── SKILL-PROMPT.txt         # 无 Skill 机制环境的单文件提示词
@@ -117,6 +141,7 @@ rhine-lab-motion/
 │   ├── editorial-system.md      # 12 栏网格、光学字阶、真 45° 网点与 13 种印刷件（必读核心）
 │   ├── design-tokens.md         # v0.18.0 双模式色板、字距与缓动函数库
 │   ├── official-pages.md        # ak 官网 + 泰拉记事社 + 官方 B 站 PV 实测对照与复测脚本
+│   ├── anti-patterns.md         # 0.19.0 负面清单：10 条反模式 + 替代做法 + 检测断言
 │   ├── motion-patterns.md       # rlScramble / 节拍对齐 / WebAudio 纸质与电子音效参数
 │   ├── advanced-3d-audio.md     # Three.js ∞ 双纽线建模与自适应降档策略
 │   ├── style-deep-dive.md       # NASA × Braun × 磁带未来主义美学梳理

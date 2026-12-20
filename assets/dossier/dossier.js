@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.18.1 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.19.0 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -761,7 +761,7 @@ function initNav() {
     const probe = window.scrollY + window.innerHeight * 0.34;
     let active = secs[0];
     for (const s of secs) {
-      if (s.offsetTop <= probe) active = s;
+      if (s.getBoundingClientRect().top + window.scrollY <= probe) active = s;
     }
     setActive(active);
   };
@@ -867,6 +867,19 @@ function settleAllImmediate() {
   requestAnimationFrame(drawPlates);
 }
 
+/* ── 视口适配：整册等比缩放（宽/高双约束，0.62–1.0；保持版面比例、自适应屏幕） ── */
+function initFit() {
+  const doc = document.getElementById("doc");
+  if (!doc || !("zoom" in doc.style)) return;
+  const apply = () => {
+    const w = window.innerWidth, h = window.innerHeight;
+    const z = Math.max(0.62, Math.min(1, (w - 40) / 1240, (h - 96) / 760));
+    doc.style.zoom = z.toFixed(4);
+  };
+  apply();
+  window.addEventListener("resize", apply);
+}
+
 /* ── 启动 ─────────────────────────────────────────────────────── */
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-scramble]").forEach((el) => {
@@ -885,6 +898,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initGrid();
     initHud();
     initPaperSound();
+    initFit();
     if (location.hash) {
       requestAnimationFrame(() => {
         const t = document.querySelector(location.hash);
@@ -900,6 +914,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initGrid();
   initHud();
   initPaperSound();
+  initFit();
 
   const seal = document.getElementById("seal");
   const ov = document.getElementById("unseal");

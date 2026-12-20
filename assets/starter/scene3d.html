@@ -270,7 +270,7 @@ body{
     <span class="tag">RL-00 // ∞</span>
   </div>
   <div class="sub">
-    <strong>ARCHIVE ROLL // 420 SHEETS · 10 SECTIONS</strong><br>
+    <strong id="hudTitle" data-s3d-decode>ARCHIVE ROLL // 420 SHEETS · 10 SECTIONS</strong><br>
     总设十科连续档案卷 · DUAL-SPOOL LEMNISCATE
   </div>
 </header>
@@ -286,7 +286,7 @@ body{
   </div>
   <button type="button" class="hud-btn" id="btn-audio" aria-pressed="false" title="Toggle Paper & Seal Audio">
     <span class="dot"></span>
-    <span id="btn-audio-lbl">♪ AUDIO: OFF</span>
+    <span id="btn-audio-lbl">AUDIO: OFF</span>
   </button>
   <button type="button" class="hud-btn" id="btn-quality" title="Cycle Quality Tier [Q]">
     <span>Q:</span>
@@ -333,7 +333,7 @@ body{
   <div class="p-head">
     <span class="p-no" id="p-no">X-001</span>
     <span class="p-class" id="p-class">BUSINESS USE</span>
-    <button type="button" class="p-close" id="p-close">CLOSE ✕</button>
+    <button type="button" class="p-close" id="p-close">CLOSE ×</button>
   </div>
   <div class="p-dept" id="p-dept">—</div>
   <h2 class="p-title" id="p-title">—</h2>
@@ -488,7 +488,7 @@ function syncAudioUI() {
   const btn = $("#btn-audio"), lbl = $("#btn-audio-lbl");
   if (!btn || !lbl) return;
   btn.setAttribute("aria-pressed", audioOn ? "true" : "false");
-  lbl.textContent = audioOn ? "♪ AUDIO: ON" : "♪ AUDIO: OFF";
+  lbl.textContent = audioOn ? "AUDIO: ON" : "AUDIO: OFF";
 }
 $("#btn-audio").addEventListener("click", (e) => {
   e.stopPropagation();
@@ -2012,6 +2012,25 @@ if (THREE) {
   }, 12000);
   boot();
 }
+</script>
+<script>
+/* HUD 标题文字入场（真文字解码；reduced-motion 直落） */
+(function(){
+  var el=document.getElementById("hudTitle"); if(!el) return;
+  var target=el.textContent, glyphs="01<>/\\#%&@ABCDEFGHKMNPRSTVXZ";
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){ el.textContent=target; return; }
+  var t0=performance.now(), dur=780;
+  (function step(now){
+    var p=Math.min(1,(now-t0)/dur), k=Math.floor(p*target.length), out="";
+    for(var i=0;i<target.length;i++){
+      var ch=target[i];
+      if(i<k || ch===" ") out+=ch;
+      else out+=glyphs[(Math.random()*glyphs.length)|0];
+    }
+    el.textContent=out;
+    if(p<1) requestAnimationFrame(step); else el.textContent=target;
+  })(t0);
+})();
 </script>
 </body>
 </html>

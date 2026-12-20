@@ -175,3 +175,29 @@ const hash2 = (a, b) => hash(a * 157.31 + b * 113.97);
 
 官方站点音频挂**显式开关**（ak 官网顶栏有音量按钮），默认不出声。
 → 循环音/BGM 一律默认静音；只有用户手势后的**一次性反馈音**可以立即响。
+
+## 七、控件族 token（0.19.0 · 治"同类控件各写各的"）
+
+同一"族"的控件共用几何，只允许在**填充方式**（实心 ↔ 描边 ↔ 文字）上变化；不要在族内改圆角、字号、内边距、对齐。
+
+| 族 | 高 | 内边距 | 圆角 | 字号/字距 | 对齐 | 图标位 |
+|---|---|---|---|---|---|---|
+| 主按钮 `btn-solid` | 40 | 0 22px | 2px | 11px / .12em | 居中 | 右置 10px |
+| 次按钮 `btn-ghost` | 40 | 0 20px | 2px | 11px / .12em | 居中 | 右置 10px |
+| 工具按钮 `tool-btn` | 30 | 0 11px | 2px | 9px / .16em | 居中 | 左置 14px |
+| 筛选 chip（唯一胶囊例外） | 26 | 0 10px | 13px | 10px / .04em | 居中 | 无 / 右 × |
+
+```css
+/* 复制即用 */
+--ctl-h:40px; --ctl-pad-x:22px; --ctl-radius:2px; --ctl-fs:11px; --ctl-ls:.12em;
+.btn-solid{height:var(--ctl-h);padding:0 var(--ctl-pad-x);border-radius:var(--ctl-radius);
+  font:600 var(--ctl-fs)/1 var(--f-sans);letter-spacing:var(--ctl-ls);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px}
+```
+
+**硬约束**（`references/anti-patterns.md` AP-01/03/04）：
+- 控件圆角 ≤2px；胶囊只允许"已选筛选 chip"一种例外，同屏 ≤1 排。
+- 同组同排控件高度差 ≤1px；选中态不改几何，只改底色/描边。
+- 文字盒在控件内几何居中（`Range` 中心误差 ≤1px），带 × 时用 flex + `line-height:1`。
+- 禁止单边 3px+ 彩色"装饰条"（警示板括号/三角除外）。
+- 禁止 emoji 当图标：用内联 SVG（16–18px 描边）或排印符号 `＋ − ＝ ∞ ▲ ◆ ×`。
