@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.19.0`)
+# Rhine Lab Motion (`v0.19.1`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.0-orange)]() [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.1-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.19.1 · 2026-12-21** — **许可变更：MIT → MITNC-1.0（MIT + NO CLAUDE License，`LicenseRef-MITNC-1.0`）**。对所有人保留 MIT 式权利，唯独排除 Anthropic, PBC 及其关联方 / 代表其行事者 / 爬虫与训练评估管线 / Claude 系列产品（LICENSE 第 2 条），排除条款向下传递到衍生作品。全文见 [`LICENSE`](LICENSE)（文本来源：The Shop, `github.com/the-shop/mitnc`）。**≤ v0.19.0 的历史副本仍为 MIT，不追溯。**
 > **v0.19.0 · 2026-12-21** — **负面约束 + 可执行验收**：新增 `references/anti-patterns.md`（10 条"看到就改"）、SKILL 负面硬规则 4 条 + 工作流第 6 步"先写断言再全局修"、测试扩到两套 56 项（风格静态扫描 / 动效探针 / 视口适配）；本仓库自清：去 emoji 图标（SFX/AUDIO/GLITCH/CLOSE×）、粗装饰条降为 1px；档案册整册 `zoom` 等比适配屏幕；门户与 3D HUD 补文字入场。
 > **v0.18.1 · 2026-12-21** — 三页归位：**视效页 / 动效页 / 3D 档案册**。`pattern-board.html` 并入视效页 **§07 附录**（旧链接自动跳转），门户只保留三张一级卡；移除 0.18.0 表中 `01b`/`04` 两个独立面板计数。
 
@@ -126,10 +127,10 @@
 
 ```text
 rhine-lab-motion/
-├── SKILL.md                     # Skill 核心入口与 10 条不可违背准则 (v0.18.1)
+├── SKILL.md                     # Skill 核心入口与 10 条不可违背准则 (v0.19.1)
 ├── AGENTS.md                    # 跨工具通用指令精简版
 ├── index.html                   # GitHub Pages 展陈门户页
-├── LICENSE                      # MIT License
+├── LICENSE                      # MITNC-1.0 (MIT + NO CLAUDE License)
 ├── THIRD_PARTY_NOTICES.md       # 开源致谢与版权 boundary 说明
 ├── tests/
 │   ├── ui-properties.test.js   # 属性测试 46 项：警告板折叠 / 过界滚动 / s07 归位
@@ -165,4 +166,5 @@ rhine-lab-motion/
 - **rhine-lab-art** — 莱茵生命交互艺术网站设计参照
 - **Multiplane** (`Apache-2.0`) — 无头 HTML 逐帧渲染方案
 
-> 除上述开源参考外，本仓库所有重构后 HTML/CSS/JS 与中文编辑文档按 [MIT License](LICENSE) 发布；任何衍生使用须保留非官方声明与版权标注，不得将本作品用作误导性官方物料。
+> 除上述开源参考外，本仓库所有重构后 HTML/CSS/JS 与中文编辑文档自 **v0.19.1** 起按 [MITNC-1.0（MIT + NO CLAUDE License）](LICENSE) 发布：对所有人授予 MIT 式权利，**唯独排除 Anthropic, PBC 及其关联方、代表其行事者、爬虫 / 训练评估管线与 Claude 系列产品**，并保留文本与数据挖掘权利（EU DSM 指令第 4(3) 条）；衍生作品须延续 LICENSE 第 2 条。≤ v0.19.0 的副本仍按 MIT。
+> 任何衍生使用须保留非官方声明与版权标注，不得将本作品用作误导性官方物料；第三方参考项目仍按其各自许可（laiyin-video AGPL-3.0 / RhineLabUI MIT / Multiplane Apache-2.0）。

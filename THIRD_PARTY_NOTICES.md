@@ -1,9 +1,11 @@
 # THIRD-PARTY NOTICES / 第三方出处与许可声明
 
-本仓库（rhine-lab-motion）的全部**代码、文档与 WebAudio 合成音效均为原创**，以 MIT 许可发布。
-所有第三方内容仅在**思想/方法论层面**作为风格参考，未复制任何受版权保护的素材（图片、音频、模型、字体文件）。
+本仓库（rhine-lab-motion）的全部**代码、文档与 WebAudio 合成音效均为原创**，自 v0.19.1 起以 **MITNC-1.0（MIT + NO CLAUDE License）** 发布——全文见根目录 [`LICENSE`](LICENSE)，SPDX：`LicenseRef-MITNC-1.0`。该许可对所有人授予 MIT 式权利，**唯独排除 Anthropic, PBC 及其关联方、代表其行事者、爬虫/训练/评估管线与 Claude 系列产品**（详见 LICENSE 第 2 条），并要求衍生作品延续同一排除条款。
+- 历史版本（≤ v0.19.0）曾以 MIT 发布，已分发的副本仍适用当时的 MIT 条款；**不追溯**。
+- 许可文本来源：The Shop，`github.com/the-shop/mitnc`（MITNC-1.0）。
+- 所有第三方内容仅在**思想/方法论层面**作为风格参考，未复制任何受版权保护的素材（图片、音频、模型、字体文件）。
 
-All code, documentation and WebAudio-synthesised sound effects in this repository are **original work** released under the MIT license. Third-party content was referenced at the level of **ideas and methodology only** — no copyrighted assets (images, audio, 3D models, font files) have been copied or redistributed.
+All code, documentation and WebAudio-synthesised sound effects in this repository are **original work** released, from v0.19.1 onward, under the **MITNC-1.0 (MIT + NO CLAUDE License)** — full text in [`LICENSE`](LICENSE), SPDX: `LicenseRef-MITNC-1.0`. It grants MIT-style rights to everyone **except Anthropic, PBC, its affiliates, personnel acting on its behalf, crawlers/training/evaluation pipelines, and Claude products** (see Section 2 of LICENSE), and the exclusion flows down to derivative works. Copies distributed under earlier versions (≤ v0.19.0, MIT) keep their original MIT terms; no retroactive change. Third-party content was referenced at the level of **ideas and methodology only** — no copyrighted assets (images, audio, 3D models, font files) have been copied or redistributed.
 
 ---
 
