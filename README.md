@@ -1,5 +1,7 @@
 # Rhine Lab Motion (`v0.18.1`)
 
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.18.1-orange)]() [![License: MIT](https://img.shields.io/badge/license-MIT-green)]()
+
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
 > **核心命题**：莱茵生命不是一张“赛博黑底绿字网页”，而是**一册被投影到屏幕上的实验室印刷档案**——以 **NASA Graphics Standards Manual (1975)** × **Dieter Rams 仪器美学** × **磁带未来主义（`＋ − ＝ ∞` / 磨砂聚碳酸酯盒体）** × **鹰角网络 1px 结构细线**为骨架，先度量，再判断；先归档，再命名。
@@ -7,6 +9,21 @@
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
 > **v0.18.1 · 2026-12-21** — 三页归位：**视效页 / 动效页 / 3D 档案册**。`pattern-board.html` 并入视效页 **§07 附录**（旧链接自动跳转），门户只保留三张一级卡；移除 0.18.0 表中 `01b`/`04` 两个独立面板计数。
+
+---
+
+## 在线试用 Live Demo
+
+> 托管在 GitHub Pages：**https://rad-weed.github.io/rhine-lab-motion/**
+
+| 入口 | 在线地址 | 说明 |
+|---|---|---|
+| **门户 Portal** | https://rad-weed.github.io/rhine-lab-motion/ | 三张一级卡总览 |
+| **01 视效页**（印刷档案册） | https://rad-weed.github.io/rhine-lab-motion/assets/starter/index.html | 七版面 + §07 母题附录；`?skip=1` 直达已拆封，`G` 网格 |
+| ↳ §07 母题附录直链 | https://rad-weed.github.io/rhine-lab-motion/assets/starter/index.html#s07 | 三系差异矩阵 + 12 母题小样（原 pattern-board） |
+| **02 动效页**（动效与 FUI 手册） | https://rad-weed.github.io/rhine-lab-motion/assets/starter/motion-lab.html | 20 板块 + 文字入场四件套 + 21 路音效；`Space`/`↓` 巡演 |
+| **03 3D 档案册**（∞ 立体档案卷） | https://rad-weed.github.io/rhine-lab-motion/assets/starter/scene3d.html | 420 页双纽线纸卷；`Q` 四档画质（唯一需联网加载 Three.js CDN 的页） |
+| 旧 pattern-board 链接 | https://rad-weed.github.io/rhine-lab-motion/assets/starter/pattern-board.html | 自动跳转 → `index.html#s07` |
 
 ---
 
