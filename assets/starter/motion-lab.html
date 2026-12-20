@@ -3377,7 +3377,12 @@ function rlTour() {
 
   const go = (i) => {
     idx = ((i % pages.length) + pages.length) % pages.length;
-    rlScrollToEl(pages[idx], () => rlSfx("beep"));
+    const target = pages[idx];
+    rlScrollToEl(target, () => {
+      const t = target.getBoundingClientRect().top;
+      if (Math.abs(t - 114) > 1) scrollTo({ top: Math.max(0, window.scrollY + t - 114), behavior: "instant" });
+      rlSfx("beep");
+    });
     syncScrollUI();
     showTourBtn();
   };
@@ -3404,12 +3409,17 @@ function rlTour() {
 
   window.addEventListener("keydown", (e) => {
     if (document.querySelector(".boot:not(.off)")) return;
-    if (e.target.closest("input,textarea")) return;
-    if (e.code === "ArrowDown" || e.code === "ArrowUp" || e.code === "Space") {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const tg = e.target;
+    if (tg && tg.closest && tg.closest("input,textarea,select,[contenteditable='true']")) return;
+    const back = e.code === "ArrowUp" || e.code === "PageUp";
+    const fwd = e.code === "ArrowDown" || e.code === "Space" || e.code === "PageDown";
+    if (back || fwd) {
       e.preventDefault();
+      if (playing) play(false);
       let curIdx = 0;
-      pages.forEach((p2, i2) => { if (p2.getBoundingClientRect().top <= 160) curIdx = i2; });
-      go(e.code === "ArrowUp" ? curIdx - 1 : curIdx + 1);
+      pages.forEach((p2, i2) => { if (p2.getBoundingClientRect().top <= 174) curIdx = i2; });
+      go(curIdx + (back ? -1 : 1));
     } else if (e.code === "Escape" && playing) {
       play(false);
     }

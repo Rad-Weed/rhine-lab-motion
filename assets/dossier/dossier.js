@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.19.1 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.19.2 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -780,6 +780,29 @@ function initNav() {
     if (!raf) raf = requestAnimationFrame(() => { raf = 0; syncScroll(); });
   }, { passive: true });
   syncScroll();
+
+  /* 键盘翻页：Space / ↓ / PageDown → 下一版面；↑ / PageUp → 上一版面（拆封前交给拆封逻辑） */
+  const kbStep = (dir) => {
+    const ov = document.getElementById("unseal");
+    if (ov && !ov.classList.contains("off")) return;
+    const anchor = 64 + 60;
+    let cur = 0;
+    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= anchor) cur = i; });
+    const t = cur + dir;
+    if (t < 0 || t >= secs.length) return;
+    setActive(secs[t]);
+    scrollToEl(secs[t], () => sfx("beep"));
+  };
+  window.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    const t = e.target;
+    if (t && t.closest && t.closest("input,textarea,select,[contenteditable='true']")) return;
+    if (e.code === "Space" || e.code === "ArrowDown" || e.code === "PageDown" ||
+        e.code === "ArrowUp" || e.code === "PageUp") {
+      e.preventDefault();
+      kbStep((e.code === "ArrowUp" || e.code === "PageUp") ? -1 : 1);
+    }
+  });
 }
 
 /* ── 音频开关 ─────────────────────────────────────────────────── */

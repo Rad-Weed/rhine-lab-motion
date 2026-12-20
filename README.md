@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.19.1`)
+# Rhine Lab Motion (`v0.19.2`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.1-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.2-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.19.2 · 2026-12-21** — **门户等比适配 + 三页键盘分页**：门户页整页 `zoom` 等比缩放（宽/高双约束 0.62–1.0，实测 1280→0.88 / 1080→0.705）；门户 / 视效页 / 动效页统一键位：`Space` / `↓` / `PageDown` 下一部分，`↑` / `PageUp` 上一部分，精确落位到吸顶报头下方（门户 69px / 视效页 64px / 动效页 114px，实测误差 ≤3px）；新增 `tests/keyboard-fit.test.js`。
 > **v0.19.1 · 2026-12-21** — **许可变更：MIT → MITNC-1.0（MIT + NO CLAUDE License，`LicenseRef-MITNC-1.0`）**。对所有人保留 MIT 式权利，唯独排除 Anthropic, PBC 及其关联方 / 代表其行事者 / 爬虫与训练评估管线 / Claude 系列产品（LICENSE 第 2 条），排除条款向下传递到衍生作品。全文见 [`LICENSE`](LICENSE)（文本来源：The Shop, `github.com/the-shop/mitnc`）。**≤ v0.19.0 的历史副本仍为 MIT，不追溯。**
 > **v0.19.0 · 2026-12-21** — **负面约束 + 可执行验收**：新增 `references/anti-patterns.md`（10 条"看到就改"）、SKILL 负面硬规则 4 条 + 工作流第 6 步"先写断言再全局修"、测试扩到两套 56 项（风格静态扫描 / 动效探针 / 视口适配）；本仓库自清：去 emoji 图标（SFX/AUDIO/GLITCH/CLOSE×）、粗装饰条降为 1px；档案册整册 `zoom` 等比适配屏幕；门户与 3D HUD 补文字入场。
 > **v0.18.1 · 2026-12-21** — 三页归位：**视效页 / 动效页 / 3D 档案册**。`pattern-board.html` 并入视效页 **§07 附录**（旧链接自动跳转），门户只保留三张一级卡；移除 0.18.0 表中 `01b`/`04` 两个独立面板计数。
@@ -134,7 +135,8 @@ rhine-lab-motion/
 ├── THIRD_PARTY_NOTICES.md       # 开源致谢与版权 boundary 说明
 ├── tests/
 │   ├── ui-properties.test.js   # 属性测试 46 项：警告板折叠 / 过界滚动 / s07 归位
-│   └── style-properties.test.js# 0.19.0 风格断言 10 项：emoji/色条/圆角 + 视口适配 + 动效探针
+│   ├── style-properties.test.js# 0.19.0 风格断言 10 项：emoji/色条/圆角 + 视口适配 + 动效探针
+│   └── keyboard-fit.test.js   # 0.19.2 键盘翻页 5 键 × 3 页 + 门户等比适配
 ├── integrations/
 │   ├── README.md                # Claude / Codex / Cursor / WorkBuddy 适配清单
 │   └── SKILL-PROMPT.txt         # 无 Skill 机制环境的单文件提示词

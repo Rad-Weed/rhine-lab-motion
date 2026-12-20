@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.1</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.2</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -420,7 +420,7 @@ body.grid-on .grid-ov{opacity:1}
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.19.1</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.19.2</span>
       </div>
     </a>
 
@@ -448,7 +448,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.19.1</b>
+        <b>CALIBRATED // v0.19.2</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -520,7 +520,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.19.1</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.19.2</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -776,7 +776,7 @@ body.grid-on .grid-ov{opacity:1}
 
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.19.1</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.19.2</span>
     </div>
   </section>
 
@@ -884,6 +884,62 @@ body.grid-on .grid-ov{opacity:1}
     });
   }, { rootMargin: "-25% 0px -60% 0px" });
   secs.forEach(s => io.observe(s));
+
+  /* 门户视口适配：整页等比缩放（宽/高双约束，0.62–1.0） */
+  (function fitPortal(){
+    const apply = () => {
+      const w = window.innerWidth, h = window.innerHeight;
+      const z = Math.max(0.62, Math.min(1, (w - 24) / 1380, (h - 56) / 800));
+      document.body.style.zoom = z.toFixed(4);
+    };
+    apply();
+    window.addEventListener("resize", apply);
+  })();
+
+  /* 键盘翻页：Space / ↓ / PageDown → 下一部分；↑ / PageUp → 上一部分（精确落位到报头下方） */
+  (function keyboardPaging(){
+    const pageSecs = [document.getElementById("top"), ...document.querySelectorAll("main.page > section.sheet[id]")].filter(Boolean);
+    if (pageSecs.length < 2) return;
+    let raf = null;
+    const marginOf = () => {
+      const mh = document.querySelector(".masthead");
+      const h = mh ? mh.getBoundingClientRect().height : 64;
+      return Math.round(h) + 10;
+    };
+    const scrollToEl = (el, done) => {
+      const margin = marginOf();
+      const startT = performance.now(), dur = 560, startY = window.scrollY;
+      const target = Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin);
+      if (raf) cancelAnimationFrame(raf);
+      (function step(now){
+        const p = Math.min(1, (now - startT) / dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        window.scrollTo({ top: startY + (target - startY) * e, behavior: "instant" });
+        if (p < 1) raf = requestAnimationFrame(step);
+        else { raf = null; if (done) done(); }
+      })(startT);
+    };
+    const step = (dir) => {
+      const anchor = marginOf() + 70;
+      let cur = 0;
+      pageSecs.forEach((el, i) => { if (el.getBoundingClientRect().top <= anchor) cur = i; });
+      const t = Math.min(pageSecs.length - 1, Math.max(0, cur + dir));
+      if (t === cur) return;
+      const el = pageSecs[t];
+      navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + el.id));
+      scrollToEl(el, () => { if (typeof playTone === "function" && audioOn) playTone(540, 0.06, 0.05, "sine"); });
+    };
+    window.addEventListener("keydown", (e) => {
+      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tg = e.target;
+      if (tg && tg.closest && tg.closest("input,textarea,select,[contenteditable='true']")) return;
+      const back = e.code === "ArrowUp" || e.code === "PageUp";
+      const fwd = e.code === "ArrowDown" || e.code === "Space" || e.code === "PageDown";
+      if (!back && !fwd) return;
+      e.preventDefault();
+      step(back ? -1 : 1);
+    });
+  })();
 })();
 </script>
 </body>
