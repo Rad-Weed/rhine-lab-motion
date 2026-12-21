@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.19.4`)
+# Rhine Lab Motion (`v0.19.5`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.4-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.5-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.19.5 · 2026-12-21** — **文字 ∞ 全部换成内联小徽记 + 环内符号拉开居中**：按钮 / 导航 / 标题 / 正文里的 20 处 unicode ∞（门户 4 / 视效页 3 / 动效页 12 / 3D 1）改用同几何的 `<svg class="inf-glyph">`（1.5em × .75em，动态文本走 innerHTML 保留徽记）；canonical ∞ 的 + / − 移到左右两环的空间正中（`M30 20V40M21 30H39` / `M81 30H99`），间距明显拉开；门户 PNL-01 缩略图的 ∞ 缩小到 0.46 与 ＋−＝ 对齐；`rhinelab.css` 源文件的 `.section-tile` 3px 橙边回归 1px（此前只改了内联样式，重新注入后被风格测试抓到）。新 `tests/infinity-mark.test.js` 23 项 + 样式源同步断言 2 项，五套共 **116 项**全绿。
 > **v0.19.4 · 2026-12-21** — **∞ 徽记唯一规范 + 纸比按页选取**：全站 16 处图形 ∞（门户 4 / 视效页 5 / 动效页 6 / 3D 1）统一为同一 canonical mark（120×60 双等圆环 + 左环 + / 右环 − 橙）—— 修掉 O 形、缺 +/−、不居中、不标准，并清掉门户品牌、档案册报头/封面、动效页 HUD/终端、3D HUD 与纸面纹理里的同类旧画法；3D 画布用 `drawInfMark` 同几何；新 `tests/infinity-mark.test.js` 14 项。纸比不再全站硬锁 16:10，改为**每页内部统一、按内容密度选**：视效 16:10、门户 16:9（首屏 1440×810，1440×900 下 zoom=1）、动效 2:1（1140×570，1280×760 下 zoom=1）—— 减少 0.19.3 的空白与缩字，音效馆 6×3 收紧；五套测试共 **105 项**全绿。
 > **v0.19.3 · 2026-12-21** — **统一纸比 16:10 + 屏幕自适应**：三页每个部分（视效页 8 版面 / 门户首屏 + 4 纸页 / 动效页 20 节 = 33 部分）全部锁定 **16:10** 同一张纸（实测 33/33 = 1.6000）—— 原先 1.19–2.41 / 1.50–3.62 / 1.87–4.79 的参差全部收平；内容短则垂直居中，长了压缩内容不撑高（§07 附录紧凑重排，74px 小样）；门户 / 视效页 / 动效页分别以 `body` / `#doc` / `.page` 的 `zoom`（0.62–1.0 宽高双约束）把单张纸缩进一屏（门户 1440→0.907，动效页新增缩放 1280→0.851）；新 `tests/aspect-properties.test.js` 26 项，四套共 **91 项**全绿。
 > **v0.19.2 · 2026-12-21** — **门户等比适配 + 三页键盘分页**：门户页整页 `zoom` 等比缩放（宽/高双约束 0.62–1.0，实测 1280→0.88 / 1080→0.705）；门户 / 视效页 / 动效页统一键位：`Space` / `↓` / `PageDown` 下一部分，`↑` / `PageUp` 上一部分，精确落位到吸顶报头下方（门户 69px / 视效页 64px / 动效页 114px，实测误差 ≤3px）；新增 `tests/keyboard-fit.test.js`。
@@ -138,10 +139,10 @@ rhine-lab-motion/
 ├── THIRD_PARTY_NOTICES.md       # 开源致谢与版权 boundary 说明
 ├── tests/
 │   ├── ui-properties.test.js   # 属性测试 46 项：警告板折叠 / 过界滚动 / s07 归位
-│   ├── style-properties.test.js# 0.19.0 风格断言 10 项：emoji/色条/圆角 + 视口适配 + 动效探针
+│   ├── style-properties.test.js# 风格断言 12 项：emoji/色条/圆角 + 源文件同步 + 视口适配 + 动效探针
 │   ├── keyboard-fit.test.js   # 0.19.2 键盘翻页 5 键 × 3 页 + 门户等比适配
 │   ├── aspect-properties.test.js # 0.19.4 每页统一纸比（16:10 / 16:9 / 2:1）：33 部分比例/溢出/缩放 26 项
-│   └── infinity-mark.test.js   # 0.19.4 ∞ 唯一规范：16 处同几何 + 左 + 右 − 橙 + 旧画法清零 14 项
+│   └── infinity-mark.test.js   # 0.19.5 ∞ 唯一规范：16 图形 + 20 文字徽记同几何 / 左 + 右 − 橙 / 文本 unicode ∞ 为 0，23 项
 ├── integrations/
 │   ├── README.md                # Claude / Codex / Cursor / WorkBuddy 适配清单
 │   └── SKILL-PROMPT.txt         # 无 Skill 机制环境的单文件提示词

@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RHINE LAB — ARCHIVE DOSSIER / 档案集成 第一卷</title>
-<meta name="description" content="莱茵生命风格印刷档案册 v0.19.4：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
+<meta name="description" content="莱茵生命风格印刷档案册 v0.19.5：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
 <style>
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 印刷档案系统
-   v0.19.4 · 母题：一册被投影到屏幕上的印刷档案
+   v0.19.5 · 母题：一册被投影到屏幕上的印刷档案
    纸是基底，墨是内容，屏幕只追加“时间”与“光”
    ══════════════════════════════════════════════════════════════════ */
 
@@ -502,6 +502,10 @@ body.grid-on .grid-overlay{opacity:1}
 .cv-kw{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--hair);margin-top:24px;padding-top:9px;flex-wrap:wrap}
 .cv-kw span:first-child{font:600 8.5px/1 var(--f-mono);letter-spacing:.24em;color:var(--mute)}
 .cv-kw span:last-child{font:500 8.5px/1.5 var(--f-mono);letter-spacing:.16em;color:var(--ink-2)}
+
+/* 0.19.5 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+.inf-glyph path{fill:none}
 </style>
 <style>
 /* ══ 页面专属版式：封面 / 索引 / 正文 / 图版 / 海报 / 版权页 ══ */
@@ -790,8 +794,8 @@ setTimeout(function () {
       <svg class="seal-svg" viewBox="0 0 88 40" aria-hidden="true">
         <g data-rl-inf="1" fill="none" transform="translate(11 3.5) scale(0.55)" color="#b0243b">
           <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
         </g>
         <line x1="6" y1="20" x2="14" y2="20" stroke="#141517" stroke-width="1"/>
         <line x1="74" y1="20" x2="82" y2="20" stroke="#141517" stroke-width="1"/>
@@ -817,8 +821,8 @@ setTimeout(function () {
       <svg class="logo-inf" viewBox="0 0 120 60" aria-hidden="true">
         <g data-rl-inf="1" fill="none" transform="translate(0 0)" color="currentColor">
           <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
         </g>
       </svg>
     </div>
@@ -870,8 +874,8 @@ setTimeout(function () {
             <path d="M45 8.5H59M45 15.5H59" fill="none" stroke="#141517" stroke-width="2"/>
             <g data-rl-inf="1" fill="none" transform="translate(75.4 1.2) scale(0.36)" color="#141517">
               <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+              <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
             </g>
           </svg>
         </div>
@@ -902,8 +906,8 @@ setTimeout(function () {
           <circle class="ghost" cx="146" cy="56" r="40"></circle>
           <g data-rl-inf="1" fill="none" transform="translate(23 12.5) scale(1.45)" color="#141517">
             <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round" data-inf-draw/>
-            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5" data-inf-draw/>
-            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5" data-inf-draw/>
+            <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5" data-inf-draw/>
+            <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5" data-inf-draw/>
           </g>
         </svg>
         <dl class="meta-rows">
@@ -1211,8 +1215,8 @@ setTimeout(function () {
         <!-- 4. ∞ (Canonical mark: equal loops + (+) left / (−) orange right) -->
         <g data-rl-inf="1" fill="none" transform="translate(652 60) scale(2)" color="#f4f1ea">
           <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
         </g>
       </svg>
     </div>
@@ -1225,18 +1229,18 @@ setTimeout(function () {
       <div><b>04 / TONE</b>冷静 · 可复核</div>
     </div>
     <div class="p-seal"><span class="stamp">展陈 2026 / RHINE</span></div>
-    <div class="sticker">＋ − ＝ ∞<br><span class="accent">SYNERGY · 1:16</span></div>
+    <div class="sticker">＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg><br><span class="accent">SYNERGY · 1:16</span></div>
     <div class="fold" style="left:50%;border-color:rgba(244,241,234,.20);color:rgba(244,241,234,.4)"><em>FOLD</em></div>
     <div class="folio">P.21 — PLATE 05</div>
   </section>
 
   <!-- ══════════ 06 版权页 ══════════ -->
   <section class="spread" id="s06">
-    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.4</span></div>
+    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.19.5</span></div>
     <div class="colo" data-rev>
       <div>
         <h4>出版 / ISSUE</h4>
-        <p>RHINE LAB.LLC · v0.19.4<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
+        <p>RHINE LAB.LLC · v0.19.5<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
       </div>
       <div>
         <h4>印刷 / PRINT</h4>
@@ -1256,7 +1260,7 @@ setTimeout(function () {
       <div style="grid-column:1/3">
         <h4>参考出处 / SOURCES</h4>
         <ul>
-          <li>laiyin-video — 同人逐帧渲染短片「＋−＝∞」· AGPL-3.0 · <a href="https://github.com/tmc5csxr9m-cpu/laiyin-video" target="_blank" rel="noopener">github</a></li>
+          <li>laiyin-video — 同人逐帧渲染短片「＋−＝<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg>」· AGPL-3.0 · <a href="https://github.com/tmc5csxr9m-cpu/laiyin-video" target="_blank" rel="noopener">github</a></li>
           <li>RhineLabUI — 交互式 3D 终端复刻 · MIT · <a href="https://github.com/LBEILC/RhineLabUI" target="_blank" rel="noopener">github</a></li>
           <li>rhine-lab-art — 交互艺术网站 · <a href="https://github.com/reverieach/rhine-lab-art" target="_blank" rel="noopener">github</a></li>
           <li>Multiplane — 无头 HTML 视频渲染器 · Apache-2.0 · <a href="https://github.com/LBEILC/Multiplane" target="_blank" rel="noopener">github</a></li>
@@ -1272,12 +1276,12 @@ setTimeout(function () {
     </div>
 
     <div class="disc" data-rev style="--d:180ms">
-      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.4 · 单文件自包含），与官方无隶属关系；
+      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.19.5 · 单文件自包含），与官方无隶属关系；
       页面中的实验编号、观测数值与结论均为虚构。21 路音效由 WebAudio 实时合成，未使用任何原片采样；
       字体优先使用系统字体，未分发任何商业字体文件。
     </div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:16px;flex-wrap:wrap">
-      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.4 · SINGLE-FILE SELF-CONTAINED</div>
+      <div class="t-micro">RHINE LAB ARCHIVE · v0.19.5 · SINGLE-FILE SELF-CONTAINED</div>
       <canvas data-barcode="RL-X000-REV07" width="300" height="56" style="width:150px;height:auto"></canvas>
     </div>
     <div class="folio">P.42 — COLOPHON</div>
@@ -1302,7 +1306,7 @@ setTimeout(function () {
     <div class="ap-matrix" data-rev style="--d:120ms">
       <div class="ap-mx"><b>明日方舟官网</b><span class="ap-src">ak.hypergryph.com</span><p>黑场 <i class="sw" style="background:#0d0d0f"></i> + 唯一高亮青 <code>#18D1FF</code>；巨型裁切字、对角菱形线框、右功能轨、<code>00 // 05</code> 页码。</p></div>
       <div class="ap-mx"><b>泰拉记事社</b><span class="ap-src">comic.hypergryph.com/terra-historicus</span><p>冷纸 <i class="sw" style="background:#f7f7f7"></i> + 朱红 <code>#B0243B</code>；桌面透视纸、旋转印章、章节胶囊、唯一实心 CTA。</p></div>
-      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.4</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ ∞</code>。</p></div>
+      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.19.5</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg></code>。</p></div>
     </div>
 
     <div class="ap-grid">
@@ -1372,7 +1376,7 @@ setTimeout(function () {
 <script>
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.19.4 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.19.5 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));

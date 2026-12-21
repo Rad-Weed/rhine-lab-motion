@@ -918,7 +918,7 @@ body::before {
   color: var(--rl-ink-inv);
   padding: 44px 38px;
   overflow: hidden;
-  border-left: 3px solid var(--rl-orange);
+  border-left: 1px solid var(--rl-orange);
   transition: border-color 0.3s;
 }
 .section-tile .smoke {
@@ -1487,3 +1487,7 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
   outline: 2px solid var(--rl-orange);
   outline-offset: 2px;
 }
+
+/* 0.19.5 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+.inf-glyph path{fill:none}

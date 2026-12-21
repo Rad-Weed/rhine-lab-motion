@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.4</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.19.5</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -40,6 +40,10 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
+/* 0.19.5 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+.inf-glyph path{fill:none}
+
 html{scroll-behavior:smooth;overscroll-behavior:none;background:#e9e6dd}
 body{
   background:radial-gradient(125% 75% at 50% -10%, #ece9e0 0%, var(--bed) 58%, #d4d0c4 100%);
@@ -422,13 +426,13 @@ body.grid-on .grid-ov{opacity:1}
       <svg viewBox="0 0 68 32" aria-hidden="true">
         <g data-rl-inf="1" fill="none" transform="translate(6.4 2.2) scale(0.46)" color="currentColor">
           <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+          <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+          <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
         </g>
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.19.4</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.19.5</span>
       </div>
     </a>
 
@@ -456,7 +460,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.19.4</b>
+        <b>CALIBRATED // v0.19.5</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -492,8 +496,8 @@ body.grid-on .grid-ov{opacity:1}
           <!-- ∞ canonical mark: equal loops + (+) left / (−) orange right -->
           <g data-rl-inf="1" fill="none" transform="translate(313 13) scale(1.1)" color="#f4f1ea">
             <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-            <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-            <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+            <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+            <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
           </g>
         </svg>
 
@@ -502,12 +506,12 @@ body.grid-on .grid-ov{opacity:1}
           <span class="en" data-scramble data-seed="3">RHINE LAB EDITORIAL &amp; MOTION DESIGN LANGUAGE // UNOFFICIAL FAN STUDY</span>
         </h1>
         <p class="hero-desc">
-          一册被投影到屏幕上的实验室印刷档案。融合 1970s NASA 图形手册、迪特·拉姆斯机能主义与《莱茵生命：访问》《孤星》磁带盒未来主义秩序——包含七版面印刷档案册（末页附官方母题对照 §07）、20 板块动效手册、420 页 ∞ 立体档案卷。
+          一册被投影到屏幕上的实验室印刷档案。融合 1970s NASA 图形手册、迪特·拉姆斯机能主义与《莱茵生命：访问》《孤星》磁带盒未来主义秩序——包含七版面印刷档案册（末页附官方母题对照 §07）、20 板块动效手册、420 页 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg> 立体档案卷。
         </p>
 
         <div class="hero-cta-row">
           <a class="btn-solid" href="assets/starter/index.html">UNSEAL DOSSIER / 拆封档案册 →</a>
-          <a class="btn-ghost" href="assets/starter/scene3d.html">∞ 3D ARCHIVE ROLL ↗</a>
+          <a class="btn-ghost" href="assets/starter/scene3d.html"><svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg> 3D ARCHIVE ROLL ↗</a>
           <a class="btn-ghost" href="assets/starter/index.html#s07">APPENDIX · 12 MOTIFS</a>
         </div>
       </div>
@@ -528,7 +532,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.19.4</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.19.5</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -584,10 +588,10 @@ body.grid-on .grid-ov{opacity:1}
               <path d="M266 90H286" stroke="#e9521c" stroke-width="4.5"/>
               <path d="M294 84H310M294 96H310" stroke="#f4f1ea" stroke-width="4.2"/>
             </g>
-            <g data-rl-inf="1" fill="none" transform="translate(305 72.6) scale(0.58)" color="#f4f1ea">
+            <g data-rl-inf="1" fill="none" transform="translate(312.4 76.2) scale(0.46)" color="#f4f1ea">
               <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+              <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
             </g>
             <circle cx="358" cy="44" r="14" fill="none" stroke="#e9521c" stroke-width="1.4" stroke-dasharray="3 2"/>
             <rect x="234" y="128" width="142" height="1" fill="rgba(244,241,234,.28)"/>
@@ -648,15 +652,15 @@ body.grid-on .grid-ov{opacity:1}
           <svg viewBox="0 0 420 186" aria-hidden="true">
             <g data-rl-inf="1" fill="none" transform="translate(100 39) scale(1.8)" color="#141517" class="inf-dotted">
               <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-              <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-              <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+              <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+              <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
             </g>
             <rect x="24" y="20" width="54" height="36" fill="#fff" stroke="#141517" stroke-width="1" transform="rotate(-8 51 38)"/>
             <rect x="30" y="26" width="16" height="4" fill="#e9521c" transform="rotate(-8 51 38)"/>
           </svg>
         </div>
         <div class="p-card-body">
-          <h3>3D 档案册 · ∞ 立体档案卷</h3>
+          <h3>3D 档案册 · <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg> 立体档案卷</h3>
           <div class="sub-en">3D ARCHIVE / 420-SHEET ROLL (THREE.JS)</div>
           <p>420 张双面印刷纸页沿 Gerono 双纽线等弧长排布，中心悬浮三维挤出 ＋ / − 标志。悬停抽出一角、点击完全抽出并向四周发出横波、再点展开十科档案详单，颗粒纸声反馈。</p>
           <div class="p-card-foot">
@@ -726,7 +730,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="diff-col rhine">
         <div class="lbl">THIS SYSTEM // RHINE LAB</div>
         <h3>莱茵生命 · 实验档案与机能仪器</h3>
-        <p>暖白实验纸底（#f6f4ee）× 深碳终端（#0e1114）× 航天安全橙（#e9521c ≤5%）。融汇 1970s NASA 图形手册、迪特·拉姆斯与磁带盒未来主义（＋−＝∞）。</p>
+        <p>暖白实验纸底（#f6f4ee）× 深碳终端（#0e1114）× 航天安全橙（#e9521c ≤5%）。融汇 1970s NASA 图形手册、迪特·拉姆斯与磁带盒未来主义（＋−＝<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg>）。</p>
       </div>
       <div class="diff-col ak">
         <div class="lbl">HYPERGRYPH // AK.HYPERGRYPH.COM</div>
@@ -791,7 +795,7 @@ body.grid-on .grid-ov{opacity:1}
 
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.19.4</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.19.5</span>
     </div>
   </section>
 

@@ -230,18 +230,35 @@ JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{ani
 全站只允许一种图形 ∞（canonical mark），viewBox `0 0 120 60`：
 
 - 环（双等圆环，交叉于 60,30）：`M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z`（以文件为准），stroke-width 6，linejoin round
-- 左环内 `+`：`M35 20V40M25 30H45`，stroke-width 5，currentColor
-- 右环内 `−`：`M75 30H95`，stroke-width 5，`#e9521c`
+- 左环内 `+`：`M30 20V40M21 30H39`（居于左环空间正中），stroke-width 5，currentColor
+- 右环内 `−`：`M81 30H99`（居于右环空间正中，与 + 明显拉开），stroke-width 5，`#e9521c`
 
 ```html
 <g data-rl-inf="1" fill="none" transform="…" color="…">
   <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-  <path class="inf-plus" d="M35 20V40M25 30H45" stroke="currentColor" stroke-width="5"/>
-  <path class="inf-minus" d="M75 30H95" stroke="#e9521c" stroke-width="5"/>
+  <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
+  <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
 </g>
 ```
 
 - 缩放/定位只许改 `transform`，`d` 与 stroke-width 不动；颜色用 `color/currentColor`（− 固定橙）。
 - 16 处落位：门户 4（品牌 / 首屏 / 两张卡片缩略图）、视效页 5（报头 logo / 拆封印章 / 封面小锁排 / 封面右图 / §05 海报）、动效页 6（HUD logo / 终端开场 / s-type 徽记 / s-tile 章板 / s-mark / s-archive 卡片徽章）、3D 1（HUD 左上角）；3D 纸面纹理由 `drawInfMark()` 用同一坐标绘制。
 - 禁止：两枚独立圆 / 椭圆当 ∞、环内放 O 形圆点、用 unicode 文字 ∞ 当图形图标（按钮/导航里的文字 ∞ 可保留）、同站多种画法。
-- 断言：`tests/infinity-mark.test.js` 14 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。
+- 断言：`tests/infinity-mark.test.js` 23 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。
+
+### 14.1 文字里的 ∞ 也用内联小徽记（0.19.5）
+
+按钮、导航、标题、正文里的 ∞ **不再用 unicode 字符**（字体一换就变形），统一写成同一几何的内联徽记：
+
+```html
+<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg>
+```
+
+```css
+.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+.inf-glyph path{fill:none}
+```
+
+- 20 处文字 ∞：门户 4 / 视效页 3 / 动效页 12 / 3D 1；由脚本把文本节点里的 `∞` 批量替换，`<title>`、meta、aria-label、注释不动。
+- 动态文本（动效页底部状态栏、注入的 running head）用 `innerHTML` 写入，保留徽记。
+- 断言：可见文本中 unicode `∞` 出现次数 = 0；每枚徽记三条 `d` 与图形 canonical 相同。

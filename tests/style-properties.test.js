@@ -1,5 +1,5 @@
 /* rhine-lab-motion · 0.19.0 风格断言 + 动效探针 + 等比适配
-   D1 反模式静态扫描（emoji / 单边彩色粗边框 / 圆角 >2px）
+   D1 反模式静态扫描（emoji / 单边彩色粗边框 / 圆角 >2px）+ 样式源文件同步
    D2 档案册视口适配（doc zoom 随屏，封面 <= 视口高；导航高亮准确）
    D3 文字入场探针（门户副标 scramble / 3D HUD 解码：中途变化、终态收敛）
    运行：NODE_PATH=... node tests/style-properties.test.js */
@@ -52,6 +52,18 @@ function check(name, cond, detail) {
   check('D1a visible text has no emoji/dingbat', emojiHits.length === 0, emojiHits.join(' | '));
   check('D1b no single-side colored border >= 3px (bracket/tri whitelist)', barHits.length === 0, barHits.slice(0, 3).join(' | '));
   check('D1c no border-radius > 2px rules', radiusHits.length === 0, radiusHits.slice(0, 3).join(' | '));
+  // D1d/e 源文件同步：动效页内联样式必须等于 rhinelab.css / lab-retrofit.*（否则重新注入会回滚修过的样式）
+  {
+    const html = fs.readFileSync(path.join(ROOT, 'assets/starter/motion-lab.html'), 'utf8');
+    const css = fs.readFileSync(path.join(ROOT, 'assets/starter/rhinelab.css'), 'utf8').trimEnd();
+    const rc = fs.readFileSync(path.join(ROOT, 'assets/dossier/lab-retrofit.css'), 'utf8').trimEnd();
+    const rj = fs.readFileSync(path.join(ROOT, 'assets/dossier/lab-retrofit.js'), 'utf8').trimEnd();
+    const m1 = html.match(/<style>\n([\s\S]*?)\n<\/style>/);
+    const m2 = html.match(/<!--LAB-RETROFIT:START-->\n<style>\n([\s\S]*?)\n<\/style>\n<!--LAB-RETROFIT:END-->/);
+    const m3 = html.match(/<!--LAB-RETROFIT:START-->\n<script>\n([\s\S]*?)\n<\/script>\n<!--LAB-RETROFIT:END-->/);
+    check('D1d motion-lab 首块内联样式 === rhinelab.css 源文件', !!m1 && m1[1] === css, m1 ? 'diff' : 'block missing');
+    check('D1e motion-lab 注入块 === lab-retrofit.css / .js 源文件', !!m2 && m2[1] === rc && !!m3 && m3[1] === rj, 'retrofit block diff');
+  }
 })();
 
 (async () => {

@@ -28,7 +28,7 @@
         const rh = document.createElement("div");
         rh.className = "rh";
         const no = document.createElement("span"); no.className = "no"; no.textContent = m[1];
-        const ti = document.createElement("span"); ti.className = "ti"; ti.textContent = m[2];
+        const ti = document.createElement("span"); ti.className = "ti"; ti.innerHTML = h.innerHTML.replace(/^\s*\d{2}\s*\/\s*/, "");
         const fo = document.createElement("span"); fo.className = "fo"; fo.textContent = "P." + String(i + 1).padStart(2, "0");
         rh.append(no, ti, fo);
         sec.insertBefore(rh, h);
@@ -39,7 +39,7 @@
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.4";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.5";
       sec.appendChild(f);
     }
   });
