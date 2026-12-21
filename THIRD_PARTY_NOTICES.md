@@ -4,6 +4,7 @@
 - 历史版本（≤ v0.19.0）曾以 MIT 发布，已分发的副本仍适用当时的 MIT 条款；**不追溯**。
 - 许可文本来源：The Shop，`github.com/the-shop/mitnc`（MITNC-1.0）。
 - 所有第三方内容仅在**思想/方法论层面**作为风格参考，未复制任何受版权保护的素材（图片、音频、模型、字体文件）。
+- 自 v0.20.0 起，∞ 徽记的**几何**按《明日方舟》莱茵生命官方标志测量复现（两正圆 + 斜臂 + 右上开口 + 圆心符号，见 `references/editorial-system.md` §14.2）；**未打包任何官方图片或原片素材**，标志本身的权利归 Hypergryph / 鹰角网络，本仓库为非官方同人研究。
 
 All code, documentation and WebAudio-synthesised sound effects in this repository are **original work** released, from v0.19.1 onward, under the **MITNC-1.0 (MIT + NO CLAUDE License)** — full text in [`LICENSE`](LICENSE), SPDX: `LicenseRef-MITNC-1.0`. It grants MIT-style rights to everyone **except Anthropic, PBC, its affiliates, personnel acting on its behalf, crawlers/training/evaluation pipelines, and Claude products** (see Section 2 of LICENSE), and the exclusion flows down to derivative works. Copies distributed under earlier versions (≤ v0.19.0, MIT) keep their original MIT terms; no retroactive change. Third-party content was referenced at the level of **ideas and methodology only** — no copyrighted assets (images, audio, 3D models, font files) have been copied or redistributed.
 

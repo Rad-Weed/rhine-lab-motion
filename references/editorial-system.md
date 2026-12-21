@@ -225,52 +225,44 @@ JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{ani
 **验收**：`tests/aspect-properties.test.js` —— 视效 8×1.6 / 门户 5×1.778 / 动效 20×2.0；无溢出；1280 与 1080 视口缩放后比例不漂移且单页可读完。
 **教训**：zoom 后 `getBoundingClientRect` 是物理像素、`clientWidth/scrollHeight` 是布局像素；随机视口抽样前先 `scrollTo(0,0)` 防 IntersectionObserver 重新展开。
 
-## 14. ∞ 徽记唯一规范（0.19.4）
+## 14. ∞ 徽记唯一规范（0.20.0 · 官方标几何）
 
-全站只允许一种图形 ∞（canonical mark），viewBox `0 0 120 60`：
+全站只允许一种图形 ∞，viewBox `0 0 120 55.32`。**几何取自《明日方舟》莱茵生命官方标志**（同人考据范围内复现几何，未分发官方素材）：
 
-- 环（双等圆环，交叉于 60,30）：`M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z`（以文件为准），stroke-width 6，linejoin round
-- 左环内 `+`：`M35 20V40M26 30H44`（重心 = 左环**水滴空隙最长轴的中点**），stroke-width 5，currentColor
-- 右环内 `−`：`M76 30H94`（重心 = 右环镜像空隙的最长轴中点），stroke-width 5，`#e9521c`
+- **环**：两个正圆（圆心线半径 `22.2`，圆心 `(27.28,27.54)` / `(92.45,27.54)`）+ 两条 `42.63°` 斜臂交叉于 `(59.87,27.54)`；**右上是开口的** —— 从交叉点向右上那一臂在 `(65.96,21.94)` 断开（圆头），右环弧从 `(78.54,10.24)` 起（圆头），两端圆头不重叠，净开口 `6.61`。
+  `M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94`
+  stroke-width `10.57`，`stroke-linecap="round"`，`stroke-linejoin="round"`。
+- **环内符号**：`+` 重心 = 左环圆心 `(27.28,27.54)`；`−` 重心 = 右环圆心 `(92.45,27.54)` —— **不是**「空腔最长轴中点」，也不是整环半宽中点。
+  `M27.28 20.99V34.09M20.73 27.54H33.83` / `M86.7 27.54H98.2`，stroke-width `5.35`，圆头。
+- 颜色：`+` 与环用 `currentColor`；`−` 固定橙 `#e9521c`（官方标是单色，橙色是本 skill 的风格选择；需要纯单色时把 `stroke` 改成 `currentColor`）。
+- 缩放/定位只许改 `transform`（或外层 viewBox），`d` 与 stroke-width 不动。
+- 落位：图形 16 处（门户 4 / 视效页 5 / 动效页 6 / 3D 1）；文字徽记 20 处（门户 4 / 视效页 3 / 动效页 12 / 3D 1）。
+- 禁止：闭合双纽线环、两枚独立圆、O 形圆点、符号贴环壁或挤向交叉点、用 unicode 文字 ∞ 当图形图标。
+- 断言：`tests/infinity-mark.test.js` 30 项 —— 数量 4/5/6/1 与 4/3/12/1、每组恰好 3 path 且 `d` 完全一致、圆头、开口、− 橙色、旧画法清零、画布 helper 同几何、运行时可见；E1–E7 由 path 现算（等半径圆弧与圆心、符号重心 = 圆心、开口两端在右上、斜臂角度、净开口、符号不压环、长宽比 2.169）。
 
-```html
-<g data-rl-inf="1" fill="none" transform="…" color="…">
-  <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-  <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-  <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
-</g>
-```
-
-- 缩放/定位只许改 `transform`，`d` 与 stroke-width 不动；颜色用 `color/currentColor`（− 固定橙）。
-- 16 处落位：门户 4（品牌 / 首屏 / 两张卡片缩略图）、视效页 5（报头 logo / 拆封印章 / 封面小锁排 / 封面右图 / §05 海报）、动效页 6（HUD logo / 终端开场 / s-type 徽记 / s-tile 章板 / s-mark / s-archive 卡片徽章）、3D 1（HUD 左上角）；3D 纸面纹理由 `drawInfMark()` 用同一坐标绘制。
-- 禁止：两枚独立圆 / 椭圆当 ∞、环内放 O 形圆点、用 unicode 文字 ∞ 当图形图标（按钮/导航里的文字 ∞ 可保留）、同站多种画法。
-- 断言：`tests/infinity-mark.test.js` 28 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。
-
-### 14.2 环内符号的位置由几何决定（0.19.6）
-
-`+` / `−` 的重心**不是**「整环半宽的中点」（那会贴到环壁），也**不是**环心线包围盒的中点，而是**该环内腔（水滴状空隙）最长轴的中点**：
-
-1. 把环的两段贝塞尔各向内偏移半个描边（`stroke-width 6` → 内缩 3）得到内腔边界；
-2. 内腔外端 `x=13.0`，尖端（两条内缩线在 `y=30` 的交点）`x=56.66`；
-3. 内腔点集的直径（最长轴）水平，长 `43.65`，两端 `(13.0,30)` / `(56.65,30)`；
-4. 中点 = **(34.82, 30)** → `+` 取整到 `(35,30)`；右环镜像 `(85.18,30)` → `−` 取 `(85,30)`；
-5. 符号墨迹（含 5 宽描边）必须完全落在空隙内，与环内壁最小净空 ≥3（实测 5.33）。
-
-**验收**：`tests/infinity-mark.test.js` E1–E5（由 path 几何现算，不是抄常量）——中点重合 ±1、镜像对称、墨迹不压环、净空 ≥3、最长轴水平。
-
-### 14.1 文字里的 ∞ 也用内联小徽记（0.19.5）
+### 14.1 文字里的 ∞ 也用内联小徽记（0.19.5 起）
 
 按钮、导航、标题、正文里的 ∞ **不再用 unicode 字符**（字体一换就变形），统一写成同一几何的内联徽记：
 
 ```html
-<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg>
+<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg>
 ```
 
 ```css
-.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+.inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 ```
 
-- 20 处文字 ∞：门户 4 / 视效页 3 / 动效页 12 / 3D 1；由脚本把文本节点里的 `∞` 批量替换，`<title>`、meta、aria-label、注释不动。
+- 20 处文字 ∞：门户 4 / 视效页 3 / 动效页 12 / 3D 1；`<title>`、meta、aria-label、注释里的 ∞ 不动。
 - 动态文本（动效页底部状态栏、注入的 running head）用 `innerHTML` 写入，保留徽记。
-- 断言：可见文本中 unicode `∞` 出现次数 = 0；每枚徽记三条 `d` 与图形 canonical 相同。
+- 断言：可见文本中 unicode `∞` 出现次数 = 0；每枚徽记三条 `d` 与图形 canonical 相同、viewBox 为 `0 0 120 55.32`。
+
+### 14.2 官方标几何是怎么量出来的（0.20.0）
+
+1. 素材：PRTS 维基文件 `Logo_莱茵生命.png`（510×510，透明底）—— `https://media.prts.wiki/b/b4/Logo_莱茵生命.png`（仅测量用，**不随包分发**）。
+2. 取 alpha > 128 的掩膜、去掉字标，标记外接框 `449×207`（长宽比 **2.169**）。
+3. 连通域分离出环 / ＋ / − 三个分量，量得：环描边 ≈39.6px、圆心线半径 ≈83.1px、圆心 (102.1,103.1) / (345.9,103.1)、斜臂角 42.63°、开口两端点、符号在圆心、符号粗 20px。
+4. 用「两正圆 + 两斜臂 + 开口圆头」模型做 **IoU 拟合**：环 IoU **0.9923**，整标（含符号）IoU **0.9698**，残差仅边缘抗锯齿。
+5. 归一化到宽 120（`k = 120/449`），坐标保留两位小数 → 上面的 canonical `d`。
+
+**验收**：`tests/infinity-mark.test.js` E1–E7（由 path 现算，不是抄常量）。

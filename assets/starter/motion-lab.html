@@ -889,9 +889,9 @@ body::before {
 .infinity path { fill: none; }
 .infinity > path { stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
 .infinity > path.op-minus { stroke: var(--rl-orange); }
-.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5; }
-.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5; }
+.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 10.57; stroke-linecap: round; stroke-linejoin: round; }
+.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5.35; stroke-linecap: round; }
+.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5.35; stroke-linecap: round; }
 
 /* ── Registration Dot (aerospace orange signal) ── */
 .reg-dot { width: 14px; height: 14px; border: 1.5px solid var(--rl-mute); border-radius: 50%; display: inline-block; position: relative; }
@@ -1496,8 +1496,8 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
   outline-offset: 2px;
 }
 
-/* 0.19.6 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
-.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+.inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 </style>
 <!--LAB-RETROFIT:START-->
@@ -1680,10 +1680,10 @@ body::before {
         <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
         <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
         <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-        <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
-          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+        <g data-rl-inf="1" fill="none" transform="translate(247 16.08) scale(0.72)">
+          <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+          <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
         </g>
       </svg>
       <div class="b-hdr-title">RHINE LAB TERMINAL / COMPONENTS CONTROL OS</div>
@@ -1731,10 +1731,10 @@ body::before {
   <header class="hud-header">
     <div class="hud-brand">
       <svg class="hud-logo-svg" viewBox="0 0 120 60" aria-hidden="true">
-        <g data-rl-inf="1" fill="none">
-          <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-          <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-          <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+        <g data-rl-inf="1" fill="none" transform="translate(0 2.34)">
+          <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+          <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
         </g>
       </svg>
       <div class="hud-title" data-scramble data-seed="1">RHINE LAB</div>
@@ -1757,7 +1757,7 @@ body::before {
     <div class="demo-nav-util">
       <a class="nav-ext primary" href="index.html">◂ 档案册 DOSSIER</a>
       <a class="nav-ext" href="index.html#s07">◈ PATTERN APPENDIX</a>
-      <a class="nav-ext" href="scene3d.html"><svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> 3D ARCHIVE ROLL ↗</a>
+      <a class="nav-ext" href="scene3d.html"><svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 3D ARCHIVE ROLL ↗</a>
       <span class="demo-nav-meta">CAT. X-001 // 20 MODULES · 21 SFX</span>
       <div class="demo-nav-actions">
         <button type="button" class="rl-btn sm active" id="nav-sfx-toggle" data-sfx-toggle aria-pressed="true">SFX: ON</button>
@@ -1775,7 +1775,7 @@ body::before {
       <a href="#s-warning"><span class="ni">07</span>WARNING</a>
       <a href="#s-glitch"><span class="ni">08</span>GLITCH</a>
       <a href="#s-dark"><span class="ni">09</span>DARK</a>
-      <a href="#s-mark"><span class="ni">10</span><svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> MARK</a>
+      <a href="#s-mark"><span class="ni">10</span><svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> MARK</a>
       <a href="#s-palette"><span class="ni">11</span>PALETTE</a>
       <a href="#s-tile"><span class="ni">12</span>TILE</a>
       <a href="#s-terminal"><span class="ni">13</span>TERMINAL</a>
@@ -1790,7 +1790,7 @@ body::before {
 
   <!-- ══ 00 / 3D ARCHIVE ROLL ══ -->
   <section class="section" id="s-3d">
-    <div class="demo-h">00 / ARCHIVE ROLL 3D <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> 立体档案卷 → 独立渲染页</div>
+    <div class="demo-h">00 / ARCHIVE ROLL 3D <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 立体档案卷 → 独立渲染页</div>
     <div class="dossier" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
       <div class="corners"><span></span><span></span><span></span><span></span></div>
       <svg width="240" height="104" viewBox="0 0 240 104" style="flex:none;background:var(--rl-card);border:1px solid var(--rl-faint);padding:6px" aria-label="420-sheet lemniscate roll schematic">
@@ -1812,7 +1812,7 @@ body::before {
           <span class="chip">4-TIER QUALITY</span>
         </div>
         <p style="margin-top:12px;font-size:13px;line-height:1.95;color:var(--rl-ink-2)">
-          420 页 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> 立体档案卷 · 颗粒合成纸声（Crackle Grains）· 四档自适应画质（HIGH / MID / LOW / ULTRA）。<br>
+          420 页 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 立体档案卷 · 颗粒合成纸声（Crackle Grains）· 四档自适应画质（HIGH / MID / LOW / ULTRA）。<br>
           双纽线层叠纸卷配合悬停抽页与横波传导交互；重渲染场景独立成页，保证本动效手册零 WebGL 开销流畅运行。
         </p>
       </div>
@@ -1824,7 +1824,7 @@ body::before {
   <section class="section" id="s-type">
     <div class="demo-h">01 / TYPOGRAPHY 排版系统与几何徽标</div>
     <div class="section-code">
-      <span class="badge">RL-01 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></span>
+      <span class="badge">RL-01 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></span>
       <span data-scramble data-seed="3">CMPT CTRL // FILE X-001 — COMPONENTS CONTROL SECTION</span>
       <span class="class-tag">CONFIDENTIALITY: BUSINESS USE</span>
     </div>
@@ -1852,13 +1852,13 @@ body::before {
           <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
           <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
           <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-          <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
-            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-            <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-            <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+          <g data-rl-inf="1" fill="none" transform="translate(247 16.08) scale(0.72)">
+            <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+            <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
           </g>
         </svg>
-        <div class="emblem-cap">BESPOKE SVG EMBLEM · DUAL-SPOOL ＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></div>
+        <div class="emblem-cap">BESPOKE SVG EMBLEM · DUAL-SPOOL ＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></div>
       </div>
     </div>
   </section>
@@ -2030,10 +2030,10 @@ body::before {
         <div class="identity">
           <div class="badge-blk">
             <svg viewBox="0 0 120 60" aria-hidden="true">
-              <g data-rl-inf="1" fill="none">
-                <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-                <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-                <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+              <g data-rl-inf="1" fill="none" transform="translate(0 2.34)">
+                <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+                <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+                <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
               </g>
             </svg>
             <small>RHINE · LAB</small>
@@ -2085,7 +2085,7 @@ body::before {
     <div class="demo-h">08 / TRANSITION 故障撕裂转场</div>
     <div class="glitchable" data-glitch="#glitch-btn" id="glitch-demo" style="padding:28px 30px;background:var(--rl-tab);border:1px solid var(--rl-faint)">
       <div class="section-code">
-        <span class="badge">RL-11 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></span>
+        <span class="badge">RL-11 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></span>
         <span>CMPT CTRL // SIGNAL INTRUSION (X-001 → C-023)</span>
       </div>
       <p style="margin-top:12px;font-size:13.5px;color:var(--rl-ink-2);line-height:1.9">
@@ -2100,7 +2100,7 @@ body::before {
     <div class="demo-h">09 / DARK THEME 暗色夜班终端模式</div>
     <div class="dark-theme">
       <div class="section-code">
-        <span class="badge">RL-13 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></span>
+        <span class="badge">RL-13 <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></span>
         <span data-scramble data-seed="12">NIGHT SHIFT TERMINAL // CMPT CTRL</span>
         <span class="class-tag" id="dark-status" style="border-color:rgba(244,241,234,0.25);color:var(--rl-amber)">SESSION // STANDBY</span>
       </div>
@@ -2116,22 +2116,22 @@ body::before {
 
   <!-- ══ 10 / ∞ MARK ══ -->
   <section class="mark-wrap" id="s-mark">
-    <div class="demo-h" style="text-align:center">10 / MARK <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> 精密双纽线笔顺落版</div>
+    <div class="demo-h" style="text-align:center">10 / MARK <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 精密双纽线笔顺落版</div>
     <svg class="infinity" data-mark width="360" height="110" viewBox="0 0 360 110" aria-label="Animated + - = infinity vector mark">
       <path d="M 32 25 L 32 85"/>
       <path d="M 8 55 L 56 55"/>
       <path class="op-minus" d="M 82 55 L 130 55"/>
       <path d="M 156 42 L 204 42"/>
       <path d="M 156 68 L 204 68"/>
-      <g data-rl-inf="1" fill="none" transform="translate(232 25)" color="#141517">
-        <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-        <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-        <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+      <g data-rl-inf="1" fill="none" transform="translate(232 27.34)" color="#141517">
+        <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+        <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
       </g>
     </svg>
     <div class="mark-caption" data-scramble data-seed="9">RHINE LAB // COMPONENTS CONTROL</div>
     <div style="margin-top:16px">
-      <button type="button" class="rl-btn sm accent" id="replay-mark" data-sfx-custom>REPLAY <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> MARK ↻</button>
+      <button type="button" class="rl-btn sm accent" id="replay-mark" data-sfx-custom>REPLAY <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> MARK ↻</button>
     </div>
   </section>
 
@@ -2169,10 +2169,10 @@ body::before {
           <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
           <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
           <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
-          <g data-rl-inf="1" fill="none" transform="translate(247 14.4) scale(0.72)">
-            <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-            <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-            <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+          <g data-rl-inf="1" fill="none" transform="translate(247 16.08) scale(0.72)">
+            <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+            <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
           </g>
         </svg>
       </div>
@@ -2328,7 +2328,7 @@ body::before {
   <section class="section" id="s-credits">
     <div class="demo-h">19 / CREDITS 参考出处与开源许可</div>
     <div class="credits">
-      <b>laiyin-video</b> · 同人逐帧渲染短片「＋−＝<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg>」· <b>AGPL-3.0</b> · <a href="https://github.com/tmc5csxr9m-cpu/laiyin-video" target="_blank" rel="noopener">github</a> · 作者 <a href="https://space.bilibili.com/1535117546" target="_blank" rel="noopener">B站 @1535117546</a><br>
+      <b>laiyin-video</b> · 同人逐帧渲染短片「＋−＝<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg>」· <b>AGPL-3.0</b> · <a href="https://github.com/tmc5csxr9m-cpu/laiyin-video" target="_blank" rel="noopener">github</a> · 作者 <a href="https://space.bilibili.com/1535117546" target="_blank" rel="noopener">B站 @1535117546</a><br>
       <b>RhineLabUI</b> · 交互式 3D 终端复刻 · <b>MIT</b> · <a href="https://github.com/LBEILC/RhineLabUI" target="_blank" rel="noopener">github</a> · <a href="https://rhine.lubeiluchen.cc" target="_blank" rel="noopener">体验站</a> · 作者 <a href="https://space.bilibili.com/40238601" target="_blank" rel="noopener">B站 @40238601</a><br>
       <b>rhine-lab-art</b> · 交互艺术网站 · <a href="https://github.com/reverieach/rhine-lab-art" target="_blank" rel="noopener">github</a> · <a href="https://rhine.reverieach.com" target="_blank" rel="noopener">体验站</a> · 作者 <a href="https://space.bilibili.com/495539214" target="_blank" rel="noopener">B站 @495539214</a><br>
       <b>Multiplane</b> · 无头 HTML 视频渲染器 · <b>Apache-2.0</b> · <a href="https://github.com/LBEILC/Multiplane" target="_blank" rel="noopener">github</a>
@@ -2345,7 +2345,7 @@ body::before {
 <footer class="status-dock" aria-label="Telemetry Status Bar">
   <div class="sd-tag"><i></i><span id="sd-idx">01 / 20</span></div>
   <div class="sd-live">
-    <span class="sd-cn" id="sd-cn">00 / ARCHIVE ROLL 3D <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg> 立体档案卷 → 独立渲染页</span>
+    <span class="sd-cn" id="sd-cn">00 / ARCHIVE ROLL 3D <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 立体档案卷 → 独立渲染页</span>
     <span class="sd-en" id="sd-en">SECTION 00 · CMPT CTRL // RHINE LAB OS</span>
   </div>
   <div class="sd-controls">
@@ -3741,7 +3741,7 @@ if (document.readyState !== "loading") rlActivate();
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.19.6";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.20.0";
       sec.appendChild(f);
     }
   });

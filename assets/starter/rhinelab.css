@@ -881,9 +881,9 @@ body::before {
 .infinity path { fill: none; }
 .infinity > path { stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
 .infinity > path.op-minus { stroke: var(--rl-orange); }
-.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5; }
-.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5; }
+.infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 10.57; stroke-linecap: round; stroke-linejoin: round; }
+.infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5.35; stroke-linecap: round; }
+.infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5.35; stroke-linecap: round; }
 
 /* ── Registration Dot (aerospace orange signal) ── */
 .reg-dot { width: 14px; height: 14px; border: 1.5px solid var(--rl-mute); border-radius: 50%; display: inline-block; position: relative; }
@@ -1488,6 +1488,6 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
   outline-offset: 2px;
 }
 
-/* 0.19.6 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
-.inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
+/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+.inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}

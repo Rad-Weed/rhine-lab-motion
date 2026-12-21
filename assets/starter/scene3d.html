@@ -246,7 +246,7 @@ body{
   .panel{position:static;transform:none!important;opacity:1!important;width:100%;max-width:680px;margin:0 auto;border:1px solid #141517;box-shadow:none;pointer-events:auto}
 }
 
-/* 0.19.6 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 </style>
@@ -264,13 +264,13 @@ body{
   <div class="mark">
     <b>RHINE LAB</b>
     <svg class="inf-svg" viewBox="0 0 120 60" fill="none" aria-hidden="true">
-      <g data-rl-inf="1" fill="none" color="#141517">
-        <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-        <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
-        <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
+      <g data-rl-inf="1" fill="none" transform="translate(0 2.34)" color="#141517">
+        <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
+        <path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/>
       </g>
     </svg>
-    <span class="tag">RL-00 // <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></span>
+    <span class="tag">RL-00 // <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></span>
   </div>
   <div class="sub">
     <strong id="hudTitle" data-s3d-decode>ARCHIVE ROLL // 420 SHEETS · 10 SECTIONS</strong><br>
@@ -633,29 +633,31 @@ function makeData(n) {
 /* 统一 ∞ 徽记绘制：与全站 SVG canonical 同几何（双等圆环 + 左 + 右 −），s=1 时为 120×60 坐标；
    符号重心 = 各环水滴空隙最长轴中点（SVG x=35 / 85 → 居中坐标 -25 / +25） */
 function drawInfMark(c, cx, cy, s, ink, accent) {
+  /* 与全站 SVG canonical 同几何（0.20.0 官方标：两正圆 + 42.63° 斜臂 + 右上开口圆头）；cx,cy 为标记中心 */
+  var R = 22.2, CX_L = 27.28, CX_R = 92.45, CY = 27.54;
+  var A_START = 231.2 * Math.PI / 180, A_JR = 138.87 * Math.PI / 180;
+  var A_JL = 318.87 * Math.PI / 180, A_JL2 = 41.13 * Math.PI / 180;
   c.save();
-  c.translate(cx, cy);
+  c.translate(cx - 60 * s, cy - 27.66 * s);
   c.scale(s, s);
   c.lineJoin = "round";
-  c.lineCap = "butt";
+  c.lineCap = "round";
   c.strokeStyle = ink;
-  c.lineWidth = 6;
+  c.lineWidth = 10.57;
   c.beginPath();
-  c.moveTo(-50, 0);
-  c.bezierCurveTo(-50, -26, -12, -26, 0, 0);
-  c.bezierCurveTo(12, 26, 50, 26, 50, 0);
-  c.bezierCurveTo(50, -26, 12, -26, 0, 0);
-  c.bezierCurveTo(-12, 26, -50, 26, -50, 0);
-  c.closePath();
+  c.arc(CX_R, CY, R, A_START, A_JR, false);   /* 右环：顺时针绕过顶/右/底 */
+  c.lineTo(44, 12.94);                        /* 斜臂 1 → 左环右上交点 */
+  c.arc(CX_L, CY, R, A_JL, A_JL2, true);      /* 左环：逆时针绕过长弧 */
+  c.lineTo(65.96, 21.94);                     /* 斜臂 2 → 断点（圆头） */
   c.stroke();
-  c.lineWidth = 5;
+  c.lineWidth = 5.35;
   c.beginPath();
-  c.moveTo(-25, -10); c.lineTo(-25, 10);
-  c.moveTo(-34, 0); c.lineTo(-16, 0);
+  c.moveTo(27.28, 20.99); c.lineTo(27.28, 34.09);
+  c.moveTo(20.73, 27.54); c.lineTo(33.83, 27.54);
   c.stroke();
   c.strokeStyle = accent;
   c.beginPath();
-  c.moveTo(16, 0); c.lineTo(34, 0);
+  c.moveTo(86.7, 27.54); c.lineTo(98.2, 27.54);
   c.stroke();
   c.restore();
 }

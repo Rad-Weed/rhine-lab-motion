@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.19.6`)
+# Rhine Lab Motion (`v0.20.0`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.19.6-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.20.0-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.20.0 · 2026-12-21** — **∞ 徽记改用官方标几何**：两正圆 + 42.63° 斜臂 + **右上开口（两端圆头）**，环内 `+` / `−` 重心 = **所在环圆心**、圆头；viewBox `0 0 120 55.32`（长宽比 2.169）。几何由 PRTS 维基的官方标志图测量 + IoU 拟合得出（环 0.9923 / 整标 0.9698），全站 16 处图形 + 20 处文字徽记 + 3D 画布同步；断言重写为 E1–E7（由 path 现算），∞ 测试 28→30 项、五套共 123 项全绿。
 > **v0.19.6 · 2026-12-21** — **环内 + / − 重心改为「水滴空隙最长轴中点」**：按几何现算（环描边 6 → 内腔外端 x=13.0、尖端 x=56.66、最长轴 43.65 水平），左环空隙中点 (34.8, 30)、右环镜像 (85.2, 30) → `+` 改 `M35 20V40M26 30H44`、`−` 改 `M76 30H94`（0.19.5 的 30/90 贴环壁过开）；3D 画布 `drawInfMark` 同改；新增几何断言 E1–E5（由 path 现算，非抄常量），∞ 测试 28 项。
 > **v0.19.5 · 2026-12-21** — **文字 ∞ 全部换成内联小徽记 + 环内符号拉开居中**：按钮 / 导航 / 标题 / 正文里的 20 处 unicode ∞（门户 4 / 视效页 3 / 动效页 12 / 3D 1）改用同几何的 `<svg class="inf-glyph">`（1.5em × .75em，动态文本走 innerHTML 保留徽记）；canonical ∞ 的 + / − 移到左右两环的空间正中（`M30 20V40M21 30H39` / `M81 30H99`），间距明显拉开；门户 PNL-01 缩略图的 ∞ 缩小到 0.46 与 ＋−＝ 对齐；`rhinelab.css` 源文件的 `.section-tile` 3px 橙边回归 1px（此前只改了内联样式，重新注入后被风格测试抓到）。新 `tests/infinity-mark.test.js` 23 项 + 样式源同步断言 2 项，五套共 **116 项**全绿。
 > **v0.19.4 · 2026-12-21** — **∞ 徽记唯一规范 + 纸比按页选取**：全站 16 处图形 ∞（门户 4 / 视效页 5 / 动效页 6 / 3D 1）统一为同一 canonical mark（120×60 双等圆环 + 左环 + / 右环 − 橙）—— 修掉 O 形、缺 +/−、不居中、不标准，并清掉门户品牌、档案册报头/封面、动效页 HUD/终端、3D HUD 与纸面纹理里的同类旧画法；3D 画布用 `drawInfMark` 同几何；新 `tests/infinity-mark.test.js` 14 项。纸比不再全站硬锁 16:10，改为**每页内部统一、按内容密度选**：视效 16:10、门户 16:9（首屏 1440×810，1440×900 下 zoom=1）、动效 2:1（1140×570，1280×760 下 zoom=1）—— 减少 0.19.3 的空白与缩字，音效馆 6×3 收紧；五套测试共 **105 项**全绿。
@@ -143,7 +144,7 @@ rhine-lab-motion/
 │   ├── style-properties.test.js# 风格断言 12 项：emoji/色条/圆角 + 源文件同步 + 视口适配 + 动效探针
 │   ├── keyboard-fit.test.js   # 0.19.2 键盘翻页 5 键 × 3 页 + 门户等比适配
 │   ├── aspect-properties.test.js # 0.19.4 每页统一纸比（16:10 / 16:9 / 2:1）：33 部分比例/溢出/缩放 26 项
-│   └── infinity-mark.test.js   # 0.19.6 ∞ 唯一规范：16 图形 + 20 文字徽记同几何 / 环内符号重心 = 空隙最长轴中点（E1–E5 现算）/ 文本 unicode ∞ 为 0，28 项
+│   └── infinity-mark.test.js   # 0.20.0 ∞ 唯一规范（官方标几何）：16 图形 + 20 文字徽记同几何 / 圆头 + 开口 / 符号重心 = 环圆心（E1–E7 现算）/ 文本 unicode ∞ 为 0，30 项
 ├── integrations/
 │   ├── README.md                # Claude / Codex / Cursor / WorkBuddy 适配清单
 │   └── SKILL-PROMPT.txt         # 无 Skill 机制环境的单文件提示词
