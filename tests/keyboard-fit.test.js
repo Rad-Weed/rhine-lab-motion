@@ -97,11 +97,11 @@ function check(name, ok, detail) {
     const rows = [];
     for (const [w, h] of [[1440, 900], [1280, 760], [1080, 620], [1920, 1080]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
-      rows.push(await p.evaluate(() => { const hero=document.querySelector('.hero-scaffold').getBoundingClientRect(); const mh=document.querySelector('.masthead').getBoundingClientRect(); return { zoom: parseFloat(document.body.style.zoom || '1'), sw: document.documentElement.scrollWidth, iw: innerWidth, heroH: Math.round(hero.height), heroBottom: Math.round(hero.top + hero.height + scrollY), mhH: Math.round(mh.height), vh: innerHeight }; }));
+      rows.push(await p.evaluate(() => { const hero=document.querySelector('.hero-scaffold').getBoundingClientRect(); const mh=document.querySelector('.masthead').getBoundingClientRect(); return { zoom: parseFloat(document.body.style.zoom || '1'), sw: document.documentElement.scrollWidth, iw: innerWidth, heroH: Math.round(hero.height), heroBottom: Math.round(hero.top + hero.height + scrollY), mhH: Math.round(mh.height), vh: innerHeight, pan: document.documentElement.classList.contains('rl-pan') }; }));
     }
-    check('portal: 首屏按 1440×810（16:9）等比适配（1440/1920 满尺寸=1，小屏逐级缩小）', rows[0].zoom === 1 && rows[3].zoom === 1 && rows[1].zoom < 1 && rows[2].zoom < rows[1].zoom, rows.map((r) => r.zoom).join(','));
-    check('portal: 首屏 + 报头在 4 个视口内完整落在一屏', rows.every((r) => r.heroBottom <= r.vh + 1), rows.map((r) => Math.round(r.heroBottom) + '/' + r.vh).join(' ; '));
-    check('portal: 各视口无横向溢出', rows.every((r) => r.sw <= r.iw + 1), rows.map((r) => r.sw + '/' + r.iw).join(' ; '));
+    check('portal: 1440/1920 满尺寸=1，1280/1080 落在下限 0.9', rows[0].zoom === 1 && rows[3].zoom === 1 && rows[1].zoom === 0.9 && rows[2].zoom === 0.9, rows.map((r) => r.zoom).join(','));
+    check('portal: 缩放下限 0.9 —— 窄窗口不再把字压小', rows.every((r) => r.zoom >= 0.9), rows.map((r) => r.zoom).join(','));
+    check('portal: 宽窗口无横向溢出；窄窗口允许横向平移（html.rl-pan）', rows.every((r) => r.sw <= r.iw + 1 || r.pan), rows.map((r) => r.sw + '/' + r.iw + (r.pan ? '(pan)' : '')).join(' ; '));
     await p.close();
   }
 

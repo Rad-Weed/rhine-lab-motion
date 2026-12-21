@@ -46,6 +46,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; overscroll-behavior: none; background: #e9e6dd; }
+html.rl-pan{overflow-x:auto}
+html.rl-pan body{overflow-x:visible}
+html.rl-pan body.locked{overflow:hidden}
 
 body {
   background: radial-gradient(130% 80% at 50% -12%, #ece9e0 0%, var(--rl-paper) 54%, #d6d2c6 100%);
@@ -1496,7 +1499,7 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
   outline-offset: 2px;
 }
 
-/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 </style>
@@ -3685,10 +3688,13 @@ function rlActivate() {
 function rlFitPage() {
   const page = document.querySelector(".page");
   if (!page || !("zoom" in page.style)) return;
+  /* 0.20.1：只按宽度等比缩放、下限 0.9；再窄允许横向平移，字号不被压小 */
+  const FLOOR = 0.9, DESIGN_W = 1200, PAD = 24;
   const apply = () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    const z = Math.max(0.62, Math.min(1, (w - 24) / 1200, (h - 24) / 725));
+    const w = window.innerWidth;
+    const z = Math.max(FLOOR, Math.min(1, (w - PAD) / DESIGN_W));
     page.style.zoom = z.toFixed(4);
+    document.documentElement.classList.toggle("rl-pan", w < DESIGN_W * FLOOR + PAD);
   };
   apply();
   window.addEventListener("resize", apply);
@@ -3741,7 +3747,7 @@ if (document.readyState !== "loading") rlActivate();
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.20.0";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.20.1";
       sec.appendChild(f);
     }
   });

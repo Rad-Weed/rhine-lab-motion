@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.20.0</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.20.1</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -40,11 +40,14 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 
 html{scroll-behavior:smooth;overscroll-behavior:none;background:#e9e6dd}
+html.rl-pan{overflow-x:auto}
+html.rl-pan body{overflow-x:visible}
+html.rl-pan body.locked{overflow:hidden}
 body{
   background:radial-gradient(125% 75% at 50% -10%, #ece9e0 0%, var(--bed) 58%, #d4d0c4 100%);
   color:var(--ink);
@@ -63,7 +66,7 @@ body{
   border-bottom:1px solid var(--hair);
 }
 .mh-in{
-  max-width:1440px;margin:0 auto;height:66px;padding:0 36px;
+  width:1440px;min-width:1440px;margin:0 auto;height:66px;padding:0 36px;
   display:flex;align-items:center;gap:28px;
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);flex:none}
@@ -122,9 +125,9 @@ body{
 }
 
 .hero-scaffold{
-  max-width:1440px;margin:0 auto;position:relative;z-index:2;
+  width:1440px;min-width:1440px;margin:0 auto;position:relative;z-index:2;
   display:grid;grid-template-columns:1fr 240px;
-  width:100%;aspect-ratio:16 / 9;  /* 0.19.4 统一纸比：首屏与下方纸页同为 16:9（少留白、字更大） */
+  aspect-ratio:16 / 9;  /* 0.19.4 统一纸比：首屏与下方纸页同为 16:9（少留白、字更大） */
   min-height:600px;
 }
 .hero-main{
@@ -232,7 +235,8 @@ body{
 .rail-launch a span{font-size:8.5px;opacity:.6}
 
 /* ── Main Content Container (12-column editorial sheets) ─────────── */
-.page{max-width:var(--w);margin:0 auto;padding:42px var(--mar) 96px;position:relative;z-index:1}
+/* 0.20.1：固定版心（不随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
+.page{width:var(--w);min-width:var(--w);margin:0 auto;padding:42px var(--mar) 96px;position:relative;z-index:1}
 
 .sheet{
   background:var(--sheet);border:1px solid rgba(20,21,23,.12);
@@ -398,24 +402,6 @@ body.grid-on .grid-ov{opacity:1}
 }
 .grid-ov .cols i{background:rgba(233,82,28,.06);border-left:1px solid rgba(233,82,28,.16);border-right:1px solid rgba(233,82,28,.16)}
 
-@media (max-width:1024px){
-  .mh-in{height:auto;min-height:56px;flex-wrap:wrap;padding:10px 20px;gap:10px 18px}
-  .mh-nav{margin-left:0}
-  .mh-tools{margin-left:auto;border-left:none;padding-left:0;flex-wrap:wrap}
-  .hero-scaffold{grid-template-columns:1fr}
-  .hero-rail{border-left:none;border-top:1px solid var(--d-hair);flex-direction:row;flex-wrap:wrap;align-items:center}
-  .hero-cal-block{display:none}
-  .sec-intro,.panel-grid,.sections-grid,.canon-strip,.diff-grid,.colo{grid-template-columns:1fr}
-  .swatches{grid-template-columns:repeat(4,1fr)}
-}
-@media (max-width:720px){
-  .mh-in{padding:0 18px}
-  .mh-nav{display:none}
-  .page{padding:24px 16px 64px}
-  .sheet{padding:26px 20px 36px}
-  .hero-main{padding:28px 20px 34px}
-  .swatches{grid-template-columns:repeat(2,1fr)}
-}
 </style>
 </head>
 <body>
@@ -432,7 +418,7 @@ body.grid-on .grid-ov{opacity:1}
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.20.0</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.20.1</span>
       </div>
     </a>
 
@@ -460,7 +446,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.20.0</b>
+        <b>CALIBRATED // v0.20.1</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -532,7 +518,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.20.0</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.20.1</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -795,7 +781,7 @@ body.grid-on .grid-ov{opacity:1}
 
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.20.0</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.20.1</span>
     </div>
   </section>
 
@@ -906,11 +892,13 @@ body.grid-on .grid-ov{opacity:1}
 
   /* 门户视口适配：整页等比缩放（宽/高双约束，0.62–1.0） */
   (function fitPortal(){
+    /* 0.20.1：只按宽度等比缩放、下限 0.9；再窄允许横向平移，字号不被压小 */
+    const FLOOR = 0.9, DESIGN_W = 1416, PAD = 24;
     const apply = () => {
-      const w = window.innerWidth, h = window.innerHeight;
-      /* 设计基准：首屏 1440×900（16:10）+ 吸顶报头 ~70；小屏整页等比缩到一屏内 */
-      const z = Math.max(0.62, Math.min(1, (w - 24) / 1416, (h - 20) / 880));
+      const w = window.innerWidth;
+      const z = Math.max(FLOOR, Math.min(1, (w - PAD) / DESIGN_W));
       document.body.style.zoom = z.toFixed(4);
+      document.documentElement.classList.toggle("rl-pan", w < DESIGN_W * FLOOR + PAD);
     };
     apply();
     window.addEventListener("resize", apply);

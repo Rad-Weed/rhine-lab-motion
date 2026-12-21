@@ -90,13 +90,13 @@ function check(name, cond, detail) {
       const m = await p.evaluate(() => {
         const doc = document.getElementById('doc');
         const cover = doc.querySelector('.spread');
-        return { zoom: parseFloat(doc.style.zoom || '1'), coverH: cover.getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, iw: innerWidth };
+        return { zoom: parseFloat(doc.style.zoom || '1'), coverH: cover.getBoundingClientRect().height, vh: innerHeight, sw: document.documentElement.scrollWidth, iw: innerWidth, pan: document.documentElement.classList.contains('rl-pan') };
       });
       rows.push({ w, h, ...m });
     }
-    check('D2a 封面高度 <= 视口高（1280x760 与 1080x620）', rows.filter((r) => r.h <= 760).every((r) => r.coverH <= r.vh + 1), rows.map((r) => r.w + 'x' + r.h + ' z=' + r.zoom + ' cover=' + Math.round(r.coverH)).join(' ; '));
-    check('D2b 小屏等比缩放（1280 与 1080 时 zoom < 1；>=1920 为 1）', rows[1].zoom < 1 && rows[2].zoom < 1 && rows[3].zoom === 1, rows.map((r) => r.zoom).join(','));
-    check('D2c 各视口无横向溢出', rows.every((r) => r.sw <= r.iw + 1), rows.map((r) => r.sw + '/' + r.iw).join(' ; '));
+    check('D2a 版心不被窗口挤压：封面布局高度恒为 738（视觉高度 = 738 × zoom）', rows.every((r) => Math.abs(r.coverH / r.zoom - 738) <= 2), rows.map((r) => r.w + 'x' + r.h + ' z=' + r.zoom + ' layoutH=' + Math.round(r.coverH / r.zoom)).join(' ; '));
+    check('D2b 缩放下限 0.9（1440/1280/1920 为 1，1080 为 0.9）', rows[0].zoom === 1 && rows[1].zoom === 1 && rows[2].zoom === 0.9 && rows[3].zoom === 1, rows.map((r) => r.zoom).join(','));
+    check('D2c 宽窗口无横向溢出；窄窗口允许横向平移（html.rl-pan）', rows.every((r) => r.sw <= r.iw + 1 || r.pan), rows.map((r) => r.sw + '/' + r.iw + (r.pan ? '(pan)' : '')).join(' ; '));
     await p.setViewport({ width: 1280, height: 760 });
     await p.evaluate(() => document.querySelector('#nav a[href="#s04"]').click());
     await sleep(1500);

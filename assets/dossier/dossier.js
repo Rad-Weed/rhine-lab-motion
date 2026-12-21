@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 运行时
-   v0.20.0 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
+   v0.20.1 · 音频总线 / 真45°网点制版 / 拆封 / 入场 / 版式工具
    ══════════════════════════════════════════════════════════════════ */
 
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
@@ -891,10 +891,17 @@ function settleAllImmediate() {
 function initFit() {
   const doc = document.getElementById("doc");
   if (!doc || !("zoom" in doc.style)) return;
+  /* 0.20.1：只按宽度等比缩放（不再受高度约束），下限 0.9 —— 再窄就允许横向平移，
+     保证字号永远不被压到 90% 以下（原先 0.62 会把正文压到 8px）。 */
+  const FLOOR = 0.9, DESIGN_W = 1240, PAD = 40;
+  const mates = () => [document.querySelector(".masthead .inner"), document.querySelector(".grid-overlay .cols")].filter(Boolean);
   const apply = () => {
-    const w = window.innerWidth, h = window.innerHeight;
-    const z = Math.max(0.62, Math.min(1, (w - 40) / 1240, (h - 96) / 760));
-    doc.style.zoom = z.toFixed(4);
+    const w = window.innerWidth;
+    const z = Math.max(FLOOR, Math.min(1, (w - PAD) / DESIGN_W));
+    const zs = z.toFixed(4);
+    doc.style.zoom = zs;
+    mates().forEach((el) => { el.style.zoom = zs; });   /* 报头内层 / 网格层与版心同比例 */
+    document.documentElement.classList.toggle("rl-pan", w < DESIGN_W * FLOOR + PAD);
   };
   apply();
   window.addEventListener("resize", apply);

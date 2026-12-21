@@ -33,6 +33,7 @@ const dossierProbe = () => {
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
     coverH: spreads[0].getBoundingClientRect().height,
+    pan: document.documentElement.classList.contains('rl-pan'),
   };
 };
 const portalProbe = () => {
@@ -45,6 +46,7 @@ const portalProbe = () => {
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
     firstBottom: Math.round(parts[0].getBoundingClientRect().bottom + scrollY),
+    pan: document.documentElement.classList.contains('rl-pan'),
   };
 };
 const motionProbe = () => {
@@ -57,6 +59,7 @@ const motionProbe = () => {
       return { id: s.id, w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight };
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
+    pan: document.documentElement.classList.contains('rl-pan'),
   };
 };
 
@@ -93,8 +96,8 @@ const motionProbe = () => {
     for (const [w, h] of [[1280, 760], [1080, 620], [1920, 1080], [1536, 864]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
       const r = await p.evaluate(dossierProbe);
-      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL && x.over <= 1) && r.zoom <= 1 && r.coverH <= r.vh + 1 && r.sw <= r.iw + 1;
-      check(`A6.[${w}×${h}] 缩放 ${r.zoom} 下比例不漂移、封面入屏、无溢出`, ok, `z=${r.zoom} cover=${Math.round(r.coverH)}/${r.vh}`);
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL && x.over <= 1) && r.zoom <= 1 && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
+      check(`A6.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下比例不漂移、版心不挤压、无内部溢出`, ok, `z=${r.zoom} cover=${Math.round(r.coverH)} pan=${r.pan}`);
     }
     check('A7 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
@@ -110,13 +113,13 @@ const motionProbe = () => {
     check('B1 门户 5 部分（首屏 + 4 纸页）', s.parts.length === 5, s.parts.map((x) => x.id).join(','));
     check('B2 门户 5 部分 ratio 均为 16:9（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL), s.parts.map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' '));
     check('B3 纸页内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.map((x) => x.id + ':' + x.over).join(' '));
-    check('B4 1440×900 无横向溢出、首屏完整入屏', s.sw <= s.iw + 1 && s.firstBottom <= s.vh + 1, `sw=${s.sw}/${s.iw} heroBottom=${s.firstBottom}/${s.vh}`);
+    check('B4 1440×900 无横向溢出且不缩', s.sw <= s.iw + 1 && s.zoom === 1, `sw=${s.sw}/${s.iw} z=${s.zoom}`);
     allRatios.portal.push(...s.parts.map((x) => x.ratio));
     for (const [w, h] of [[1280, 760], [1080, 620], [1920, 1080]]) {
       await p.setViewport({ width: w, height: h }); await sleep(300);
       const r = await p.evaluate(portalProbe);
-      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL && x.over <= 1) && r.zoom <= 1 && r.firstBottom <= r.vh + 1 && r.sw <= r.iw + 1;
-      check(`B5.[${w}×${h}] 缩放 ${r.zoom} 下五部分同为 16:9、首屏入屏`, ok, `z=${r.zoom} heroBottom=${r.firstBottom}/${r.vh}`);
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL && x.over <= 1) && r.zoom <= 1 && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
+      check(`B5.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下五部分同为 16:9、无内部溢出`, ok, `z=${r.zoom} pan=${r.pan}`);
     }
     check('B6 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
@@ -142,8 +145,8 @@ const motionProbe = () => {
       await p.setViewport({ width: w, height: h }); await sleep(350);
       const r = await p.evaluate(motionProbe);
       const maxH = Math.max(...r.parts.map((x) => x.h));
-      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL && x.over <= 1) && r.sw <= r.iw + 1 && maxH <= r.vh - 90;
-      check(`C4.[${w}×${h}] 缩放 ${r.zoom} 下比例不漂移、单页可整屏读完`, ok, `z=${r.zoom} maxPartH=${Math.round(maxH)}/${r.vh}`);
+      const ok = r.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL && x.over <= 1) && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
+      check(`C4.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下比例不漂移、无内部溢出`, ok, `z=${r.zoom} maxPartH=${Math.round(maxH)} pan=${r.pan}`);
     }
     check('C5 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();

@@ -197,13 +197,13 @@ const probeWarning = () => {
           // 最后一块内容底边到文档底的空白高度（设计内 padding，不是大片空白）
           const kids = [...document.body.children].filter((el) => { const cs = getComputedStyle(el); return cs.position !== 'fixed' && el.getBoundingClientRect().height > 0; });
           const lastBottom = Math.max(...kids.map((el) => el.getBoundingClientRect().bottom + scrollY));
-          return { sw: de.scrollWidth, iw: innerWidth, slack: de.scrollHeight - lastBottom };
+          return { sw: de.scrollWidth, iw: innerWidth, slack: de.scrollHeight - lastBottom, pan: de.classList.contains('rl-pan') };
         });
-        if (m.sw > m.iw + 1) horizOk = false;
+        if (m.sw > m.iw + 1 && !m.pan) horizOk = false;
         if (m.slack > slackMax) { slackMax = m.slack; sample = `vw=${vw}`; }
         if (m.slack > 140) horizOk = false;
       }
-      check(`B2.${name} 抽样视口下无横向溢出`, horizOk, `maxBottomSlack=${slackMax.toFixed(0)}px @${sample}`);
+      check(`B2.${name} 抽样视口下无意外横向溢出（窄窗口允许 rl-pan 平移）`, horizOk, `maxBottomSlack=${slackMax.toFixed(0)}px @${sample}`);
       // B3 顶部/底部边界：滚到最顶 scrollY=0，滚到底 scrollY=scrollHeight-innerHeight（无负偏移/超界）
       await p.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; });
       await p.evaluate(() => scrollTo(0, 0));

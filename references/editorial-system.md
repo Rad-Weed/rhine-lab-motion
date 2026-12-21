@@ -202,7 +202,7 @@ assets/starter/index.html      组装后的零外链自包含成品
 JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{animate})`、`barcode(canvas)`、`unseal()`、`scrollToEl(el,done)`（`rhinelab.js` 中对应 `rlSfx`、`rlScramble`、`rlOdometer`、`rlHalftone`）。
 
 
-## 13. 每页统一纸比 + 屏幕适配（0.19.4 修订）
+## 13. 每页统一纸比 + 屏幕适配（0.20.1 修订）
 
 0.19.3 曾全站锁 16:10，结果动效页 20 节（内容高 150–516）被放进 713 高的纸页 —— 大面积空白、字号被迫缩小。0.19.4 改为：**同页所有部分同一纸比，纸比按该页内容密度选**；跨页允许不同。
 
@@ -214,15 +214,20 @@ JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{ani
 | 3D 档案册 | — | 全视口 canvas | — |
 
 - 同页所有部分 `ratio` 相同（±0.012）；内容短 → `justify-content:center`；内容长 → 压内容不撑高（§07 小样 74px）。
-- 适配（整页 zoom，clamp 0.62–1.0）：
+- **适配（0.20.1）**：只按**宽度**等比缩放、下限 **0.9**，再窄就**允许横向平移** —— 字号永远不被压到设计值的 90% 以下。
+  （0.19.x 用「宽高双约束 + 下限 0.62」，窗口一小就把正文压到 8px、微排版 5px，且版心被 `max-width:100%` 挤扁后内容被裁。）
 
-| 页面 | 作用点 | 公式 |
-|---|---|---|
-| 视效页 | `#doc.style.zoom` | `clamp(0.62, 1, min((w-40)/1240, (h-96)/760))` |
-| 门户 | `body.style.zoom` | `clamp(0.62, 1, min((w-24)/1416, (h-20)/880))`（880 = 首屏 810 + 报头 70） |
-| 动效页 | `.page.style.zoom` | `clamp(0.62, 1, min((w-24)/1200, (h-24)/725))`（725 = 纸页 570 + 报头导航 155） |
+| 页面 | 作用点 | 公式 | 版心 |
+|---|---|---|---|
+| 视效页 | `#doc.style.zoom`（报头内层 / 网格层同步） | `clamp(0.9, 1, (w-40)/1240)` | 固定 1180（`min-width`），不随窗口挤压 |
+| 门户 | `body.style.zoom` | `clamp(0.9, 1, (w-24)/1416)` | 首屏 1440 / 纸页 1240 固定 |
+| 动效页 | `.page.style.zoom` | `clamp(0.9, 1, (w-24)/1200)` | 保持流式（不裁切） |
 
-**验收**：`tests/aspect-properties.test.js` —— 视效 8×1.6 / 门户 5×1.778 / 动效 20×2.0；无溢出；1280 与 1080 视口缩放后比例不漂移且单页可读完。
+- 窄窗口（宽度 < 设计宽 × 0.9）给 `<html>` 加 `rl-pan`：`html.rl-pan{overflow-x:auto}` + `html.rl-pan body{overflow-x:visible}`，页面可横向滚动，版式与字号不变。
+- **不再有视口宽度媒体查询**：版心固定后，`@media (max-width:…)` 只会把固定版心挤乱（纸比漂移、内容被裁），已从三页移除。
+- 纵向不再强求「一屏放完」：整页高度超过视口就正常滚动。
+
+**验收**：`tests/aspect-properties.test.js` —— 视效 8×1.6 / 门户 5×1.778 / 动效 20×2.0；各视口 `zoom ≥ 0.9`、比例不漂移、无内部溢出；宽窗口无横向溢出、窄窗口 `rl-pan`。
 **教训**：zoom 后 `getBoundingClientRect` 是物理像素、`clientWidth/scrollHeight` 是布局像素；随机视口抽样前先 `scrollTo(0,0)` 防 IntersectionObserver 重新展开。
 
 ## 14. ∞ 徽记唯一规范（0.20.0 · 官方标几何）

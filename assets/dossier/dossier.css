@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 印刷档案系统
-   v0.20.0 · 母题：一册被投影到屏幕上的印刷档案
+   v0.20.1 · 母题：一册被投影到屏幕上的印刷档案
    纸是基底，墨是内容，屏幕只追加“时间”与“光”
    ══════════════════════════════════════════════════════════════════ */
 
@@ -33,6 +33,9 @@
 
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;overscroll-behavior:none;background:#e9e6dd}
+html.rl-pan{overflow-x:auto}
+html.rl-pan body{overflow-x:visible}
+html.rl-pan body.locked{overflow:hidden}
 body{
   color:var(--ink);
   font-family:var(--f-sans);
@@ -58,7 +61,7 @@ body::before{
   border-bottom:1px solid var(--hair);
 }
 .masthead .inner{
-  width:var(--page-w);max-width:calc(100% - 32px);margin:0 auto;
+  width:var(--page-w);min-width:var(--page-w);margin:0 auto;
   display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 0;
 }
 .logo{
@@ -124,7 +127,8 @@ body::before{
 
 /* ── 纸页 ──────────────────────────────────────────────────── */
 .doc{
-  width:var(--page-w);max-width:calc(100% - 32px);margin:26px auto 0;
+  /* 0.20.1：固定版心（不再随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
+  width:var(--page-w);min-width:var(--page-w);margin:26px auto 0;
   position:relative;z-index:1;
 }
 .spread{
@@ -179,10 +183,6 @@ body::before{
 .c1-12{grid-column:1/13}.c2-12{grid-column:2/13}.c1-6{grid-column:1/7}.c1-5{grid-column:1/6}.c1-4{grid-column:1/5}.c1-7{grid-column:1/8}
 .c6-12{grid-column:6/13}.c7-12{grid-column:7/13}.c8-12{grid-column:8/13}
 .c9-12{grid-column:9/13}.c4-7{grid-column:4/8}.c8-11{grid-column:8/12}
-@media (max-width:900px){
-  .g{grid-template-columns:1fr}
-  .g > *{grid-column:1/-1 !important}
-}
 
 /* ── 字阶（含字距光学曲线）────────────────────────────────── */
 .t-cover{font:700 clamp(58px,10.2vw,144px)/.90 var(--f-disp);letter-spacing:-.035em}
@@ -454,7 +454,7 @@ body::before{
 .grid-overlay{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}
 body.grid-on .grid-overlay{opacity:1}
 .grid-overlay .cols{
-  width:var(--page-w);max-width:calc(100% - 32px);height:100%;margin:0 auto;
+  width:var(--page-w);min-width:var(--page-w);height:100%;margin:0 auto;
   display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gutter);
   border-left:1px solid rgba(233,82,28,.28);border-right:1px solid rgba(233,82,28,.28);
 }
@@ -477,24 +477,12 @@ body.grid-on .grid-overlay{opacity:1}
   [data-rev]{opacity:1;transform:none;filter:none;transition:none}
   .unseal,.unseal .band,.unseal .seal{transition:none}
 }
-@media (max-width:1100px){
-  .mh-sub{display:none}
-}
-@media (max-width:940px){
-  .mh-nav{flex-wrap:wrap}
-}
-@media (max-width:760px){
-  .mh-util .mh-spread{display:none}
-  .spread{padding:26px 20px 56px}
-  :root{--mar:20px}
-  .binding,.fold,.unseal-rail,.kraft-tape{display:none}
-}
 
 /* 封面关键词行 */
 .cv-kw{display:flex;gap:14px;align-items:baseline;border-top:1px solid var(--hair);margin-top:24px;padding-top:9px;flex-wrap:wrap}
 .cv-kw span:first-child{font:600 8.5px/1 var(--f-mono);letter-spacing:.24em;color:var(--mute)}
 .cv-kw span:last-child{font:500 8.5px/1.5 var(--f-mono);letter-spacing:.16em;color:var(--ink-2)}
 
-/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}

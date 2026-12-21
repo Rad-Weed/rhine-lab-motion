@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RHINE LAB — ARCHIVE DOSSIER / 档案集成 第一卷</title>
-<meta name="description" content="莱茵生命风格印刷档案册 v0.20.0：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
+<meta name="description" content="莱茵生命风格印刷档案册 v0.20.1：总设十科、真 45° 网点制版、建筑感拆封与 WebAudio 实时合成音效。非官方同人作品。">
 <style>
 __INLINE_CSS__
 </style>
@@ -27,10 +27,6 @@ __INLINE_CSS__
 .cover-body{
   display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);
   gap:64px;margin-top:20px;align-items:start;
-}
-@media (max-width:900px){
-  .cover-body{grid-template-columns:1fr;gap:32px}
-  .cover-wm,.cover-cross{display:none}
 }
 .cv-rule{height:1px;background:var(--ink);margin:18px 0 13px}
 .cv-lockup{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -75,10 +71,6 @@ __INLINE_CSS__
 .abstract{margin-top:22px;padding-top:14px;border-top:1px solid var(--ink)}
 .abstract-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .abstract-cols .t-body{text-indent:0;margin-top:0;word-break:keep-all;overflow-wrap:break-word}
-@media (max-width:760px){
-  .abstract-cols{grid-template-columns:1fr;gap:12px}
-  .ix-row .en{display:none}
-}
 
 .big-no{text-align:right}
 .big-no .t-outline{display:block;margin-top:4px;line-height:.84}
@@ -103,7 +95,6 @@ __INLINE_CSS__
 
 /* 正文跨栏 */
 .body-cols{column-count:2;column-gap:30px}
-@media (max-width:760px){.body-cols{column-count:1}}
 .dropcap::first-letter{
   float:left;font:700 54px/.86 var(--f-disp);margin:4px 8px 0 0;color:var(--ink);
   letter-spacing:-.03em;
@@ -121,7 +112,6 @@ __INLINE_CSS__
 
 /* 图版集（对齐清晰无错位遮挡） */
 .plates{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
-@media (max-width:760px){.plates{grid-template-columns:1fr}}
 
 /* 海报版（Carbon Slate + 精密几何 SVG 标志） */
 .poster-emblem-wrap{margin:28px 0 12px;position:relative}
@@ -131,20 +121,14 @@ __INLINE_CSS__
   margin-top:34px;border-top:1px solid rgba(244,241,234,.22);padding-top:16px;
   padding-right:210px;
 }
-@media (max-width:920px){.poster .cap-grid{grid-template-columns:repeat(2,1fr);padding-right:0}}
 .poster .cap-grid div{font:500 8.5px/1.9 var(--f-mono);letter-spacing:.15em;color:rgba(244,241,234,.64);text-transform:uppercase}
 .poster .cap-grid b{display:block;color:var(--inv);letter-spacing:.22em;margin-bottom:4px}
 .poster .p-seal{position:absolute;right:56px;top:102px;transform:rotate(7deg);z-index:3}
 .poster .p-seal .stamp{border-color:var(--accent);color:var(--accent);mix-blend-mode:screen;opacity:.92}
 .poster .sticker{background:#f6f4ee;right:56px;bottom:50px;transform:rotate(-4.5deg)}
-@media (max-width:920px){
-  .poster .p-seal{position:static;margin-top:16px;display:inline-block}
-  .poster .sticker{position:static;margin-top:16px;display:inline-block}
-}
 
 /* 版权页 */
 .colo{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:8px}
-@media (max-width:820px){.colo{grid-template-columns:repeat(2,1fr)}}
 .colo h4{font:600 8.5px/1 var(--f-mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .colo p,.colo li{font:500 9.5px/1.95 var(--f-mono);letter-spacing:.04em;color:var(--ink-2);list-style:none}
 .colo a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent)}
@@ -253,7 +237,6 @@ __INLINE_CSS__
 #s07 .ap-t figcaption{margin-top:4px;gap:1px}
 #s07 .ap-anno{margin-top:8px;line-height:1.6}
 
-@media (max-width:900px){.ap-grid{grid-template-columns:repeat(2,1fr)}.ap-matrix{grid-template-columns:1fr}}
 </style>
 <script>
 /* 防白屏保险：主脚本若异常，8 秒后强制拆封并显示全部内容 */
@@ -737,11 +720,11 @@ setTimeout(function () {
 
   <!-- ══════════ 06 版权页 ══════════ -->
   <section class="spread" id="s06">
-    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.20.0</span></div>
+    <div class="rh"><span class="no">06</span><span class="ti">COLOPHON / 版权页</span><span class="en">HRI · PRINT SPECIFICATION · v0.20.1</span></div>
     <div class="colo" data-rev>
       <div>
         <h4>出版 / ISSUE</h4>
-        <p>RHINE LAB.LLC · v0.20.0<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
+        <p>RHINE LAB.LLC · v0.20.1<br>Archive X-001 &amp; C-023<br>10 Rhine Lab Sections<br>REV. 07 · 2026.10.21</p>
       </div>
       <div>
         <h4>印刷 / PRINT</h4>
@@ -777,12 +760,12 @@ setTimeout(function () {
     </div>
 
     <div class="disc" data-rev style="--d:180ms">
-      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.20.0 · 单文件自包含），与官方无隶属关系；
+      《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本页为非官方同人风格演示（v0.20.1 · 单文件自包含），与官方无隶属关系；
       页面中的实验编号、观测数值与结论均为虚构。21 路音效由 WebAudio 实时合成，未使用任何原片采样；
       字体优先使用系统字体，未分发任何商业字体文件。
     </div>
     <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px;gap:16px;flex-wrap:wrap">
-      <div class="t-micro">RHINE LAB ARCHIVE · v0.20.0 · SINGLE-FILE SELF-CONTAINED</div>
+      <div class="t-micro">RHINE LAB ARCHIVE · v0.20.1 · SINGLE-FILE SELF-CONTAINED</div>
       <canvas data-barcode="RL-X000-REV07" width="300" height="56" style="width:150px;height:auto"></canvas>
     </div>
     <div class="folio">P.42 — COLOPHON</div>
@@ -807,7 +790,7 @@ setTimeout(function () {
     <div class="ap-matrix" data-rev style="--d:120ms">
       <div class="ap-mx"><b>明日方舟官网</b><span class="ap-src">ak.hypergryph.com</span><p>黑场 <i class="sw" style="background:#0d0d0f"></i> + 唯一高亮青 <code>#18D1FF</code>；巨型裁切字、对角菱形线框、右功能轨、<code>00 // 05</code> 页码。</p></div>
       <div class="ap-mx"><b>泰拉记事社</b><span class="ap-src">comic.hypergryph.com/terra-historicus</span><p>冷纸 <i class="sw" style="background:#f7f7f7"></i> + 朱红 <code>#B0243B</code>；桌面透视纸、旋转印章、章节胶囊、唯一实心 CTA。</p></div>
-      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.20.0</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></code>。</p></div>
+      <div class="ap-mx hot"><b>莱茵生命（本册）</b><span class="ap-src">RHINE LAB / v0.20.1</span><p>暖纸 <i class="sw" style="background:#f6f4ee"></i> + 深碳 <i class="sw" style="background:#0e1114"></i> + 航天橙 <code>#E9521C</code>；1px 发丝线、总设十科、45° 网点、<code>＋ − ＝ <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg></code>。</p></div>
     </div>
 
     <div class="ap-grid">

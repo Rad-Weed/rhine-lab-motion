@@ -38,6 +38,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; overscroll-behavior: none; background: #e9e6dd; }
+html.rl-pan{overflow-x:auto}
+html.rl-pan body{overflow-x:visible}
+html.rl-pan body.locked{overflow:hidden}
 
 body {
   background: radial-gradient(130% 80% at 50% -12%, #ece9e0 0%, var(--rl-paper) 54%, #d6d2c6 100%);
@@ -1488,6 +1491,6 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
   outline-offset: 2px;
 }
 
-/* 0.20.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
