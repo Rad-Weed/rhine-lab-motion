@@ -230,28 +230,40 @@ JS API：`sfx(name)`、`scramble(el)`、`ode(el,to,dec)`、`halftone(canvas,{ani
 全站只允许一种图形 ∞（canonical mark），viewBox `0 0 120 60`：
 
 - 环（双等圆环，交叉于 60,30）：`M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z`（以文件为准），stroke-width 6，linejoin round
-- 左环内 `+`：`M30 20V40M21 30H39`（居于左环空间正中），stroke-width 5，currentColor
-- 右环内 `−`：`M81 30H99`（居于右环空间正中，与 + 明显拉开），stroke-width 5，`#e9521c`
+- 左环内 `+`：`M35 20V40M26 30H44`（重心 = 左环**水滴空隙最长轴的中点**），stroke-width 5，currentColor
+- 右环内 `−`：`M76 30H94`（重心 = 右环镜像空隙的最长轴中点），stroke-width 5，`#e9521c`
 
 ```html
 <g data-rl-inf="1" fill="none" transform="…" color="…">
   <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-  <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
-  <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
+  <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
+  <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
 </g>
 ```
 
 - 缩放/定位只许改 `transform`，`d` 与 stroke-width 不动；颜色用 `color/currentColor`（− 固定橙）。
 - 16 处落位：门户 4（品牌 / 首屏 / 两张卡片缩略图）、视效页 5（报头 logo / 拆封印章 / 封面小锁排 / 封面右图 / §05 海报）、动效页 6（HUD logo / 终端开场 / s-type 徽记 / s-tile 章板 / s-mark / s-archive 卡片徽章）、3D 1（HUD 左上角）；3D 纸面纹理由 `drawInfMark()` 用同一坐标绘制。
 - 禁止：两枚独立圆 / 椭圆当 ∞、环内放 O 形圆点、用 unicode 文字 ∞ 当图形图标（按钮/导航里的文字 ∞ 可保留）、同站多种画法。
-- 断言：`tests/infinity-mark.test.js` 23 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。
+- 断言：`tests/infinity-mark.test.js` 28 项 —— 每文件数量 4/5/6/1、16 组每条恰好 3 path 且 `d` 完全一致、− 橙色、旧画法签名清零、画布 helper 同几何、运行时可见。
+
+### 14.2 环内符号的位置由几何决定（0.19.6）
+
+`+` / `−` 的重心**不是**「整环半宽的中点」（那会贴到环壁），也**不是**环心线包围盒的中点，而是**该环内腔（水滴状空隙）最长轴的中点**：
+
+1. 把环的两段贝塞尔各向内偏移半个描边（`stroke-width 6` → 内缩 3）得到内腔边界；
+2. 内腔外端 `x=13.0`，尖端（两条内缩线在 `y=30` 的交点）`x=56.66`；
+3. 内腔点集的直径（最长轴）水平，长 `43.65`，两端 `(13.0,30)` / `(56.65,30)`；
+4. 中点 = **(34.82, 30)** → `+` 取整到 `(35,30)`；右环镜像 `(85.18,30)` → `−` 取 `(85,30)`；
+5. 符号墨迹（含 5 宽描边）必须完全落在空隙内，与环内壁最小净空 ≥3（实测 5.33）。
+
+**验收**：`tests/infinity-mark.test.js` E1–E5（由 path 几何现算，不是抄常量）——中点重合 ±1、镜像对称、墨迹不压环、净空 ≥3、最长轴水平。
 
 ### 14.1 文字里的 ∞ 也用内联小徽记（0.19.5）
 
 按钮、导航、标题、正文里的 ∞ **不再用 unicode 字符**（字体一换就变形），统一写成同一几何的内联徽记：
 
 ```html
-<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg>
+<svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg>
 ```
 
 ```css

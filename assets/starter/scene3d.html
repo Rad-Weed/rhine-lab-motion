@@ -246,7 +246,7 @@ body{
   .panel{position:static;transform:none!important;opacity:1!important;width:100%;max-width:680px;margin:0 auto;border:1px solid #141517;box-shadow:none;pointer-events:auto}
 }
 
-/* 0.19.5 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.19.6 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 </style>
@@ -266,11 +266,11 @@ body{
     <svg class="inf-svg" viewBox="0 0 120 60" fill="none" aria-hidden="true">
       <g data-rl-inf="1" fill="none" color="#141517">
         <path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
-        <path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/>
-        <path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/>
+        <path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/>
+        <path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/>
       </g>
     </svg>
-    <span class="tag">RL-00 // <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M30 20V40M21 30H39" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M81 30H99" stroke="#e9521c" stroke-width="5"/></svg></span>
+    <span class="tag">RL-00 // <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 60" aria-hidden="true"><path class="inf-loop" d="M10 30C10 4 48 4 60 30C72 56 110 56 110 30C110 4 72 4 60 30C48 56 10 56 10 30Z" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path class="inf-plus" d="M35 20V40M26 30H44" stroke="currentColor" stroke-width="5"/><path class="inf-minus" d="M76 30H94" stroke="#e9521c" stroke-width="5"/></svg></span>
   </div>
   <div class="sub">
     <strong id="hudTitle" data-s3d-decode>ARCHIVE ROLL // 420 SHEETS · 10 SECTIONS</strong><br>
@@ -630,7 +630,8 @@ function makeData(n) {
 }
 
 /* ── 抽出单页高精度贴图 ───────────────────────────────────── */
-/* 统一 ∞ 徽记绘制：与全站 SVG canonical 同几何（双等圆环 + 左 + 右 −），s=1 时为 120×60 坐标 */
+/* 统一 ∞ 徽记绘制：与全站 SVG canonical 同几何（双等圆环 + 左 + 右 −），s=1 时为 120×60 坐标；
+   符号重心 = 各环水滴空隙最长轴中点（SVG x=35 / 85 → 居中坐标 -25 / +25） */
 function drawInfMark(c, cx, cy, s, ink, accent) {
   c.save();
   c.translate(cx, cy);
@@ -649,12 +650,12 @@ function drawInfMark(c, cx, cy, s, ink, accent) {
   c.stroke();
   c.lineWidth = 5;
   c.beginPath();
-  c.moveTo(-30, -10); c.lineTo(-30, 10);
-  c.moveTo(-39, 0); c.lineTo(-21, 0);
+  c.moveTo(-25, -10); c.lineTo(-25, 10);
+  c.moveTo(-34, 0); c.lineTo(-16, 0);
   c.stroke();
   c.strokeStyle = accent;
   c.beginPath();
-  c.moveTo(21, 0); c.lineTo(39, 0);
+  c.moveTo(16, 0); c.lineTo(34, 0);
   c.stroke();
   c.restore();
 }
