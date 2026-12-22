@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════════════════════════
    RHINE LAB — ARCHIVE DOSSIER / 印刷档案系统
-   v0.20.1 · 母题：一册被投影到屏幕上的印刷档案
+   v0.21.0 · 母题：一册被投影到屏幕上的印刷档案
    纸是基底，墨是内容，屏幕只追加“时间”与“光”
    ══════════════════════════════════════════════════════════════════ */
 
@@ -127,7 +127,7 @@ body::before{
 
 /* ── 纸页 ──────────────────────────────────────────────────── */
 .doc{
-  /* 0.20.1：固定版心（不再随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
+  /* 0.21.0：固定版心（不再随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
   width:var(--page-w);min-width:var(--page-w);margin:26px auto 0;
   position:relative;z-index:1;
 }
@@ -483,6 +483,6 @@ body.grid-on .grid-overlay{opacity:1}
 .cv-kw span:first-child{font:600 8.5px/1 var(--f-mono);letter-spacing:.24em;color:var(--mute)}
 .cv-kw span:last-child{font:500 8.5px/1.5 var(--f-mono);letter-spacing:.16em;color:var(--ink-2)}
 
-/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.21.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}

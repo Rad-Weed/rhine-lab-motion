@@ -39,7 +39,7 @@
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.20.1";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.21.0";
       sec.appendChild(f);
     }
   });

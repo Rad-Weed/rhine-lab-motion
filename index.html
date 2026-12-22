@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RHINE LAB — Editorial &amp; Motion Design System · v0.20.1</title>
+<title>RHINE LAB — Editorial &amp; Motion Design System · v0.21.0</title>
 <meta name="description" content="《明日方舟》莱茵生命（非官方同人）视觉与动效设计系统：印刷档案册、动效手册、∞ 立体档案卷与官方母题对照板。">
 <style>
 :root{
@@ -40,7 +40,7 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.21.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 
@@ -235,7 +235,7 @@ body{
 .rail-launch a span{font-size:8.5px;opacity:.6}
 
 /* ── Main Content Container (12-column editorial sheets) ─────────── */
-/* 0.20.1：固定版心（不随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
+/* 0.21.0：固定版心（不随窗口挤压），窄窗口靠 zoom 下限 0.9 + 横向平移 */
 .page{width:var(--w);min-width:var(--w);margin:0 auto;padding:42px var(--mar) 96px;position:relative;z-index:1}
 
 .sheet{
@@ -360,6 +360,18 @@ body{
 .diff-col p{font:400 12px/1.8 var(--f-sans);opacity:.82}
 
 .swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+/* ── 0.21.0 门户纸页底部规格面板（flex 吸收留白，与动效页 SPEC 同语言）── */
+.sheet-board{flex:1 1 auto;min-height:112px;max-height:240px;margin-top:22px;display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);
+  border:1px solid var(--hair);background:#fff}
+.sheet-board.tall{max-height:300px}
+.sheet-board > div{display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px 15px;min-width:0;
+  border-right:1px solid var(--hair-2);border-bottom:1px solid var(--hair-2)}
+.sheet-board > div:nth-child(4n){border-right:none}
+.sheet-board > div:nth-last-child(-n+4){border-bottom:none}
+.sheet-board b{font:700 9px/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+.sheet-board p{margin:0;font:500 12.5px/1.55 var(--f-sans);color:var(--ink)}
+.sheet-board code{font:500 10.5px/1.7 var(--f-mono);color:var(--ink-2)}
 .sw{
   border:1px solid var(--hair);background:#fff;padding:8px;cursor:pointer;text-align:left;
   transition:border-color .2s,transform .2s;font-family:inherit;
@@ -418,7 +430,7 @@ body.grid-on .grid-ov{opacity:1}
       </svg>
       <div class="brand-txt">
         <b>RHINE LAB</b>
-        <span>DESIGN &amp; MOTION SYSTEM · v0.20.1</span>
+        <span>DESIGN &amp; MOTION SYSTEM · v0.21.0</span>
       </div>
     </a>
 
@@ -446,7 +458,7 @@ body.grid-on .grid-ov{opacity:1}
       <div class="hero-bleed-stroke" aria-hidden="true">RHINE LAB</div>
 
       <div class="hero-cal-block">
-        <b>CALIBRATED // v0.20.1</b>
+        <b>CALIBRATED // v0.21.0</b>
         <span>COLUMBIA TRIMOUNTS<br>EDITORIAL + CASSETTE FUI</span>
       </div>
 
@@ -518,7 +530,7 @@ body.grid-on .grid-ov{opacity:1}
       </div>
 
       <dl class="rail-specs">
-        <div><dt>RELEASE</dt><dd class="hot">v0.20.1</dd></div>
+        <div><dt>RELEASE</dt><dd class="hot">v0.21.0</dd></div>
         <div><dt>SHEETS (3D)</dt><dd>420</dd></div>
         <div><dt>SECTIONS</dt><dd>10 CORPS</dd></div>
         <div><dt>HALFTONE</dt><dd>45° TRUE</dd></div>
@@ -740,6 +752,16 @@ body.grid-on .grid-ov{opacity:1}
       <button class="sw" type="button" data-freq="622.25"><i style="background:#0e1114"></i><b>CARBON</b><span>#0e1114</span></button>
       <button class="sw" type="button" data-freq="659.25"><i style="background:#d4a259"></i><b>AMBER</b><span>#d4a259</span></button>
     </div>
+    <div class="sheet-board" aria-label="谱系取舍与色彩纪律">
+      <div><b>借用 / Borrow</b><p>1px 结构线框 · 双语堆叠导航 · 右栏裁切大页码</p></div>
+      <div><b>舍弃 / Drop</b><p>紫粉霓虹 · 发光边框 · 玻璃拟态卡片</p></div>
+      <div><b>色彩 / Color</b><p>橙 #e9521c ≤ 5% 面积；朱红 #b0243b 只做归档印记</p></div>
+      <div><b>字体 / Type</b><p>思源黑体排中文；Novecento / Oswald / Bender 排拉丁与数据</p></div>
+      <div><b>纸面 / Paper</b><p>#f6f4ee 暖白实验纸 · 深碳 #0e1114 · 灰阶五档</p></div>
+      <div><b>网点 / Halftone</b><p>真 45° 旋转网格 · 四套工程图版</p></div>
+      <div><b>动效 / Motion</b><p>默认 .3s 微交互 · 位移 .4s 定制曲线</p></div>
+      <div><b>点击 / Interact</b><p>点色块合成和弦（WebAudio）· 默认静音</p></div>
+    </div>
   </section>
 
   <!-- ══ 04: INSTALL & CREDITS ══ -->
@@ -779,9 +801,24 @@ body.grid-on .grid-ov{opacity:1}
       </div>
     </div>
 
+    <div class="sheet-board tall" aria-label="许可、构建与验收">
+      <div><b>License</b><p>MITNC-1.0（MIT + NO CLAUDE）· 排除 Anthropic 关联方与训练管线</p></div>
+      <div><b>Assets</b><p>零外部依赖 · 无官方图片 / 字体 / 原片音频</p></div>
+      <div><b>Build</b><p>单文件 HTML · 无需构建或本地服务器 · 现代浏览器</p></div>
+      <div><b>Tests</b><p>五套属性测试 123 项：纸比 / 键盘 / 无穷号几何 / 字体下限 / 滚动</p></div>
+      <div><b>Version</b><p>v0.21.0 · 2026-12-22 · 纸页 SPEC 面板重排</p></div>
+      <div><b>Pages</b><p>01 视效页 · 02 动效页 · 03 3D 档案册 + 本门户</p></div>
+      <div><b>Skill</b><p>SKILL.md + references×8 + assets（25 文件）</p></div>
+      <div><b>Channel</b><p>GitHub Issues / Discussions 反馈</p></div>
+      <div><b>Fonts</b><p>思源黑体 / 苹方 / JetBrains Mono（系统字体，不打包）</p></div>
+      <div><b>Audio</b><p>21 路 WebAudio 实时合成 · 默认静音</p></div>
+      <div><b>Privacy</b><p>无统计、无追踪、无第三方请求（Pages 静态托管）</p></div>
+      <div><b>Note</b><p>非官方同人研究 · 与鹰角网络无隶属关系</p></div>
+    </div>
+
     <div class="disc">
       <span>《明日方舟》莱茵生命 © Hypergryph / 鹰角网络。本项目为非官方同人设计语言研究，与官方无隶属关系；不包含官方美术、字体或原片音频采样。</span>
-      <span>POWERED BY RHINE LAB MOTION · v0.20.1</span>
+      <span>POWERED BY RHINE LAB MOTION · v0.21.0</span>
     </div>
   </section>
 
@@ -892,7 +929,7 @@ body.grid-on .grid-ov{opacity:1}
 
   /* 门户视口适配：整页等比缩放（宽/高双约束，0.62–1.0） */
   (function fitPortal(){
-    /* 0.20.1：只按宽度等比缩放、下限 0.9；再窄允许横向平移，字号不被压小 */
+    /* 0.21.0：只按宽度等比缩放、下限 0.9；再窄允许横向平移，字号不被压小 */
     const FLOOR = 0.9, DESIGN_W = 1416, PAD = 24;
     const apply = () => {
       const w = window.innerWidth;

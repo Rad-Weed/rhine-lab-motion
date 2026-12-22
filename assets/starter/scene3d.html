@@ -246,7 +246,7 @@ body{
   .panel{position:static;transform:none!important;opacity:1!important;width:100%;max-width:680px;margin:0 auto;border:1px solid #141517;box-shadow:none;pointer-events:auto}
 }
 
-/* 0.20.1 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
+/* 0.21.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.75em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
 </style>
@@ -633,7 +633,7 @@ function makeData(n) {
 /* 统一 ∞ 徽记绘制：与全站 SVG canonical 同几何（双等圆环 + 左 + 右 −），s=1 时为 120×60 坐标；
    符号重心 = 各环水滴空隙最长轴中点（SVG x=35 / 85 → 居中坐标 -25 / +25） */
 function drawInfMark(c, cx, cy, s, ink, accent) {
-  /* 与全站 SVG canonical 同几何（0.20.1 官方标：两正圆 + 42.63° 斜臂 + 右上开口圆头）；cx,cy 为标记中心 */
+  /* 与全站 SVG canonical 同几何（0.21.0 官方标：两正圆 + 42.63° 斜臂 + 右上开口圆头）；cx,cy 为标记中心 */
   var R = 22.2, CX_L = 27.28, CX_R = 92.45, CY = 27.54;
   var A_START = 231.2 * Math.PI / 180, A_JR = 138.87 * Math.PI / 180;
   var A_JL = 318.87 * Math.PI / 180, A_JL2 = 41.13 * Math.PI / 180;

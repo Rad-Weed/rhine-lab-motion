@@ -1,6 +1,6 @@
-# Rhine Lab Motion (`v0.20.1`)
+# Rhine Lab Motion (`v0.21.0`)
 
-[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.20.1-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+[![Live Demo](https://img.shields.io/badge/demo-online%20%E5%9C%A8%E7%BA%BF%E8%AF%95%E7%94%A8-brightgreen)](https://rad-weed.github.io/rhine-lab-motion/) [![Version](https://img.shields.io/badge/version-0.21.0-orange)]() [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **莱茵生命 · 视觉与动效档案系统** —— 为 AI Coding Agent（Claude Code / Codex / Cursor / OpenCode / WorkBuddy）打造的《明日方舟·莱茵生命》实验室风格 UI、动效语言与印刷档案规范 Skill。
 
@@ -8,6 +8,7 @@
 
 > 声明：本项目为同人创作与风格蒸馏作品，与鹰角网络（Hypergryph）无任何隶属或授权关系。页面未分发商业字体、未提取官方原片音频或 CG 美术资产；全部 21 路声音均由 WebAudio API 实时合成。
 
+> **v0.21.0 · 2026-12-22** — **三页留白治理**：以往纸页固定比例而内容偏短，动效页 17/20 节 fill < 0.62（最差 0.25）。动效页每张纸页加底部 **SPEC 面板**（`flex:1` 吸收留白，2×4 格：说明/交互/规范/章节/纸页/页码/键位/来源）；门户 tokens / credits 加 `.sheet-board`（8 / 12 格）；档案册 s06 补「版本记录 / 技术规格」两行；面板正文字号 12.5px、标签 9.5px 等宽（不用 8.5px 以下微排版承担正文）。填充率：动效 0.70–0.88、档案册 0.71–0.89、门户 0.74–1.0；新增 A8 / B6 / C6 填充率断言（五套 126 项全绿）。
 > **v0.20.1 · 2026-12-21** — **窗口变小不再把字压小**：整页缩放改为**只按宽度**、下限 **0.9**（原先宽高双约束 + 下限 0.62，小窗口正文被压到 8px、微排版 5px）；三页版心改为**固定宽度**（不再被 `max-width:100%` 挤扁后裁内容），窄窗口给 `<html>` 加 `rl-pan` **允许横向平移**；移除会挤压固定版心的视口宽度媒体查询；实测 820×560 下正文仍为 11.7px（原先 8.1px）、版面零裁切。五套测试 123 项全绿。
 > **v0.20.0 · 2026-12-21** — **∞ 徽记改用官方标几何**：两正圆 + 42.63° 斜臂 + **右上开口（两端圆头）**，环内 `+` / `−` 重心 = **所在环圆心**、圆头；viewBox `0 0 120 55.32`（长宽比 2.169）。几何由 PRTS 维基的官方标志图测量 + IoU 拟合得出（环 0.9923 / 整标 0.9698），全站 16 处图形 + 20 处文字徽记 + 3D 画布同步；断言重写为 E1–E7（由 path 现算），∞ 测试 28→30 项、五套共 123 项全绿。
 > **v0.19.6 · 2026-12-21** — **环内 + / − 重心改为「水滴空隙最长轴中点」**：按几何现算（环描边 6 → 内腔外端 x=13.0、尖端 x=56.66、最长轴 43.65 水平），左环空隙中点 (34.8, 30)、右环镜像 (85.2, 30) → `+` 改 `M35 20V40M26 30H44`、`−` 改 `M76 30H94`（0.19.5 的 30/90 贴环壁过开）；3D 画布 `drawInfMark` 同改；新增几何断言 E1–E5（由 path 现算，非抄常量），∞ 测试 28 项。

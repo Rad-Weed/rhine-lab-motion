@@ -24,12 +24,23 @@ function check(name, ok, detail) {
 }
 
 const dossierProbe = () => {
+  const fillOf = (el) => {
+    const r = el.getBoundingClientRect();
+    let top = Infinity, bottom = -Infinity;
+    [...el.querySelectorAll('*')].forEach((c) => {
+      const cs = getComputedStyle(c);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
+      const q = c.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return;
+      if (q.top < top) top = q.top; if (q.bottom > bottom) bottom = q.bottom;
+    });
+    return r.height ? Math.max(0, bottom - top) / r.height : 0;
+  };
   const spreads = [...document.querySelectorAll('section.spread')];
   return {
     zoom: parseFloat(document.getElementById('doc')?.style.zoom || '1') || 1,
     parts: spreads.map((s) => {
       const r = s.getBoundingClientRect();
-      return { id: s.id, w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight };
+      return { id: s.id, w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight, fill: +fillOf(s).toFixed(2) };
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
     coverH: spreads[0].getBoundingClientRect().height,
@@ -37,12 +48,23 @@ const dossierProbe = () => {
   };
 };
 const portalProbe = () => {
+  const fillOf = (el) => {
+    const r = el.getBoundingClientRect();
+    let top = Infinity, bottom = -Infinity;
+    [...el.querySelectorAll('*')].forEach((c) => {
+      const cs = getComputedStyle(c);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
+      const q = c.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return;
+      if (q.top < top) top = q.top; if (q.bottom > bottom) bottom = q.bottom;
+    });
+    return r.height ? Math.max(0, bottom - top) / r.height : 0;
+  };
   const parts = [document.querySelector('.hero-scaffold'), ...document.querySelectorAll('main.page > section.sheet')].filter(Boolean);
   return {
     zoom: parseFloat(document.body.style.zoom || '1') || 1,
     parts: parts.map((s) => {
       const r = s.getBoundingClientRect();
-      return { id: s.id || 'hero', w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight };
+      return { id: s.id || 'hero', w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight, fill: +fillOf(s).toFixed(2) };
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
     firstBottom: Math.round(parts[0].getBoundingClientRect().bottom + scrollY),
@@ -50,13 +72,24 @@ const portalProbe = () => {
   };
 };
 const motionProbe = () => {
+  const fillOf = (el) => {
+    const r = el.getBoundingClientRect();
+    let top = Infinity, bottom = -Infinity;
+    [...el.querySelectorAll('*')].forEach((c) => {
+      const cs = getComputedStyle(c);
+      if (cs.position === 'absolute' || cs.position === 'fixed' || cs.visibility === 'hidden' || cs.display === 'none') return;
+      const q = c.getBoundingClientRect(); if (q.width < 2 || q.height < 2) return;
+      if (q.top < top) top = q.top; if (q.bottom > bottom) bottom = q.bottom;
+    });
+    return r.height ? Math.max(0, bottom - top) / r.height : 0;
+  };
   const page = document.querySelector('.page');
   const parts = [...document.querySelectorAll('.page > section[id], .page > .mark-wrap')];
   return {
     zoom: parseFloat(page?.style.zoom || '1') || 1,
     parts: parts.map((s) => {
       const r = s.getBoundingClientRect();
-      return { id: s.id, w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight };
+      return { id: s.id, w: r.width, h: r.height, ratio: r.width / r.height, over: s.scrollHeight - s.clientHeight, fill: +fillOf(s).toFixed(2) };
     }),
     sw: document.documentElement.scrollWidth, iw: innerWidth, vh: innerHeight,
     pan: document.documentElement.classList.contains('rl-pan'),
@@ -99,6 +132,7 @@ const motionProbe = () => {
       const ok = r.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL && x.over <= 1) && r.zoom <= 1 && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
       check(`A6.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下比例不漂移、版心不挤压、无内部溢出`, ok, `z=${r.zoom} cover=${Math.round(r.coverH)} pan=${r.pan}`);
     }
+    check('A8 视效页 8 版面均无大片空白（内容填充率 ≥ 0.68）', s.parts.every((x) => x.fill >= 0.68), s.parts.map((x) => x.id + ':' + x.fill).join(' '));
     check('A7 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
   }
@@ -121,7 +155,8 @@ const motionProbe = () => {
       const ok = r.parts.every((x) => Math.abs(x.ratio - AR_PORTAL) <= TOL && x.over <= 1) && r.zoom <= 1 && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
       check(`B5.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下五部分同为 16:9、无内部溢出`, ok, `z=${r.zoom} pan=${r.pan}`);
     }
-    check('B6 无 pageerror', errs.length === 0, errs.join(' | '));
+    check('B6 门户 5 部分均无大片空白（填充率 ≥ 0.70）', s.parts.every((x) => x.fill >= 0.70), s.parts.map((x) => x.id + ':' + x.fill).join(' '));
+    check('B7 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
   }
 
@@ -148,6 +183,7 @@ const motionProbe = () => {
       const ok = r.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL && x.over <= 1) && r.zoom >= 0.9 && (r.sw <= r.iw + 1 || r.pan);
       check(`C4.[${w}×${h}] 缩放 ${r.zoom}（≥0.9）下比例不漂移、无内部溢出`, ok, `z=${r.zoom} maxPartH=${Math.round(maxH)} pan=${r.pan}`);
     }
+    check('C6 动效页 20 节均无大片空白（SPEC 面板吸收留白，填充率 ≥ 0.68）', s.parts.every((x) => x.fill >= 0.68), s.parts.map((x) => x.id + ':' + x.fill).join(' '));
     check('C5 无 pageerror', errs.length === 0, errs.join(' | '));
     await p.close();
   }
