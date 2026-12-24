@@ -114,6 +114,16 @@ function check(name, ok, detail) {
   const rep2 = await snap(p);
   check('R10 REPLAY 落定回到 0 且 on', rep2.main <= 0.3 && rep2.ins.every((v) => v <= 0.3) && rep2.on, JSON.stringify({ main: rep2.main, ins: rep2.ins, on: rep2.on }));
   check('R11 全程无 pageerror', errs.length === 0, errs.join(' | ') || 'no error');
+  const lblPos = await p.evaluate(() => {
+    const ring = document.querySelector('#s-motion [data-ring]');
+    const svg = ring.querySelector('svg').getBoundingClientRect();
+    const lbl = ring.querySelector('.lbl').getBoundingClientRect();
+    return {
+      gap: +(lbl.top - svg.bottom).toFixed(1),
+      dx: +Math.abs((lbl.left + lbl.right) / 2 - (svg.left + svg.right) / 2).toFixed(1),
+    };
+  });
+  check('R14 ACCESS 标签位于环外下方且水平居中（不压内弧）', lblPos.gap >= 4 && lblPos.dx <= 2, JSON.stringify(lblPos));
   await p.close();
 
   /* ── ?skip=1 直落 ─────────────────────────────────────────────── */

@@ -648,6 +648,9 @@ body::before {
 }
 
 /* ── Mode 7: Permission Ring（进度绘制；主弧 86% @ 0.6 rad/s 顺转 · 内双弧 0.34r @ 1.4 rad/s 逆转 · 0.66r 脉冲点） ── */
+.ring-live { display: flex; flex-direction: column; align-items: center; gap: 8px; height: auto; }
+.ring-live svg { width: 116px; height: 116px; }
+.ring-live .lbl { position: static; inset: auto; padding-left: 0.2em; line-height: 1; }
 .ring-live .r-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
 .ring-live .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
 .ring-live .orbit-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
