@@ -637,8 +637,9 @@ body::before {
 .ring-demo { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
 .ring { position: relative; width: 116px; height: 116px; flex: none; }
 .ring svg { width: 100%; height: 100%; overflow: visible; }
-.ring .arc-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 14s linear infinite; }
-.ring .arc-sub { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 6s linear infinite; }
+.ring .arc-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring .arc-sub { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
+.ring .arc-orbit { transform-box: view-box; transform-origin: 60px 60px; animation: rl-orbit-spin 6.98s linear infinite; }
 @keyframes rl-spin { from { transform: rotate(-90deg); } to { transform: rotate(270deg); } }
 @keyframes rl-spin-rev { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
 .ring .lbl {
@@ -916,8 +917,10 @@ body::before {
 }
 .infinity { display: block; margin: 12px auto 0; width: min(440px, 100%); max-width: 100%; height: auto; }
 .infinity path { fill: none; }
-.infinity > path { stroke: var(--rl-ink); stroke-width: 7; stroke-linecap: square; }
+.infinity > path { stroke: var(--rl-ink); stroke-width: 10.57; stroke-linecap: round; }
 .infinity > path.op-minus { stroke: var(--rl-orange); }
+.infinity g[data-rl-op] path { stroke: var(--rl-ink); stroke-width: 10.57; stroke-linecap: round; }
+.infinity g[data-rl-op="minus"] path { stroke: var(--rl-orange); }
 .infinity path.inf-loop { stroke: var(--rl-ink); stroke-width: 10.57; stroke-linecap: round; stroke-linejoin: round; }
 .infinity path.inf-plus { stroke: var(--rl-ink); stroke-width: 5.35; stroke-linecap: round; }
 .infinity path.inf-minus { stroke: var(--rl-orange); stroke-width: 5.35; stroke-linecap: round; }
@@ -2173,11 +2176,17 @@ body::before {
   <section class="mark-wrap" id="s-mark">
     <div class="demo-h" style="text-align:center">10 / MARK <svg class="inf-glyph" data-rl-glyph="1" viewBox="0 0 120 55.32" aria-hidden="true"><path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/><path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/><path class="inf-minus" d="M86.7 27.54H98.2" stroke="#e9521c" stroke-width="5.35" stroke-linecap="round"/></svg> 精密双纽线笔顺落版</div>
     <svg class="infinity" data-mark width="360" height="110" viewBox="0 0 360 110" aria-label="Animated + - = infinity vector mark">
-      <path d="M 32 25 L 32 85"/>
-      <path d="M 8 55 L 56 55"/>
-      <path class="op-minus" d="M 82 55 L 130 55"/>
-      <path d="M 156 42 L 204 42"/>
-      <path d="M 156 68 L 204 68"/>
+      <g data-rl-op="plus" stroke="#141517" stroke-width="10.57" stroke-linecap="round">
+        <path d="M 32 34 L 32 76"/>
+        <path d="M 11 55 L 53 55"/>
+      </g>
+      <g data-rl-op="minus" stroke="#e9521c" stroke-width="10.57" stroke-linecap="round">
+        <path class="op-minus" d="M 85 55 L 127 55"/>
+      </g>
+      <g data-rl-op="equals" stroke="#141517" stroke-width="10.57" stroke-linecap="round">
+        <path d="M 159 44 L 201 44"/>
+        <path d="M 159 66 L 201 66"/>
+      </g>
       <g data-rl-inf="1" fill="none" transform="translate(232 27.34)" color="#141517">
         <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
         <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
@@ -2255,9 +2264,19 @@ body::before {
       <div class="loader">
         <div class="ring">
           <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(20,21,23,0.18)" stroke-width="2"/>
-            <circle class="arc-main" cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2.2" stroke-dasharray="281 327"/>
-            <g class="arc-sub"><circle cx="60" cy="42" r="16" fill="none" stroke="#e9521c" stroke-width="1.5" stroke-dasharray="58 43"/></g>
+            <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(20,21,23,0.18)" stroke-width="1.5"/>
+            <g class="arc-main">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2" stroke-linecap="round" stroke-dasharray="281 327"/>
+              <circle cx="93.15" cy="19.93" r="3.5" fill="#141517"/>
+            </g>
+            <g class="arc-sub">
+              <circle cx="60" cy="60" r="17.68" fill="none" stroke="#141517" stroke-width="1.2" stroke-dasharray="28 84"/>
+              <circle cx="60" cy="60" r="17.68" fill="none" stroke="#141517" stroke-width="1.2" stroke-dasharray="28 84" transform="rotate(180 60 60)"/>
+            </g>
+            <g class="arc-orbit">
+              <circle cx="60" cy="25.68" r="3" fill="#e9521c"/>
+              <circle cx="60" cy="94.32" r="3" fill="#e9521c"/>
+            </g>
           </svg>
         </div>
         <div class="lb">ORBIT RING / 双向环</div>

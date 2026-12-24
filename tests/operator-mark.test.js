@@ -26,6 +26,7 @@ const TARGETS = [
   { name: 'portal (.apparatus-svg)', file: 'index.html', sel: 'svg.apparatus-svg' },
   { name: 'dossier (#s05)', file: 'assets/starter/index.html', sel: '#s05 svg' },
   { name: 'motion (.emblem-svg)', file: 'assets/starter/motion-lab.html', sel: 'svg.emblem-svg' },
+  { name: 'motion (#s-mark)', file: 'assets/starter/motion-lab.html', sel: '#s-mark svg.infinity' },
 ];
 
 (async () => {
@@ -69,19 +70,26 @@ const TARGETS = [
       const ops = ['plus', 'minus', 'equals'].map((k) => {
         const g = svg.querySelector(`g[data-rl-op="${k}"]`);
         if (!g) return { key: k, missing: true };
-        const lines = [...g.querySelectorAll('line')];
+        const segs = [...g.querySelectorAll('line, path')];
         const rects = [...g.querySelectorAll('rect')];
         const gCap = g.getAttribute('stroke-linecap');
         const gSw = parseFloat(g.getAttribute('stroke-width'));
-        const gStroke = getComputedStyle(lines[0] || g).stroke;
-        const parsed = lines.map((l) => {
-          const x1 = +l.getAttribute('x1'), y1 = +l.getAttribute('y1');
-          const x2 = +l.getAttribute('x2'), y2 = +l.getAttribute('y2');
+        const gStroke = getComputedStyle(segs[0] || g).stroke;
+        const parsed = segs.map((l) => {
+          let x1, y1, x2, y2;
+          if (l.tagName.toLowerCase() === 'line') {
+            x1 = +l.getAttribute('x1'); y1 = +l.getAttribute('y1');
+            x2 = +l.getAttribute('x2'); y2 = +l.getAttribute('y2');
+          } else {
+            const nums = (l.getAttribute('d') || '').match(/-?[\d.]+/g).map(Number);
+            [x1, y1, x2, y2] = nums;
+          }
+          const cs = getComputedStyle(l);
           return {
             x1, y1, x2, y2,
             len: +Math.hypot(x2 - x1, y2 - y1).toFixed(2),
-            cap: l.getAttribute('stroke-linecap') || gCap,
-            sw: +(parseFloat(l.getAttribute('stroke-width')) || gSw).toFixed(3),
+            cap: l.getAttribute('stroke-linecap') || gCap || cs.strokeLinecap,
+            sw: +(parseFloat(l.getAttribute('stroke-width')) || gSw || parseFloat(cs.strokeWidth)).toFixed(3),
           };
         });
         const ys = parsed.flatMap((l) => [l.y1, l.y2]);
