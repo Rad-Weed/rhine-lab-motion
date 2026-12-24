@@ -118,9 +118,9 @@ const motionProbe = () => {
     });
     await sleep(450);
     const s = await p.evaluate(dossierProbe);
-    check('A1 档案册 8 个版面全部存在', s.parts.length === 8, 'n=' + s.parts.length);
+    check('A1 档案册 9 个版面全部存在', s.parts.length === 9, 'n=' + s.parts.length);
     const hs = s.parts.map((x) => x.h);
-    check('A2 8 版面高度一致（同一张纸）', Math.max(...hs) - Math.min(...hs) <= 1.5, hs.map((h) => Math.round(h)).join(', '));
+    check('A2 9 版面高度一致（同一张纸）', Math.max(...hs) - Math.min(...hs) <= 1.5, hs.map((h) => Math.round(h)).join(', '));
     check('A3 视效页每个版面 ratio = 16:10（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_DOSSIER) <= TOL), s.parts.map((x) => x.ratio.toFixed(3)).join(', '));
     check('A4 每个版面内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.map((x) => x.id + ':' + x.over).join(' '));
     check('A5 1440×900 无横向溢出且不缩', s.sw <= s.iw + 1 && s.zoom === 1, `sw=${s.sw}/${s.iw} z=${s.zoom}`);
@@ -172,7 +172,7 @@ const motionProbe = () => {
     });
     await sleep(450);
     const s = await p.evaluate(motionProbe);
-    check('C1 动效页 20 张纸页全部存在', s.parts.length === 20, 'n=' + s.parts.length);
+    check('C1 动效页 21 张纸页全部存在', s.parts.length === 21, 'n=' + s.parts.length);
     check('C2 动效页 20 张纸页 ratio 均为 2:1（±0.012）', s.parts.every((x) => Math.abs(x.ratio - AR_MOTION) <= TOL), s.parts.slice(0, 4).map((x) => x.id + ':' + x.ratio.toFixed(3)).join(' ') + ' …');
     check('C3 每张纸页内容不溢出固定纸页', s.parts.every((x) => x.over <= 1), s.parts.filter((x) => x.over > 1).map((x) => x.id + ':' + x.over).join(' ') || 'all 0');
     allRatios.motion.push(...s.parts.map((x) => x.ratio));
@@ -192,10 +192,10 @@ const motionProbe = () => {
   {
     const mm = (arr) => [Math.min(...arr), Math.max(...arr)];
     const d = mm(allRatios.dossier), p = mm(allRatios.portal), m = mm(allRatios.motion);
-    check('D1 每页内部纸比统一：视效 8×16:10 / 门户 5×16:9 / 动效 20×2:1',
-      allRatios.dossier.length === 8 && d[0] >= AR_DOSSIER - TOL && d[1] <= AR_DOSSIER + TOL &&
+    check('D1 每页内部纸比统一：视效 9×16:10 / 门户 5×16:9 / 动效 21×2:1',
+      allRatios.dossier.length === 9 && d[0] >= AR_DOSSIER - TOL && d[1] <= AR_DOSSIER + TOL &&
       allRatios.portal.length === 5 && p[0] >= AR_PORTAL - TOL && p[1] <= AR_PORTAL + TOL &&
-      allRatios.motion.length === 20 && m[0] >= AR_MOTION - TOL && m[1] <= AR_MOTION + TOL,
+      allRatios.motion.length === 21 && m[0] >= AR_MOTION - TOL && m[1] <= AR_MOTION + TOL,
       `dossier ${d.map((x) => x.toFixed(3))} · portal ${p.map((x) => x.toFixed(3))} · motion ${m.map((x) => x.toFixed(3))}`);
   }
 

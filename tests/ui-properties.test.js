@@ -242,7 +242,7 @@ const probeWarning = () => {
       legacyNavLeft: [...document.querySelectorAll('#nav a')].filter((a) => (a.getAttribute('href') || '').includes('pattern-board')).length,
     }));
     check('C1 pattern-board.html 自动跳转到 视效页 §07 附录', /index\.html#s07$/.test(st.href), st.href.split('/').slice(-1)[0]);
-    check('C2 附录存在：8 个版面 + 12 母题小样 + 3 系矩阵', st.hasS07 && st.spreads === 8 && st.tiles === 12 && st.matrix === 3, `spreads=${st.spreads} tiles=${st.tiles} matrix=${st.matrix}`);
+    check('C2 附录存在：9 个版面 + 12 母题小样 + 3 系矩阵', st.hasS07 && st.spreads === 9 && st.tiles === 12 && st.matrix === 3, `spreads=${st.spreads} tiles=${st.tiles} matrix=${st.matrix}`);
     check('C3 导航含 §07 且已移除旧 pattern-board 外链', st.navS07 && st.legacyNavLeft === 0, `navS07=${st.navS07} legacy=${st.legacyNavLeft}`);
     check('C4 附录页码 P.43 且无 pageerror', /^P\.43/.test(st.folio) && errs.length === 0, `${st.folio} | ${errs.join(' | ') || 'no error'}`);
     await p.close();
