@@ -2177,7 +2177,8 @@ function initNav() {
   const setActive = (sec) => {
     if (!sec) return;
     const id = "#" + sec.id;
-    const no = sec.id.replace("s", "").padStart(2, "0");
+    const idx = Math.max(0, secs.indexOf(sec));
+    const no = String(idx).padStart(2, "0");
     links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === id));
     const mhSpread = document.getElementById("mhSpread");
     if (mhSpread) mhSpread.innerHTML = `<b>${no}</b><i>// ${total}</i>`;
