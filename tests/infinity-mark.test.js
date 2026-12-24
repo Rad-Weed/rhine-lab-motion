@@ -86,8 +86,8 @@ for (const [rel, expected] of Object.entries(FILES)) {
 }
 const badMarks = allMarks.filter((m) => !m.ok);
 const badGlyphs = allGlyphs.filter((m) => !m.ok);
-check('16 处图形 ∞：恰好 3 条 path（inf-loop / inf-plus / inf-minus），d 完全相同，圆头、开口、− 为橙色',
-  badMarks.length === 0 && allMarks.length === 16, badMarks.map((m) => m.rel).join(',') || `marks=${allMarks.length}`);
+check('17 处图形 ∞：恰好 3 条 path（inf-loop / inf-plus / inf-minus），d 完全相同，圆头、开口、− 为橙色',
+  badMarks.length === 0 && allMarks.length === 17, badMarks.map((m) => m.rel).join(',') || `marks=${allMarks.length}`);
 check('20 处文字小徽记：三条 d 与图形 canonical 完全一致，viewBox 为 0 0 120 55.32',
   badGlyphs.length === 0 && allGlyphs.length === 20, badGlyphs.map((m) => m.rel).join(',') || `glyphs=${allGlyphs.length}`);
 
