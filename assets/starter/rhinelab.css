@@ -1518,6 +1518,7 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
 /* 0.21.0 文字中的 ∞ 统一用内联小徽记（与图形 canonical 同几何） */
 .inf-glyph{display:inline-block;width:1.5em;height:.692em;vertical-align:-.08em;margin:0 .06em;overflow:visible}
 .inf-glyph path{fill:none}
+.inf-dotted .inf-loop{stroke-dasharray:2 3.2;stroke-linecap:butt;stroke-width:5}
 
 /* ── 0.21.0 SPEC 面板：每张纸页底部 2 行 × 4 列，弹性吸收剩余高度 ── */
 .spec-board{flex:1 1 auto;min-height:96px;max-height:240px;margin-top:18px;display:grid;

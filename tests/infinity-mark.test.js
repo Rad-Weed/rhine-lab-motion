@@ -27,7 +27,7 @@ const RING_SW = 10.57, SYM_SW = 5.35;
 const FILES = {
   'index.html': { marks: 4, glyphs: 4 },
   'assets/starter/index.html': { marks: 5, glyphs: 3 },
-  'assets/starter/motion-lab.html': { marks: 6, glyphs: 12 },
+  'assets/starter/motion-lab.html': { marks: 7, glyphs: 12 },
   'assets/starter/scene3d.html': { marks: 1, glyphs: 1 },
 };
 const OLD_SIGNATURES = [
