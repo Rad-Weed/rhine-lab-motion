@@ -27,6 +27,7 @@ const TARGETS = [
   { name: 'dossier (#s05)', file: 'assets/starter/index.html', sel: '#s05 svg' },
   { name: 'motion (.emblem-svg)', file: 'assets/starter/motion-lab.html', sel: 'svg.emblem-svg' },
   { name: 'motion (#s-mark)', file: 'assets/starter/motion-lab.html', sel: '#s-mark svg.infinity' },
+  { name: 'motion (.boot .b-hdr)', file: 'assets/starter/motion-lab.html', sel: '.boot .b-hdr svg' },
 ];
 
 (async () => {

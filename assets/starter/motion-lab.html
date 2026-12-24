@@ -1384,16 +1384,30 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
 
 .boot .b-ring-wrap { display: none; justify-content: center; margin: 22px 0 12px; opacity: 0; transition: opacity 0.35s; }
 .boot .b-ring-wrap.show { display: flex; opacity: 1; }
-.boot .b-ring { width: 96px; height: 96px; }
+.boot .b-ring { width: 108px; height: 108px; overflow: visible; }
 .boot .b-ring circle { fill: none; }
-.boot .b-ring .r-track { stroke: #404a50; stroke-width: 1.5; }
+.boot .b-ring .r-track { stroke: rgba(244, 241, 234, 0.2); stroke-width: 1.5; }
+.boot .b-ring .r-main-wrap { transform-box: view-box; transform-origin: 60px 60px; transform: rotate(-90deg); }
+.boot.scanning .b-ring .r-main-wrap { animation: rl-spin 10.47s linear infinite; }
 .boot .b-ring .r-arc {
-  stroke: #f4f1ea; stroke-width: 2.5; stroke-linecap: round;
-  stroke-dasharray: 264; stroke-dashoffset: 264; transform-origin: 50% 50%; transform: rotate(-90deg);
+  stroke: #f4f1ea; stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 281 327; stroke-dashoffset: 281;
 }
-.boot.scanning .b-ring .r-arc { transition: stroke-dashoffset 1.3s cubic-bezier(0.33, 1, 0.68, 1); stroke-dashoffset: 24; }
-.boot .b-dot { fill: var(--rl-orange); opacity: 0; transition: opacity 0.3s 1s; }
-.boot.scanning .b-dot { opacity: 1; }
+.boot.scanning .b-ring .r-arc { transition: stroke-dashoffset 1.3s cubic-bezier(0.33, 1, 0.68, 1); stroke-dashoffset: 0; }
+.boot .b-ring .r-head { fill: #f4f1ea; opacity: 0; transition: opacity 0.25s 0.9s ease; }
+.boot.scanning .b-ring .r-head { opacity: 1; }
+.boot .b-ring .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; }
+.boot.scanning .b-ring .r-in-wrap { animation: rl-spin-rev 4.49s linear infinite; }
+.boot .b-ring .r-in {
+  stroke: #f4f1ea; stroke-width: 1.2;
+  stroke-dasharray: 28 84; stroke-dashoffset: 28;
+}
+.boot.scanning .b-ring .r-in { transition: stroke-dashoffset 0.9s cubic-bezier(0.33, 1, 0.68, 1) 0.16s; stroke-dashoffset: 0; }
+.boot.scanning .b-ring .r-in.i2 { transition-delay: 0.26s; }
+.boot .b-ring .b-orbit-wrap { transform-box: view-box; transform-origin: 60px 60px; }
+.boot.scanning .b-ring .b-orbit-wrap { animation: rl-orbit-spin 6.98s linear infinite; }
+.boot .b-ring .b-dot { fill: var(--rl-orange); opacity: 0; transition: opacity 0.3s 0.35s ease; }
+.boot.scanning .b-ring .b-dot { opacity: 1; }
 
 .boot .b-welcome {
   text-align: center; margin-top: 10px; opacity: 0; transform: translateY(10px);
@@ -1720,11 +1734,17 @@ body::before {
   <div class="b-inner">
     <div class="b-hdr">
       <svg viewBox="0 0 360 72" aria-hidden="true">
-        <rect x="26" y="12" width="10" height="48" fill="currentColor"/>
-        <rect x="7" y="31" width="48" height="10" fill="currentColor"/>
-        <rect x="86" y="31" width="48" height="10" fill="#e9521c"/>
-        <rect x="164" y="21" width="48" height="9" fill="currentColor"/>
-        <rect x="164" y="42" width="48" height="9" fill="currentColor"/>
+        <g data-rl-op="plus" stroke="currentColor" stroke-width="7.61" stroke-linecap="round">
+          <line x1="31" y1="18" x2="31" y2="54"/>
+          <line x1="13" y1="36" x2="49" y2="36"/>
+        </g>
+        <g data-rl-op="minus" stroke="#e9521c" stroke-width="7.61" stroke-linecap="round">
+          <line x1="92" y1="36" x2="128" y2="36"/>
+        </g>
+        <g data-rl-op="equals" stroke="currentColor" stroke-width="7.61" stroke-linecap="round">
+          <line x1="170" y1="28" x2="206" y2="28"/>
+          <line x1="170" y1="44" x2="206" y2="44"/>
+        </g>
         <g data-rl-inf="1" fill="none" transform="translate(247 16.08) scale(0.72)">
           <path class="inf-loop" d="M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94" stroke="currentColor" stroke-width="10.57" stroke-linecap="round" stroke-linejoin="round"/>
           <path class="inf-plus" d="M27.28 20.99V34.09M20.73 27.54H33.83" stroke="currentColor" stroke-width="5.35" stroke-linecap="round"/>
@@ -1745,10 +1765,20 @@ body::before {
     </div>
 
     <div class="b-ring-wrap">
-      <svg class="b-ring" viewBox="0 0 110 110" aria-hidden="true">
-        <circle class="r-track" cx="55" cy="55" r="42"/>
-        <circle class="r-arc" cx="55" cy="55" r="42"/>
-        <circle class="b-dot" cx="55" cy="13" r="4"/>
+      <svg class="b-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="r-track" cx="60" cy="60" r="52"/>
+        <g class="r-main-wrap">
+          <circle class="r-arc" cx="60" cy="60" r="52"/>
+          <circle class="r-head" cx="93.15" cy="19.93" r="3.5"/>
+        </g>
+        <g class="r-in-wrap">
+          <circle class="r-in" cx="60" cy="60" r="17.68"/>
+          <circle class="r-in i2" cx="60" cy="60" r="17.68" transform="rotate(180 60 60)"/>
+        </g>
+        <g class="b-orbit-wrap">
+          <circle class="b-dot" cx="60" cy="25.68" r="3"/>
+          <circle class="b-dot" cx="60" cy="94.32" r="3"/>
+        </g>
       </svg>
     </div>
 

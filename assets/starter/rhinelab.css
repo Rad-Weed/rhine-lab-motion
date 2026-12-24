@@ -1376,16 +1376,30 @@ html.rl-skip .boot:not([data-running]) { opacity: 0; visibility: hidden; pointer
 
 .boot .b-ring-wrap { display: none; justify-content: center; margin: 22px 0 12px; opacity: 0; transition: opacity 0.35s; }
 .boot .b-ring-wrap.show { display: flex; opacity: 1; }
-.boot .b-ring { width: 96px; height: 96px; }
+.boot .b-ring { width: 108px; height: 108px; overflow: visible; }
 .boot .b-ring circle { fill: none; }
-.boot .b-ring .r-track { stroke: #404a50; stroke-width: 1.5; }
+.boot .b-ring .r-track { stroke: rgba(244, 241, 234, 0.2); stroke-width: 1.5; }
+.boot .b-ring .r-main-wrap { transform-box: view-box; transform-origin: 60px 60px; transform: rotate(-90deg); }
+.boot.scanning .b-ring .r-main-wrap { animation: rl-spin 10.47s linear infinite; }
 .boot .b-ring .r-arc {
-  stroke: #f4f1ea; stroke-width: 2.5; stroke-linecap: round;
-  stroke-dasharray: 264; stroke-dashoffset: 264; transform-origin: 50% 50%; transform: rotate(-90deg);
+  stroke: #f4f1ea; stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 281 327; stroke-dashoffset: 281;
 }
-.boot.scanning .b-ring .r-arc { transition: stroke-dashoffset 1.3s cubic-bezier(0.33, 1, 0.68, 1); stroke-dashoffset: 24; }
-.boot .b-dot { fill: var(--rl-orange); opacity: 0; transition: opacity 0.3s 1s; }
-.boot.scanning .b-dot { opacity: 1; }
+.boot.scanning .b-ring .r-arc { transition: stroke-dashoffset 1.3s cubic-bezier(0.33, 1, 0.68, 1); stroke-dashoffset: 0; }
+.boot .b-ring .r-head { fill: #f4f1ea; opacity: 0; transition: opacity 0.25s 0.9s ease; }
+.boot.scanning .b-ring .r-head { opacity: 1; }
+.boot .b-ring .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; }
+.boot.scanning .b-ring .r-in-wrap { animation: rl-spin-rev 4.49s linear infinite; }
+.boot .b-ring .r-in {
+  stroke: #f4f1ea; stroke-width: 1.2;
+  stroke-dasharray: 28 84; stroke-dashoffset: 28;
+}
+.boot.scanning .b-ring .r-in { transition: stroke-dashoffset 0.9s cubic-bezier(0.33, 1, 0.68, 1) 0.16s; stroke-dashoffset: 0; }
+.boot.scanning .b-ring .r-in.i2 { transition-delay: 0.26s; }
+.boot .b-ring .b-orbit-wrap { transform-box: view-box; transform-origin: 60px 60px; }
+.boot.scanning .b-ring .b-orbit-wrap { animation: rl-orbit-spin 6.98s linear infinite; }
+.boot .b-ring .b-dot { fill: var(--rl-orange); opacity: 0; transition: opacity 0.3s 0.35s ease; }
+.boot.scanning .b-ring .b-dot { opacity: 1; }
 
 .boot .b-welcome {
   text-align: center; margin-top: 10px; opacity: 0; transform: translateY(10px);
