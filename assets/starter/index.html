@@ -1164,23 +1164,25 @@ setTimeout(function () {
           <text x="646" y="28">04 // DUAL-REEL INFINITE SYNERGY</text>
         </g>
 
-        <!-- 1. ＋ (Plus) -->
-        <g fill="#f4f1ea">
-          <rect x="96" y="58" width="24" height="124"/>
-          <rect x="46" y="108" width="124" height="24"/>
+        <!-- 1. ＋ (Plus · round stroke matched to ∞ loop: 10.57 × 2 = 21.14) -->
+        <g data-rl-op="plus" stroke="#f4f1ea" stroke-width="21.14" stroke-linecap="round">
+          <line x1="108" y1="73" x2="108" y2="167"/>
+          <line x1="61" y1="120" x2="155" y2="120"/>
         </g>
 
         <!-- 2. − (Safety Orange Minus) -->
         <g>
-          <rect x="234" y="108" width="116" height="24" fill="#e9521c"/>
-          <line x1="234" y1="92" x2="234" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
-          <line x1="350" y1="92" x2="350" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
+          <g data-rl-op="minus" stroke="#e9521c" stroke-width="21.14" stroke-linecap="round">
+            <line x1="245" y1="120" x2="339" y2="120"/>
+          </g>
+          <line x1="234.43" y1="92" x2="234.43" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
+          <line x1="349.57" y1="92" x2="349.57" y2="148" stroke="rgba(233,82,28,0.45)" stroke-width="1"/>
         </g>
 
         <!-- 3. ＝ (Equals) -->
-        <g fill="#f4f1ea">
-          <rect x="422" y="88" width="112" height="22"/>
-          <rect x="422" y="130" width="112" height="22"/>
+        <g data-rl-op="equals" stroke="#f4f1ea" stroke-width="21.14" stroke-linecap="round">
+          <line x1="431" y1="99" x2="525" y2="99"/>
+          <line x1="431" y1="141" x2="525" y2="141"/>
         </g>
 
         <!-- 4. ∞ (Canonical mark: equal loops + (+) left / (−) orange right) -->

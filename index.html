@@ -479,17 +479,19 @@ body.grid-on .grid-ov{opacity:1}
             <line x1="256" y1="16" x2="256" y2="76"/>
             <line x1="379" y1="4" x2="379" y2="88"/>
           </g>
-          <!-- + -->
-          <g stroke="#f4f1ea" stroke-width="7" stroke-linecap="square">
-            <line x1="46" y1="22" x2="46" y2="70"/>
-            <line x1="22" y1="46" x2="70" y2="46"/>
+          <!-- + (canonical round stroke matched to ∞ loop: 10.57 × 1.1 = 11.63) -->
+          <g data-rl-op="plus" stroke="#f4f1ea" stroke-width="11.63" stroke-linecap="round">
+            <line x1="46" y1="23" x2="46" y2="69"/>
+            <line x1="23" y1="46" x2="69" y2="46"/>
           </g>
           <!-- - (Safety Orange) -->
-          <line x1="130" y1="46" x2="178" y2="46" stroke="#e9521c" stroke-width="7" stroke-linecap="square"/>
+          <g data-rl-op="minus" stroke="#e9521c" stroke-width="11.63" stroke-linecap="round">
+            <line x1="131" y1="46" x2="177" y2="46"/>
+          </g>
           <!-- = -->
-          <g stroke="#f4f1ea" stroke-width="7" stroke-linecap="square">
-            <line x1="234" y1="36" x2="278" y2="36"/>
-            <line x1="234" y1="56" x2="278" y2="56"/>
+          <g data-rl-op="equals" stroke="#f4f1ea" stroke-width="11.63" stroke-linecap="round">
+            <line x1="233" y1="34" x2="279" y2="34"/>
+            <line x1="233" y1="58" x2="279" y2="58"/>
           </g>
           <!-- ∞ canonical mark: equal loops + (+) left / (−) orange right -->
           <g data-rl-inf="1" fill="none" transform="translate(313 15.57) scale(1.1)" color="#f4f1ea">
