@@ -1,6 +1,6 @@
 ---
 name: rhine-lab-motion
-version: 0.21.0
+version: 0.21.1
 description: 莱茵生命（明日方舟 Rhine Lab）视觉与动效风格技能。一句话触发："生成莱茵生命风格"、"莱茵生命风格"、"莱茵生命动效"、"Rhine Lab 风格"、"科研档案风 UI"、"磁带盒未来主义"、"白橙科技感"。核心不是组件而是**编辑设计系统**：一册被投影到屏幕上的实验室印刷档案——12 栏网格/8px 基线、Hypergryph 1px 结构线框、字号阶梯与字距光学曲线、单版面大锚点构图、真 45° 网点制版、套印错位、裁切/套准标记、贴纸胶带印章、装订与涂抹条，以及翻页/盖章/撕封条的纸质音效；附动效模式库、420 页 ∞ 立体档案卷、终端开场、总设十科正史档案体系、出处与许可表。
 agent_created: true
 ---
@@ -60,6 +60,7 @@ agent_created: true
 - **留白治理（0.21.0）**：纸页固定比例下，内容偏短的节必须加底部 `.spec-board`（`flex:1`，2×4 格：说明/交互/规范/章节/纸页/页码/键位/来源，字体 12.5px 正文 + 9.5px 标签，不加 8.5px 以下正文）；内容已填满（fill ≥ 0.65）的节不加；门户纸页用同语言 `.sheet-board`。断言：`aspect-properties` A8/B6/C6 填充率下限 0.68/0.70/0.68。
 - **字号下限与窄窗口平移（0.21.0）**：整页等比缩放**只按宽度**、下限 **0.9**（`clamp(0.9, 1, (w-pad)/设计宽)`）；版心用 `min-width` 固定、不随窗口挤压；窄窗口给 `<html>` 加 `rl-pan` 允许横向平移；**不要**用视口宽度媒体查询去挤压固定版心，也**不要**为了「一屏放完」把字压小。
 - **∞ 徽记唯一规范（0.21.0 · 官方标几何）**：全站只有一种图形 ∞ —— viewBox `0 0 120 55.32` 的**两正圆 + 42.63° 斜臂 + 右上开口圆头**，环内 `+`（currentColor）/ `−`（`#e9521c`）**重心 = 所在环圆心**、圆头；三条 path 的 `d` 全局一致：`M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94` / `M27.28 20.99V34.09M20.73 27.54H33.83` / `M86.7 27.54H98.2`（stroke-width 10.57 / 5.35 / 5.35，linecap round）。新地方直接复制 `<g data-rl-inf="1">` 三件套；按钮、导航、正文里的文字 ∞ 用同几何内联 `<svg class="inf-glyph" data-rl-glyph="1">`（1.5em × .692em）；禁止闭合双纽线环 / 两枚独立圆 / O 形圆点 / 符号贴环壁；3D 画布用 `drawInfMark` 同几何。见 `references/editorial-system.md` §14、断言 `tests/infinity-mark.test.js`。
+- **进度绘制（0.21.1）**：环 / 线 / 边框入场必须按路径进度绘制（SVG `stroke-dashoffset` 或 Canvas `setLineDash`），不做整块淡入；权限环参数照 `motion-patterns.md` §7 —— 主弧 86% @ 0.6 rad/s 顺时针（10.47s/圈）、内双弧 0.34r @ 1.4 rad/s 逆时针（4.49s/圈）、0.66r 两枚橙色脉冲点；见 `motion-lab.html` `#s-motion` MODE 7 与 `tests/ring-progress.test.js`。
 
 ## 资源索引
 
@@ -68,7 +69,7 @@ agent_created: true
 | `references/editorial-system.md` | **本技能的核心**：网格/字阶/字距表、构图比例、13 种印刷件配方、网点制版算法、纸质音效包络、六个版式模板、自检清单、反例、统一纸比 16:10 与三页缩放公式（§13） |
 | `assets/dossier/` | 档案册源文件：`dossier.css`（版式基座）、`dossier.js`（音频总线/网点/拆封/入场）、`index.src.html`（七版面 + §07 母题附录）；组装为 `assets/starter/index.html`（把 `__INLINE_CSS__` / `__INLINE_JS__` 裸占位符替换为 css/js 原文） |
 | `assets/starter/index.html` | **01 视效页 / 旗舰演示（自包含单页）**：封面→索引→正文→数据→图版→海报→版权页→**§07 母题附录**（三系差异矩阵 + 12 母题小样），含 21 种音效与 `G` 键网格叠加 |
-| `assets/starter/motion-lab.html` | **02 动效页**：boot 开场、12 种动效模式、20 板块、文字入场四件套、音效馆、自动巡演；已注入印刷版式层（版口/页码/裁切角标） |
+| `assets/starter/motion-lab.html` | **02 动效页**：boot 开场、12 种动效模式、20 板块、文字入场四件套、音效馆、自动巡演；**MODE 7 权限环真按路径进度绘制**（`.ring-live[data-ring]` + `rlRing()`：主弧 86%·10.47s / 内双弧 0.34r·4.49s / 0.66r 脉冲点，可重播）；已注入印刷版式层（版口/页码/裁切角标） |
 | `assets/dossier/lab-retrofit.css` + `.js` | 手册的版式补丁（可重复注入，`<!--LAB-RETROFIT-->` 标记之间替换，不改演示逻辑） |
 | `assets/starter/pattern-board.html` | **兼容跳转壳 → `index.html#s07`**（0.18.1 起母题板并入视效页附录；0.18.0 原页存档于 `assets/dossier/pattern-board.legacy-v0.18.0.html`） |
 | `assets/starter/scene3d.html` | **03 3D 档案册 · ∞ 档案卷**：**420 张纸页**沿双纽线层层叠压 → 一卷有体积的 ∞。**每张纸都有印刷**（4×4 图集：总设十科标签/橙色编号/标题/表格/条码/已阅章 + 空白纸，逐实例 UV，正反两面可读）；**哑光卡纸材质**（纤维颗粒、纸边内侧压暗、逆光边缘高光）；**立体 ＋/−**（金属质感倒角挤出几何）；悬停抽出一角、点击完全抽出并向四周发出**横波**、再点展开十科档案详单；颗粒化纸声；3/4 机位可环绕；**四档画质 LOW/MID/HIGH/ULTRA**（自动降档与 GPU 识别），按 **Q** 切换；含一键跳转 `X-001` / `C-023` 与音频显式开关（Three.js，需联网） |
@@ -79,5 +80,5 @@ agent_created: true
 | `references/anti-patterns.md` | **负面清单（0.19.4 增至 12 条）**：控件族 / 色条 / 胶囊 / 居中 / 筛选堆叠 / 浮层重叠 / emoji / 静态页 / 逐处补丁 / 比例参差 / **∞ 记号自造变体（AP-12）** + 替代做法与检测断言 |
 | `references/official-pages.md` | **官方站点实测**（2026-10 采集）：ak 官网 / 泰拉记事社 / 鹰角官网 的色值、字族分工、官方字阶 12→112px、时值 0.3/0.4/0.6/1s、12 个可直接落地的版式母题、visibility 绑定细节、复测脚本 |
 | `references/sources.md` | 全部参考出处与许可（开源项目、作者 B 站、官方素材边界、开源注明模板） |
-| `tests/`（仅 GitHub 仓库，不随包分发） | 五套属性测试 126 项：`ui-properties` 46 / `style-properties` 12 / `keyboard-fit` 9 / `aspect-properties` 26（每页内部统一纸比 16:10 / 16:9 / 2:1、不溢出、缩放不漂移）/ `infinity-mark` 30（16 处图形 + 20 处文字 ∞ 同几何、圆头、开口、− 橙色、可见文本 unicode ∞ 为 0、E1–E7 由 path 现算官方标几何） |
+| `tests/`（仅 GitHub 仓库，不随包分发） | 六套属性测试 148 项：`ui-properties` 46 / `style-properties` 12 / `keyboard-fit` 9 / `aspect-properties` 26（每页内部统一纸比 16:10 / 16:9 / 2:1、不溢出、缩放不漂移）/ `infinity-mark` 30（16 处图形 + 20 处文字 ∞ 同几何、圆头、开口、− 橙色、可见文本 unicode ∞ 为 0、E1–E7 由 path 现算官方标几何）/ `ring-progress` 22（MODE 7 权限环：主弧 86% / 内双弧 0.34r / 0.66r 脉冲点 / stroke 进度绘制 / 重播 / skip 直落） |
 | `AGENTS.md` / `integrations/` | 跨 harness 适配（Codex/Cursor 读 AGENTS.md；千问/Kimi/DSH 粘贴 SKILL-PROMPT.txt） |

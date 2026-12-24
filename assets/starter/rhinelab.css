@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   RHINE LAB MOTION — Design System & Component Stylesheet (v0.18.0)
+   RHINE LAB MOTION — Design System & Component Stylesheet (v0.21.1)
    Lineage: NASA GSM (1975) × Braun × Cassette Futurism × Hypergryph 1px Chrome
    ══════════════════════════════════════════════════════════════════ */
 
@@ -637,6 +637,27 @@ body::before {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--rl-font-mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--rl-mute);
+}
+
+/* ── Mode 7: Permission Ring（进度绘制；主弧 86% @ 0.6 rad/s 顺转 · 内双弧 0.34r @ 1.4 rad/s 逆转 · 0.66r 脉冲点） ── */
+.ring-live .r-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
+.ring-live .orbit-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ring-live.on .orbit-dot { opacity: 1; animation: rl-orbit-pulse 2.6s ease-in-out infinite; }
+.ring-live.on .orbit-dot.d2 { animation-delay: -1.3s; }
+@keyframes rl-orbit-pulse {
+  0%, 100% { opacity: 0.32; transform: scale(0.72); }
+  50% { opacity: 1; transform: scale(1.28); }
+}
+.rl-skip .ring-live .r-main,
+.rl-skip .ring-live .r-in-wrap,
+.rl-skip .ring-live.on .orbit-dot { animation: none; }
+.rl-skip .ring-live.on .orbit-dot { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ring-live .r-main,
+  .ring-live .r-in-wrap,
+  .ring-live.on .orbit-dot { animation: none; }
+  .ring-live .orbit-dot { opacity: 1; transform: none; }
 }
 
 /* ── Decryption Card (Frosted Polycarbonate + Diagonal Lines) ── */

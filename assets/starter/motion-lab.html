@@ -7,7 +7,7 @@
 <meta name="description" content="莱茵生命（明日方舟 Rhine Lab）FUI 与印刷动效仪器手册：终端登录、45°半调网点、21种WebAudio合成音效、物理交互与FUI语法。非官方同人风格参考。">
 <style>
 /* ══════════════════════════════════════════════════════════════════
-   RHINE LAB MOTION — Design System & Component Stylesheet (v0.18.0)
+   RHINE LAB MOTION — Design System & Component Stylesheet (v0.21.1)
    Lineage: NASA GSM (1975) × Braun × Cassette Futurism × Hypergryph 1px Chrome
    ══════════════════════════════════════════════════════════════════ */
 
@@ -645,6 +645,27 @@ body::before {
   position: absolute; inset: 0;
   display: flex; align-items: center; justify-content: center;
   font-family: var(--rl-font-mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--rl-mute);
+}
+
+/* ── Mode 7: Permission Ring（进度绘制；主弧 86% @ 0.6 rad/s 顺转 · 内双弧 0.34r @ 1.4 rad/s 逆转 · 0.66r 脉冲点） ── */
+.ring-live .r-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
+.ring-live .orbit-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ring-live.on .orbit-dot { opacity: 1; animation: rl-orbit-pulse 2.6s ease-in-out infinite; }
+.ring-live.on .orbit-dot.d2 { animation-delay: -1.3s; }
+@keyframes rl-orbit-pulse {
+  0%, 100% { opacity: 0.32; transform: scale(0.72); }
+  50% { opacity: 1; transform: scale(1.28); }
+}
+.rl-skip .ring-live .r-main,
+.rl-skip .ring-live .r-in-wrap,
+.rl-skip .ring-live.on .orbit-dot { animation: none; }
+.rl-skip .ring-live.on .orbit-dot { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ring-live .r-main,
+  .ring-live .r-in-wrap,
+  .ring-live.on .orbit-dot { animation: none; }
+  .ring-live .orbit-dot { opacity: 1; transform: none; }
 }
 
 /* ── Decryption Card (Frosted Polycarbonate + Diagonal Lines) ── */
@@ -1893,22 +1914,26 @@ body::before {
         <p style="margin:10px 0 0;font-size:13.5px;color:var(--rl-ink)" data-cjk>中文不做乱码，逐字淡入上滑 0.25em。</p>
       </div>
       <div class="ring-demo" style="flex:1;min-width:260px;padding:10px 0">
-        <div class="ring">
+        <div class="ring ring-live" data-ring>
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(20,21,23,0.18)" stroke-width="1.5"/>
-            <circle class="arc-main" cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2"
+            <circle class="r-main" cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2"
               stroke-dasharray="281 327" stroke-dashoffset="0"/>
-            <g class="arc-sub">
-              <circle cx="60" cy="42" r="16" fill="none" stroke="#e9521c" stroke-width="1.4" stroke-dasharray="58 43"/>
+            <g class="r-in-wrap">
+              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#e9521c" stroke-width="1.2"
+                stroke-dasharray="28 84" stroke-dashoffset="0"/>
+              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#e9521c" stroke-width="1.2"
+                stroke-dasharray="28 84" stroke-dashoffset="0" transform="rotate(180 60 60)"/>
             </g>
-            <circle cx="60" cy="8" r="3" fill="#e9521c"/>
+            <circle class="orbit-dot" cx="60" cy="25.68" r="3" fill="#e9521c"/>
+            <circle class="orbit-dot d2" cx="60" cy="94.32" r="3" fill="#e9521c"/>
           </svg>
           <span class="lbl">ACCESS</span>
         </div>
-        <div style="max-width:240px">
+        <div style="max-width:250px">
           <div style="font-family:var(--rl-font-mono);font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--rl-orange);margin-bottom:8px">MODE 7 / PROGRESS DRAW</div>
           <p style="font-size:12px;color:var(--rl-mute);line-height:1.85">
-            权限环：主弧顺时针、内弧逆时针双轨运行，航天橙脉冲点标识通道。线条入场按路径进度绘制，不做整块淡入。
+            权限环：主弧 86%（0.6 rad/s 顺时针），内双弧 0.34r（1.4 rad/s 逆时针）双轨运行，0.66r 两枚航天橙脉冲点标识通道。线条入场按路径进度绘制，不做整块淡入。
           </p>
         </div>
       </div>
@@ -2541,6 +2566,57 @@ function rlMark(svg, { duration = 1300, instant = false } = {}) {
     p.style.transition = `stroke-dashoffset ${duration}ms cubic-bezier(0.33, 1, 0.68, 1) ${delay}ms`;
     requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
   });
+}
+
+/* ── Mode 7: Permission Ring Progress Draw ──
+   对齐 motion-patterns §7：主弧 86%×2πr（r=52 → 281）@ 0.6 rad/s 顺转；
+   内双弧 0.34r（r=17.68）@ 1.4 rad/s 逆转；0.66r 处两枚橙点脉冲。
+   入场用 stroke-dashoffset 按路径进度绘制（不做整块淡入），replay 可重播。 */
+function rlRing(root, { duration = 1400, instant = false, reset = false } = {}) {
+  if (!root) return;
+  const main = root.querySelector(".r-main");
+  const wrap = root.querySelector(".r-in-wrap");
+  const ins = [...root.querySelectorAll(".r-in")];
+  const A_MAIN = 281;   // 86% × 2π×52 = 281.0
+  const A_IN = 28;      // 每段弧长（周 111.08 → 两段对置）
+  if (root._rlRingTimer) { clearTimeout(root._rlRingTimer); root._rlRingTimer = 0; }
+
+  if (instant) {
+    [main, wrap, ...root.querySelectorAll(".orbit-dot")].forEach((el) => { if (el) el.style.animation = "none"; });
+    [main, ...ins].forEach((el) => {
+      if (!el) return;
+      el.style.transition = "none";
+      el.style.strokeDashoffset = "0";
+    });
+    root.classList.add("on");
+    return;
+  }
+
+  // 重播：停转 → 回到起点（主弧 -90° / 内弧 0°），弧线回到隐藏态
+  root.classList.remove("on");
+  [main, wrap].forEach((el) => { if (el) el.style.animation = "none"; });
+  [main, ...ins].forEach((el) => {
+    if (!el) return;
+    el.style.transition = "none";
+    el.style.strokeDashoffset = String(el === main ? A_MAIN : A_IN);
+  });
+  void root.offsetWidth;
+  [main, wrap].forEach((el) => { if (el) el.style.animation = ""; });
+  if (reset) return;   // 预置隐藏态，等进入视口 / 点击重播再绘制
+
+  const ease = "cubic-bezier(0.33, 1, 0.68, 1)";
+  if (main) {
+    main.style.transition = `stroke-dashoffset ${duration}ms ${ease}`;
+    main.style.strokeDashoffset = "0";
+  }
+  ins.forEach((el, i) => {
+    el.style.transition = `stroke-dashoffset ${Math.round(duration * 0.72)}ms ${ease} ${140 + i * 90}ms`;
+    el.style.strokeDashoffset = "0";
+  });
+  root._rlRingTimer = setTimeout(() => {
+    root._rlRingTimer = 0;
+    root.classList.add("on");
+  }, Math.round(duration * 0.38));
 }
 
 /* ── True 45° Rotated Halftone Screen Generator ── */
@@ -3494,6 +3570,7 @@ function rlSettleAll() {
   document.querySelectorAll("[data-warning]").forEach((el) => el.classList.add("on"));
   document.querySelectorAll("[data-bar]").forEach((el) => el.classList.add("on"));
   document.querySelectorAll("[data-mark]").forEach((el) => rlMark(el, { instant: true }));
+  document.querySelectorAll("[data-ring]").forEach((el) => rlRing(el, { instant: true }));
   document.querySelectorAll("canvas[data-halftone]").forEach((cv) => rlDrawHalftone(cv, { animate: false }));
   document.querySelectorAll("[data-radar]").forEach((el) => rlRadar(el));
 }
@@ -3536,6 +3613,8 @@ function rlActivate() {
     sec?.querySelectorAll("[data-scramble]").forEach((el) => rlScramble(el, { instant: false }));
     sec?.querySelectorAll("[data-type]").forEach((el) => rlType(el, { instant: false }));
     sec?.querySelectorAll("[data-cjk]").forEach((el) => rlCjkReveal(el, { instant: false }));
+    const ring = sec?.querySelector("[data-ring]");
+    if (ring) rlRing(ring, { instant: false });
     rlSfx("ui");
   });
 
@@ -3652,6 +3731,7 @@ function rlActivate() {
     if (el.hasAttribute("data-warning")) { el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); rlSfx("alarm"); }
     if (el.hasAttribute("data-bar")) { el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
     if (el.hasAttribute("data-mark")) rlMark(el);
+    if (el.hasAttribute("data-ring")) rlRing(el);
     if (el.hasAttribute("data-rows")) rlStagger(el);
     if (el.matches("canvas[data-halftone]")) rlDrawHalftone(el);
   };
@@ -3678,9 +3758,10 @@ function rlActivate() {
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll("[data-scramble],[data-type],[data-cjk],[data-odometer],[data-warning],[data-bar],[data-mark],[data-rows],canvas[data-halftone]")
+  document.querySelectorAll("[data-scramble],[data-type],[data-cjk],[data-odometer],[data-warning],[data-bar],[data-mark],[data-ring],[data-rows],canvas[data-halftone]")
     .forEach((el) => {
       el.dataset.armed = "1";
+      if (el.hasAttribute("data-ring")) rlRing(el, { reset: true });
       io.observe(el);
     });
 
@@ -3810,7 +3891,7 @@ if (document.readyState !== "loading") rlActivate();
     if (!sec.querySelector(":scope > .folio")) {
       const f = document.createElement("div");
       f.className = "folio";
-      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.21.0";
+      f.textContent = "P." + String(i + 1).padStart(2, "0") + " — MOTION LAB v0.21.1";
       sec.appendChild(f);
     }
   });

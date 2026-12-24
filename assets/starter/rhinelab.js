@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════
-   RHINE LAB MOTION LIBRARY — v0.18.0
+   RHINE LAB MOTION LIBRARY — v0.21.1
    Deterministic 2D noise, motion primitives, 45° halftone,
    21 WebAudio synthesizers (17 UI/glass + 4 paper), & FUI runtime.
    ══════════════════════════════════════════════════════════════════ */
@@ -168,6 +168,57 @@ function rlMark(svg, { duration = 1300, instant = false } = {}) {
     p.style.transition = `stroke-dashoffset ${duration}ms cubic-bezier(0.33, 1, 0.68, 1) ${delay}ms`;
     requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 0; }));
   });
+}
+
+/* ── Mode 7: Permission Ring Progress Draw ──
+   对齐 motion-patterns §7：主弧 86%×2πr（r=52 → 281）@ 0.6 rad/s 顺转；
+   内双弧 0.34r（r=17.68）@ 1.4 rad/s 逆转；0.66r 处两枚橙点脉冲。
+   入场用 stroke-dashoffset 按路径进度绘制（不做整块淡入），replay 可重播。 */
+function rlRing(root, { duration = 1400, instant = false, reset = false } = {}) {
+  if (!root) return;
+  const main = root.querySelector(".r-main");
+  const wrap = root.querySelector(".r-in-wrap");
+  const ins = [...root.querySelectorAll(".r-in")];
+  const A_MAIN = 281;   // 86% × 2π×52 = 281.0
+  const A_IN = 28;      // 每段弧长（周 111.08 → 两段对置）
+  if (root._rlRingTimer) { clearTimeout(root._rlRingTimer); root._rlRingTimer = 0; }
+
+  if (instant) {
+    [main, wrap, ...root.querySelectorAll(".orbit-dot")].forEach((el) => { if (el) el.style.animation = "none"; });
+    [main, ...ins].forEach((el) => {
+      if (!el) return;
+      el.style.transition = "none";
+      el.style.strokeDashoffset = "0";
+    });
+    root.classList.add("on");
+    return;
+  }
+
+  // 重播：停转 → 回到起点（主弧 -90° / 内弧 0°），弧线回到隐藏态
+  root.classList.remove("on");
+  [main, wrap].forEach((el) => { if (el) el.style.animation = "none"; });
+  [main, ...ins].forEach((el) => {
+    if (!el) return;
+    el.style.transition = "none";
+    el.style.strokeDashoffset = String(el === main ? A_MAIN : A_IN);
+  });
+  void root.offsetWidth;
+  [main, wrap].forEach((el) => { if (el) el.style.animation = ""; });
+  if (reset) return;   // 预置隐藏态，等进入视口 / 点击重播再绘制
+
+  const ease = "cubic-bezier(0.33, 1, 0.68, 1)";
+  if (main) {
+    main.style.transition = `stroke-dashoffset ${duration}ms ${ease}`;
+    main.style.strokeDashoffset = "0";
+  }
+  ins.forEach((el, i) => {
+    el.style.transition = `stroke-dashoffset ${Math.round(duration * 0.72)}ms ${ease} ${140 + i * 90}ms`;
+    el.style.strokeDashoffset = "0";
+  });
+  root._rlRingTimer = setTimeout(() => {
+    root._rlRingTimer = 0;
+    root.classList.add("on");
+  }, Math.round(duration * 0.38));
 }
 
 /* ── True 45° Rotated Halftone Screen Generator ── */
@@ -1111,6 +1162,7 @@ function rlSettleAll() {
   document.querySelectorAll("[data-warning]").forEach((el) => el.classList.add("on"));
   document.querySelectorAll("[data-bar]").forEach((el) => el.classList.add("on"));
   document.querySelectorAll("[data-mark]").forEach((el) => rlMark(el, { instant: true }));
+  document.querySelectorAll("[data-ring]").forEach((el) => rlRing(el, { instant: true }));
   document.querySelectorAll("canvas[data-halftone]").forEach((cv) => rlDrawHalftone(cv, { animate: false }));
   document.querySelectorAll("[data-radar]").forEach((el) => rlRadar(el));
 }
@@ -1153,6 +1205,8 @@ function rlActivate() {
     sec?.querySelectorAll("[data-scramble]").forEach((el) => rlScramble(el, { instant: false }));
     sec?.querySelectorAll("[data-type]").forEach((el) => rlType(el, { instant: false }));
     sec?.querySelectorAll("[data-cjk]").forEach((el) => rlCjkReveal(el, { instant: false }));
+    const ring = sec?.querySelector("[data-ring]");
+    if (ring) rlRing(ring, { instant: false });
     rlSfx("ui");
   });
 
@@ -1269,6 +1323,7 @@ function rlActivate() {
     if (el.hasAttribute("data-warning")) { el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); rlSfx("alarm"); }
     if (el.hasAttribute("data-bar")) { el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); }
     if (el.hasAttribute("data-mark")) rlMark(el);
+    if (el.hasAttribute("data-ring")) rlRing(el);
     if (el.hasAttribute("data-rows")) rlStagger(el);
     if (el.matches("canvas[data-halftone]")) rlDrawHalftone(el);
   };
@@ -1295,9 +1350,10 @@ function rlActivate() {
     });
   }, { threshold: 0.12 });
 
-  document.querySelectorAll("[data-scramble],[data-type],[data-cjk],[data-odometer],[data-warning],[data-bar],[data-mark],[data-rows],canvas[data-halftone]")
+  document.querySelectorAll("[data-scramble],[data-type],[data-cjk],[data-odometer],[data-warning],[data-bar],[data-mark],[data-ring],[data-rows],canvas[data-halftone]")
     .forEach((el) => {
       el.dataset.armed = "1";
+      if (el.hasAttribute("data-ring")) rlRing(el, { reset: true });
       io.observe(el);
     });
 

@@ -54,6 +54,13 @@ function decodeText(target, p, seed = 0, tail = 3) {
 - 机制：线段、环、边框不是淡入，而是**从起点画到终点**。SVG 用 `stroke-dasharray/stroke-dashoffset`；Canvas 用 `setLineDash` 按路径长度绘制。
 - 旋转权限环：主弧从 -90° 起转（角速度 0.6 rad/s，弧长 86%×2π×p，线宽 2）；内双弧半径 0.34r **反向**旋转（1.4 rad/s，线宽 1.2）；2 个轨道点（0.66r，橙色）。
 - 适用：分割线、权限环、进度条、加载指示。
+- 演示实现（0.21.1，`assets/starter/motion-lab.html` `#s-motion` `.ring-live[data-ring]` + `rlRing()`）：
+  - 主弧 `r=52`、`stroke-dasharray="281 327"`（281 = 86% × 2πr）、`rotate(-90°)` 起转、`10.47s`/圈（0.6 rad/s）顺时针；
+  - 内双弧 `r=17.68`（0.34r）对置两段（第二段 `rotate(180 60 60)`，周 111.08，每段弧长 28），`4.49s`/圈（1.4 rad/s）逆时针；
+  - 轨道点 2 枚（0.66r → `cy 25.68 / 94.32`，`#e9521c`），`rl-orbit-pulse` 2.6s 反相（`-1.3s`）脉冲；
+  - 入场 / 重播：`stroke-dashoffset` 主弧 281→0（1.4s）+ 内弧 28→0（延迟 140 / 230ms，时长 0.72×）；IntersectionObserver 进入视口触发，`#replay-motion`（REPLAY ↻）同步重播，`?skip=1` / reduced-motion 直接落定；
+  - 断言：`tests/ring-progress.test.js` 22 项（几何 / 参数 / 进度绘制 / 脉冲 / 重播 / 直落）。
+  - 注：`#s-loaders` 的 ORBIT RING 仍用 `.ring .arc-main / .arc-sub`（常转加载态），不要与 `.ring-live` 混用。
 
 ## 8. HUD 框架（chrome layer）
 
