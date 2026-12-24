@@ -639,28 +639,30 @@ body::before {
   font-family: var(--rl-font-mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--rl-mute);
 }
 
-/* ── Mode 7: Permission Ring（进度绘制；主弧 86% @ 0.6 rad/s 顺转 · 内双弧 0.34r @ 1.4 rad/s 逆转 · 0.66r 脉冲点） ── */
+/* ── Mode 7: Permission Ring（对齐 laiyin-video draw.js L479–497：主弧 86% @ 0.6 rad/s 顺转 + 7px 端点圆头 · 内双弧 0.34r 墨色 @ 1.4 rad/s 逆转 · 0.66r 双橙点 @ 0.9 rad/s 公转） ── */
 .ring-live { display: flex; flex-direction: column; align-items: center; gap: 8px; height: auto; }
 .ring-live svg { width: 116px; height: 116px; }
 .ring-live .lbl { position: static; inset: auto; padding-left: 0.2em; line-height: 1; }
-.ring-live .r-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-main-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-main { stroke-linecap: round; }
+.ring-live .r-head { opacity: 0; transition: opacity 0.25s ease; }
+.ring-live.on .r-head { opacity: 1; }
 .ring-live .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
-.ring-live .orbit-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ring-live.on .orbit-dot { opacity: 1; animation: rl-orbit-pulse 2.6s ease-in-out infinite; }
-.ring-live.on .orbit-dot.d2 { animation-delay: -1.3s; }
-@keyframes rl-orbit-pulse {
-  0%, 100% { opacity: 0.32; transform: scale(0.72); }
-  50% { opacity: 1; transform: scale(1.28); }
-}
-.rl-skip .ring-live .r-main,
+.ring-live .orbit-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-orbit-spin 6.98s linear infinite; }
+.ring-live .orbit-dot { opacity: 0; transition: opacity 0.25s ease; }
+.ring-live.on .orbit-dot { opacity: 1; }
+@keyframes rl-orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.rl-skip .ring-live .r-main-wrap,
 .rl-skip .ring-live .r-in-wrap,
-.rl-skip .ring-live.on .orbit-dot { animation: none; }
-.rl-skip .ring-live.on .orbit-dot { opacity: 1; transform: none; }
+.rl-skip .ring-live .orbit-wrap { animation: none; }
+.rl-skip .ring-live.on .orbit-dot,
+.rl-skip .ring-live.on .r-head { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .ring-live .r-main,
+  .ring-live .r-main-wrap,
   .ring-live .r-in-wrap,
-  .ring-live.on .orbit-dot { animation: none; }
-  .ring-live .orbit-dot { opacity: 1; transform: none; }
+  .ring-live .orbit-wrap { animation: none; }
+  .ring-live .orbit-dot,
+  .ring-live .r-head { opacity: 1; }
 }
 
 /* ── Decryption Card (Frosted Polycarbonate + Diagonal Lines) ── */

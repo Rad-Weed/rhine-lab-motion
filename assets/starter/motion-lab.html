@@ -647,28 +647,30 @@ body::before {
   font-family: var(--rl-font-mono); font-size: 9.5px; letter-spacing: 0.2em; color: var(--rl-mute);
 }
 
-/* ── Mode 7: Permission Ring（进度绘制；主弧 86% @ 0.6 rad/s 顺转 · 内双弧 0.34r @ 1.4 rad/s 逆转 · 0.66r 脉冲点） ── */
+/* ── Mode 7: Permission Ring（对齐 laiyin-video draw.js L479–497：主弧 86% @ 0.6 rad/s 顺转 + 7px 端点圆头 · 内双弧 0.34r 墨色 @ 1.4 rad/s 逆转 · 0.66r 双橙点 @ 0.9 rad/s 公转） ── */
 .ring-live { display: flex; flex-direction: column; align-items: center; gap: 8px; height: auto; }
 .ring-live svg { width: 116px; height: 116px; }
 .ring-live .lbl { position: static; inset: auto; padding-left: 0.2em; line-height: 1; }
-.ring-live .r-main { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-main-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin 10.47s linear infinite; }
+.ring-live .r-main { stroke-linecap: round; }
+.ring-live .r-head { opacity: 0; transition: opacity 0.25s ease; }
+.ring-live.on .r-head { opacity: 1; }
 .ring-live .r-in-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-spin-rev 4.49s linear infinite; }
-.ring-live .orbit-dot { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ring-live.on .orbit-dot { opacity: 1; animation: rl-orbit-pulse 2.6s ease-in-out infinite; }
-.ring-live.on .orbit-dot.d2 { animation-delay: -1.3s; }
-@keyframes rl-orbit-pulse {
-  0%, 100% { opacity: 0.32; transform: scale(0.72); }
-  50% { opacity: 1; transform: scale(1.28); }
-}
-.rl-skip .ring-live .r-main,
+.ring-live .orbit-wrap { transform-box: view-box; transform-origin: 60px 60px; animation: rl-orbit-spin 6.98s linear infinite; }
+.ring-live .orbit-dot { opacity: 0; transition: opacity 0.25s ease; }
+.ring-live.on .orbit-dot { opacity: 1; }
+@keyframes rl-orbit-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.rl-skip .ring-live .r-main-wrap,
 .rl-skip .ring-live .r-in-wrap,
-.rl-skip .ring-live.on .orbit-dot { animation: none; }
-.rl-skip .ring-live.on .orbit-dot { opacity: 1; transform: none; }
+.rl-skip .ring-live .orbit-wrap { animation: none; }
+.rl-skip .ring-live.on .orbit-dot,
+.rl-skip .ring-live.on .r-head { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .ring-live .r-main,
+  .ring-live .r-main-wrap,
   .ring-live .r-in-wrap,
-  .ring-live.on .orbit-dot { animation: none; }
-  .ring-live .orbit-dot { opacity: 1; transform: none; }
+  .ring-live .orbit-wrap { animation: none; }
+  .ring-live .orbit-dot,
+  .ring-live .r-head { opacity: 1; }
 }
 
 /* ── Decryption Card (Frosted Polycarbonate + Diagonal Lines) ── */
@@ -1925,23 +1927,28 @@ body::before {
         <div class="ring ring-live" data-ring>
           <svg viewBox="0 0 120 120" aria-hidden="true">
             <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(20,21,23,0.18)" stroke-width="1.5"/>
-            <circle class="r-main" cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2"
-              stroke-dasharray="281 327" stroke-dashoffset="0"/>
+            <g class="r-main-wrap">
+              <circle class="r-main" cx="60" cy="60" r="52" fill="none" stroke="#141517" stroke-width="2"
+                stroke-dasharray="281 327" stroke-dashoffset="0"/>
+              <circle class="r-head" cx="93.15" cy="19.93" r="3.5" fill="#141517"/>
+            </g>
             <g class="r-in-wrap">
-              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#e9521c" stroke-width="1.2"
+              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#141517" stroke-width="1.2"
                 stroke-dasharray="28 84" stroke-dashoffset="0"/>
-              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#e9521c" stroke-width="1.2"
+              <circle class="r-in" cx="60" cy="60" r="17.68" fill="none" stroke="#141517" stroke-width="1.2"
                 stroke-dasharray="28 84" stroke-dashoffset="0" transform="rotate(180 60 60)"/>
             </g>
-            <circle class="orbit-dot" cx="60" cy="25.68" r="3" fill="#e9521c"/>
-            <circle class="orbit-dot d2" cx="60" cy="94.32" r="3" fill="#e9521c"/>
+            <g class="orbit-wrap">
+              <circle class="orbit-dot" cx="60" cy="25.68" r="3" fill="#e9521c"/>
+              <circle class="orbit-dot d2" cx="60" cy="94.32" r="3" fill="#e9521c"/>
+            </g>
           </svg>
           <span class="lbl">ACCESS</span>
         </div>
         <div style="max-width:250px">
           <div style="font-family:var(--rl-font-mono);font-size:10px;font-weight:700;letter-spacing:0.2em;color:var(--rl-orange);margin-bottom:8px">MODE 7 / PROGRESS DRAW</div>
           <p style="font-size:12px;color:var(--rl-mute);line-height:1.85">
-            权限环：主弧 86%（0.6 rad/s 顺时针），内双弧 0.34r（1.4 rad/s 逆时针）双轨运行，0.66r 两枚航天橙脉冲点标识通道。线条入场按路径进度绘制，不做整块淡入。
+            权限环（对齐 laiyin-video draw.js）：主弧 86%（0.6 rad/s 顺转 + 7px 墨色端点圆头），内双弧 0.34r 墨色（1.4 rad/s 逆转），0.66r 两枚航天橙点（0.9 rad/s 公转）。线条按路径进度绘制，不做整块淡入。
           </p>
         </div>
       </div>
@@ -2583,14 +2590,16 @@ function rlMark(svg, { duration = 1300, instant = false } = {}) {
 function rlRing(root, { duration = 1400, instant = false, reset = false } = {}) {
   if (!root) return;
   const main = root.querySelector(".r-main");
+  const mainWrap = root.querySelector(".r-main-wrap");
   const wrap = root.querySelector(".r-in-wrap");
+  const orbitWrap = root.querySelector(".orbit-wrap");
   const ins = [...root.querySelectorAll(".r-in")];
   const A_MAIN = 281;   // 86% × 2π×52 = 281.0
   const A_IN = 28;      // 每段弧长（周 111.08 → 两段对置）
   if (root._rlRingTimer) { clearTimeout(root._rlRingTimer); root._rlRingTimer = 0; }
 
   if (instant) {
-    [main, wrap, ...root.querySelectorAll(".orbit-dot")].forEach((el) => { if (el) el.style.animation = "none"; });
+    [mainWrap, wrap, orbitWrap].forEach((el) => { if (el) el.style.animation = "none"; });
     [main, ...ins].forEach((el) => {
       if (!el) return;
       el.style.transition = "none";
@@ -2602,14 +2611,14 @@ function rlRing(root, { duration = 1400, instant = false, reset = false } = {}) 
 
   // 重播：停转 → 回到起点（主弧 -90° / 内弧 0°），弧线回到隐藏态
   root.classList.remove("on");
-  [main, wrap].forEach((el) => { if (el) el.style.animation = "none"; });
+  [mainWrap, wrap, orbitWrap].forEach((el) => { if (el) el.style.animation = "none"; });
   [main, ...ins].forEach((el) => {
     if (!el) return;
     el.style.transition = "none";
     el.style.strokeDashoffset = String(el === main ? A_MAIN : A_IN);
   });
   void root.offsetWidth;
-  [main, wrap].forEach((el) => { if (el) el.style.animation = ""; });
+  [mainWrap, wrap, orbitWrap].forEach((el) => { if (el) el.style.animation = ""; });
   if (reset) return;   // 预置隐藏态，等进入视口 / 点击重播再绘制
 
   const ease = "cubic-bezier(0.33, 1, 0.68, 1)";

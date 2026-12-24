@@ -24,7 +24,7 @@ function decodeText(target, p, seed = 0, tail = 3) {
 
 ## 2. 打字机 + 块状光标
 
-- 机制：`floor(p*n)` 个字符逐个出现；光标是**实心矩形块**（荧光绿 `#b9e432`），宽 `0.55em`、高 `0.95em`，贴在最后一个字符后。
+- 机制：`floor(p*n)` 个字符逐个出现；光标是**实心矩形块**（当前莱茵规范使用航天安全橙 `#e9521c` / 墨色；注：`laiyin-video` 原版为 `#b9e432`），宽 `0.55em`、高 `0.95em`，贴在最后一个字符后。
 - 适用：命令行式日志、正在加载的语句。
 
 ## 3. 中文字符滑入（CJK 不做乱码）
@@ -54,12 +54,13 @@ function decodeText(target, p, seed = 0, tail = 3) {
 - 机制：线段、环、边框不是淡入，而是**从起点画到终点**。SVG 用 `stroke-dasharray/stroke-dashoffset`；Canvas 用 `setLineDash` 按路径长度绘制。
 - 旋转权限环：主弧从 -90° 起转（角速度 0.6 rad/s，弧长 86%×2π×p，线宽 2）；内双弧半径 0.34r **反向**旋转（1.4 rad/s，线宽 1.2）；2 个轨道点（0.66r，橙色）。
 - 适用：分割线、权限环、进度条、加载指示。
-- 演示实现（0.21.1，`assets/starter/motion-lab.html` `#s-motion` `.ring-live[data-ring]` + `rlRing()`）：
-  - 主弧 `r=52`、`stroke-dasharray="281 327"`（281 = 86% × 2πr）、`rotate(-90°)` 起转、`10.47s`/圈（0.6 rad/s）顺时针；
-  - 内双弧 `r=17.68`（0.34r）对置两段（第二段 `rotate(180 60 60)`，周 111.08，每段弧长 28），`4.49s`/圈（1.4 rad/s）逆时针；
-  - 轨道点 2 枚（0.66r → `cy 25.68 / 94.32`，`#e9521c`），`rl-orbit-pulse` 2.6s 反相（`-1.3s`）脉冲；
+- 演示实现（对齐 `laiyin-video/film/src/lib/draw.js` L479–497，`assets/starter/motion-lab.html` `#s-motion` `.ring-live[data-ring]` + `rlRing()`）：
+  - 主弧 `r=52`、`stroke-dasharray="281 327"`（281 = 86% × 2πr）、`rotate(-90°)` 起转、`10.47s`/圈（0.6 rad/s）顺时针，末端带 `7px` 实心墨色端点圆头（`.r-head`）；
+  - 内双弧 `r=17.68`（0.34r）墨色 `#141517`、对置两段（第二段 `rotate(180 60 60)`，周 111.08，每段弧长 28），`4.49s`/圈（1.4 rad/s）逆时针；
+  - 轨道点 2 枚（0.66r → `cy 25.68 / 94.32`，`#e9521c`），包在 `.orbit-wrap` 内以 `6.98s`/圈（0.9 rad/s）绕中心公转；
   - 入场 / 重播：`stroke-dashoffset` 主弧 281→0（1.4s）+ 内弧 28→0（延迟 140 / 230ms，时长 0.72×）；IntersectionObserver 进入视口触发，`#replay-motion`（REPLAY ↻）同步重播，`?skip=1` / reduced-motion 直接落定；
-  - 断言：`tests/ring-progress.test.js` 22 项（几何 / 参数 / 进度绘制 / 脉冲 / 重播 / 直落）。
+  - `ACCESS` 标签位于环外下方（`gap: 8px`，水平居中不压内弧）；
+  - 断言：`tests/ring-progress.test.js` 22 项（几何 / 参数 / 墨色内弧 / 端点圆头 / 公转橙点 / 进度绘制 / 重播 / 直落 / R14）。
   - 注：`#s-loaders` 的 ORBIT RING 仍用 `.ring .arc-main / .arc-sub`（常转加载态），不要与 `.ring-live` 混用。
 
 ## 8. HUD 框架（chrome layer）
