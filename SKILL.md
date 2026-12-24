@@ -60,7 +60,8 @@ agent_created: true
 - **留白治理（0.21.0）**：纸页固定比例下，内容偏短的节必须加底部 `.spec-board`（`flex:1`，2×4 格：说明/交互/规范/章节/纸页/页码/键位/来源，字体 12.5px 正文 + 9.5px 标签，不加 8.5px 以下正文）；内容已填满（fill ≥ 0.65）的节不加；门户纸页用同语言 `.sheet-board`。断言：`aspect-properties` A8/B6/C6 填充率下限 0.68/0.70/0.68。
 - **字号下限与窄窗口平移（0.21.0）**：整页等比缩放**只按宽度**、下限 **0.9**（`clamp(0.9, 1, (w-pad)/设计宽)`）；版心用 `min-width` 固定、不随窗口挤压；窄窗口给 `<html>` 加 `rl-pan` 允许横向平移；**不要**用视口宽度媒体查询去挤压固定版心，也**不要**为了「一屏放完」把字压小。
 - **∞ 徽记唯一规范（0.21.0 · 官方标几何）**：全站只有一种图形 ∞ —— viewBox `0 0 120 55.32` 的**两正圆 + 42.63° 斜臂 + 右上开口圆头**，环内 `+`（currentColor）/ `−`（`#e9521c`）**重心 = 所在环圆心**、圆头；三条 path 的 `d` 全局一致：`M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94` / `M27.28 20.99V34.09M20.73 27.54H33.83` / `M86.7 27.54H98.2`（stroke-width 10.57 / 5.35 / 5.35，linecap round）。新地方直接复制 `<g data-rl-inf="1">` 三件套；按钮、导航、正文里的文字 ∞ 用同几何内联 `<svg class="inf-glyph" data-rl-glyph="1">`（1.5em × .692em）；禁止闭合双纽线环 / 两枚独立圆 / O 形圆点 / 符号贴环壁；3D 画布用 `drawInfMark` 同几何。见 `references/editorial-system.md` §14、断言 `tests/infinity-mark.test.js`。
-- **进度绘制（0.21.1）**：环 / 线 / 边框入场必须按路径进度绘制（SVG `stroke-dashoffset` 或 Canvas `setLineDash`），不做整块淡入；权限环参数照 `motion-patterns.md` §7 —— 主弧 86% @ 0.6 rad/s 顺时针（10.47s/圈）、内双弧 0.34r @ 1.4 rad/s 逆时针（4.49s/圈）、0.66r 两枚橙色脉冲点；见 `motion-lab.html` `#s-motion` MODE 7 与 `tests/ring-progress.test.js`。
+- **进度绘制（0.21.1）**：环 / 线 / 边框入场必须按路径进度绘制（SVG `stroke-dashoffset` 或 Canvas `setLineDash`），不做整块淡入；权限环参数照 `motion-patterns.md` §7 —— 主弧 86% @ 0.6 rad/s 顺时针（10.47s/圈）+ 7px 端点圆头、内双弧 0.34r 墨色 @ 1.4 rad/s 逆时针（4.49s/圈）、0.66r 两枚橙色公转点（6.98s/圈）；见 `motion-lab.html` `#s-motion` MODE 7 与 `tests/ring-progress.test.js`。
+- **阿拉伯数字双方案（0–9 · 优先方案二）**：阿拉伯数字可选两个方案——**① 直接用系统默认等宽/无衬线字体**（`var(--rl-font-mono)` / `var(--rl-font-disp)` + `font-variant-numeric: tabular-nums` + 前导零）；**② 使用技能内 DIN 5:7 单线几何 SVG 数字（0–9）绘制**（`viewBox="0 0 24 34"`、`stroke-width="3.6"`、圆头圆折，支持 `stroke-dashoffset` 笔顺绘制，与圆头 `＋−＝∞` 笔触一致）。**使用时默认优先后者（方案二），除非用户明确说明使用系统默认字体。** 详见 `references/numerals.md`。
 
 ## 资源索引
 
@@ -75,6 +76,7 @@ agent_created: true
 | `assets/starter/scene3d.html` | **03 3D 档案册 · ∞ 档案卷**：**420 张纸页**沿双纽线层层叠压 → 一卷有体积的 ∞。**每张纸都有印刷**（4×4 图集：总设十科标签/橙色编号/标题/表格/条码/已阅章 + 空白纸，逐实例 UV，正反两面可读）；**哑光卡纸材质**（纤维颗粒、纸边内侧压暗、逆光边缘高光）；**立体 ＋/−**（金属质感倒角挤出几何）；悬停抽出一角、点击完全抽出并向四周发出**横波**、再点展开十科档案详单；颗粒化纸声；3/4 机位可环绕；**四档画质 LOW/MID/HIGH/ULTRA**（自动降档与 GPU 识别），按 **Q** 切换；含一键跳转 `X-001` / `C-023` 与音频显式开关（Three.js，需联网） |
 | `references/design-tokens.md` | 精确色板、字体系统、缓动函数（JS+CSS）、节拍网格、1080p 布局基准 |
 | `references/motion-patterns.md` | 12 种动效模式详解与实现（乱码解码/打字机/CJK 滑入/里程计/警告板/进度绘制/HUD/故障转场等） |
+| `references/numerals.md` | **阿拉伯数字（0–9）双方案规范**：方案一系统等宽字体（`tabular-nums` + 前导零）与方案二 DIN 5:7 单线几何 SVG 数字（含 `0–9` 标准 `d` 路径表与笔顺绘制示例） |
 | `references/advanced-3d-audio.md` | 3D 参数、解密动画、三轨 BGM、17 类交互音、Novecento 排版实测、暗色主题、Multiplane 管线 |
 | `references/style-deep-dive.md` | 风格剖析：舟味配方、CRT 语义、孤星 PV 拆解、方舟 UI 六角度、FUI 语法 14 条、Arwes 准则 |
 | `references/anti-patterns.md` | **负面清单（0.19.4 增至 12 条）**：控件族 / 色条 / 胶囊 / 居中 / 筛选堆叠 / 浮层重叠 / emoji / 静态页 / 逐处补丁 / 比例参差 / **∞ 记号自造变体（AP-12）** + 替代做法与检测断言 |

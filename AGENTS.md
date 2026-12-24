@@ -17,6 +17,7 @@
    - 官方站点实测与 12 母题 → `references/official-pages.md`
    - 精确色值/字体/缓动/控件族 → `references/design-tokens.md`
    - 动效实现（12 种模式）→ `references/motion-patterns.md`
+   - 阿拉伯数字双方案与 0–9 SVG 绘制 → `references/numerals.md`
    - 负面清单（12 条）→ `references/anti-patterns.md`
    - 3D/音效/暗色主题 → `references/advanced-3d-audio.md`
    - 深层风格逻辑与 FUI 语法 → `references/style-deep-dive.md`
@@ -57,6 +58,7 @@
 8. **字号下限与窄窗口平移（0.21.0）**：整页等比缩放**只按宽度**、下限 **0.9**（`clamp(0.9, 1, (w-pad)/设计宽)`）；版心用 `min-width` 固定、不被窗口挤压；窄窗口给 `<html>` 加 `rl-pan` 允许横向平移。禁用视口宽度媒体查询挤压固定版心，不为了"一屏放完"把字压小。
 9. **`∞` 徽记唯一规范（0.21.0 · 官方标几何）**：全站只有一种图形 `∞` —— `viewBox="0 0 120 55.32"` 的**两正圆 + 42.63° 斜臂 + 右上开口圆头**，环内 `+`（currentColor）/ `−`（`#e9521c`）**重心 = 所在环圆心**、圆头；三条 path 的 `d` 全局一致：`M78.54 10.24A22.2 22.2 0 1 1 75.73 42.15L44 12.94A22.2 22.2 0 1 0 44 42.15L65.96 21.94` / `M27.28 20.99V34.09M20.73 27.54H33.83` / `M86.7 27.54H98.2`（`stroke-width` 10.57 / 5.35 / 5.35，`linecap="round"`）。文字 `∞` 用同几何内联 `<svg class="inf-glyph" data-rl-glyph="1">`（1.5em × .692em）；禁闭合双纽线 / 两独立圆 / O 形圆点 / 符号贴环壁。
 10. **音效与兜底**：一律 WebAudio 实时合成（21 路：纸声 + 电子音），**默认静音**，一次手势解锁（拆封 / ENTER SYSTEM）；`?skip=1` 与 `prefers-reduced-motion` 直接落定终态并关闭动画。禁原片采样。
+11. **阿拉伯数字双方案（0–9 · 优先方案二）**：可选 **① 直接使用系统默认等宽/无衬线字体**（`var(--rl-font-mono)` / `var(--rl-font-disp)` + `tabular-nums` + 前导零）；或 **② 按 `references/numerals.md` 绘制 DIN 5:7 单线几何 SVG 数字（0–9）**（`viewBox="0 0 24 34"`、`stroke-width="3.6"`、圆头圆折，支持 `stroke-dashoffset` 笔顺绘制）。**使用时默认优先后者（方案二），除非用户明确说明使用系统默认字体。**
 
 ## 交付与可执行验收（`tests/` · 6 套）
 
