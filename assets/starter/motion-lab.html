@@ -2442,79 +2442,38 @@ body::before {
   </section>
 
   <!-- ══ 20 / NUMERALS (CAD Outline + DIN 5:7 Single-Stroke 0–9) ══ -->
-  <section class="section" id="s-numerals">
+  <section class="section" id="s-numerals" data-cad-root data-init="8" data-bg="#ebe8df">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
-      <div class="demo-h" style="margin:0">20 / NUMERALS 数字规范与 CAD 构造</div>
-      <button type="button" class="rl-btn sm accent" id="replay-cad" data-sfx-custom>REPLAY CAD ↻</button>
+      <div class="demo-h" style="margin:0">20 / NUMERALS 数字规范与 CAD 真实坐标构造（点击 0–9 切换）</div>
+      <button type="button" class="rl-btn sm accent cad-replay" id="replay-cad" data-sfx-custom>REPLAY CAD ↻</button>
     </div>
-    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:stretch;margin-top:12px;flex:1">
-      <div style="border:1px solid var(--rl-faint);background:var(--rl-tab);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="display:flex;justify-content:space-between;font-family:var(--rl-font-mono);font-size:9px;letter-spacing:0.16em;color:var(--rl-mute)">
-          <span>FIG. NUM-01 // HOLLOW OUTLINE CAD</span>
-          <span style="color:var(--rl-ink)">TOTAL SECTIONS / 总设十科</span>
+    <div style="display:grid;grid-template-columns:1.38fr 1fr;gap:18px;align-items:stretch;margin-top:10px;flex:1;min-height:0">
+      <div style="border:1px solid var(--rl-faint);background:#ebe8df;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;min-height:0;min-width:0">
+        <div style="display:flex;justify-content:space-between;font-family:var(--rl-font-mono);font-size:9px;letter-spacing:0.14em;color:var(--rl-mute)">
+          <span class="cad-meta" style="color:#e9521c">DIGIT 8 // TRUE COORDINATE CAD</span>
+          <span style="color:var(--rl-ink)">VIEWBOX 24×34 · SW 3.6</span>
         </div>
-        <svg id="cad-num-svg" viewBox="0 0 600 320" style="width:100%;height:auto;display:block;margin:6px 0" fill="none" aria-label="Large hollow outline numeral 10 with CAD construction lines">
-          <defs>
-            <pattern id="cad-grid-m" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(20,21,23,.06)" stroke-width="1"/>
-            </pattern>
-          </defs>
-          <rect x="16" y="12" width="568" height="296" fill="url(#cad-grid-m)" stroke="rgba(20,21,23,.14)" stroke-width="1"/>
-          <g class="cad-line" stroke="rgba(20,21,23,.26)" stroke-width="1" stroke-dasharray="4 4">
-            <line x1="16" y1="54" x2="584" y2="54"/>
-            <line x1="16" y1="162" x2="584" y2="162"/>
-            <line x1="16" y1="270" x2="584" y2="270"/>
-          </g>
-          <g class="cad-line" stroke="rgba(20,21,23,.2)" stroke-width="1" stroke-dasharray="3 4">
-            <line x1="128" y1="12" x2="128" y2="308"/>
-            <line x1="238" y1="12" x2="238" y2="308"/>
-            <line x1="398" y1="12" x2="398" y2="308"/>
-          </g>
-          <g class="cad-line" stroke="rgba(233,82,28,.38)" stroke-width="1" stroke-dasharray="2 3">
-            <circle cx="322" cy="134" r="78"/>
-            <circle cx="322" cy="190" r="78"/>
-          </g>
-          <g stroke="#e9521c" stroke-width="1">
-            <path d="M315 134h14M322 127v14"/>
-            <path d="M315 190h14M322 183v14"/>
-            <line x1="542" y1="54" x2="542" y2="270"/>
-            <line x1="536" y1="54" x2="548" y2="54"/>
-            <line x1="536" y1="270" x2="548" y2="270"/>
-          </g>
-          <text x="116" y="270" font-family="Bahnschrift, Oswald, Helvetica Neue, Arial, sans-serif" font-size="296" font-weight="600" letter-spacing="-8" fill="none" stroke="rgba(20,21,23,.44)" stroke-width="1.4">10</text>
-          <g font-family="JetBrains Mono, Consolas, monospace" font-size="9" letter-spacing="1.2" fill="#706d65">
-            <text x="24" y="48">CAP H · 7d</text>
-            <text x="24" y="156">MIDLINE</text>
-            <text x="24" y="264">BASELINE</text>
-            <text x="334" y="128" fill="#e9521c">R 78</text>
-            <text x="550" y="165" fill="#e9521c" transform="rotate(90 550 165)" text-anchor="middle">216px</text>
-          </g>
-        </svg>
-        <div style="display:flex;align-items:center;gap:10px">
-          <span style="width:9px;height:9px;border:1.5px solid #e9521c;border-radius:50%;flex:none;display:inline-block"></span>
-          <span style="flex:1;height:1px;background:var(--rl-faint)"></span>
-          <span style="font-family:var(--rl-font-mono);font-size:9.5px;letter-spacing:0.12em;color:var(--rl-ink)">含 42 页主卷 · 附表 18 · 图版 24</span>
-        </div>
+        <svg class="cad-canvas" viewBox="0 0 536 392" style="width:100%;height:auto;max-height:365px;display:block;margin:2px auto" fill="none" aria-label="True coordinate CAD blueprint for DIN 5:7 digits 0 to 9"></svg>
+        <div class="cad-path-readout" style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1px solid var(--rl-faint);padding-top:4px">d="..."</div>
       </div>
-
-      <div style="border:1px solid var(--rl-faint);background:var(--rl-tab);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between">
-        <div style="font-family:var(--rl-font-mono);font-size:9px;letter-spacing:0.16em;color:var(--rl-orange);line-height:1.5">
-          DIN 5:7 SVG NUMERALS / 0–9<br><span style="color:var(--rl-mute)">DEFAULT PREFERRED · SW 3.6 ROUND</span>
+      <div style="border:1px solid var(--rl-faint);background:var(--rl-tab);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;min-height:0">
+        <div style="font-family:var(--rl-font-mono);font-size:9px;letter-spacing:0.15em;color:var(--rl-orange);line-height:1.45">
+          DIN 5:7 SVG NUMERALS / 点击切换 0–9<br><span style="color:var(--rl-mute)">DEFAULT PREFERRED · SW 3.6 ROUND</span>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0">
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H12A8 8 0 0 1 20 12V22A8 8 0 0 1 12 30H12A8 8 0 0 1 4 22V12A8 8 0 0 1 12 4Z"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">0</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5L13 4V30M6.5 30H19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">1</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5A7.5 7.5 0 0 1 19.5 11.5C19.5 16.8 14 20.5 4.5 30H19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">2</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9A7 5.5 0 0 1 19 9C19 13.8 15.8 16.2 11 16.2M11 16.2C16.2 16.2 19.5 18.8 19.5 23.2A7.5 6.8 0 0 1 4.5 24"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">3</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 30V4L4.5 22H20"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">4</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4H6L5.2 15.8C6.9 14.3 9.3 13.6 12 13.6C16.4 13.6 19.5 16.8 19.5 21.8C19.5 26.8 16.2 30 11.5 30C8 30 5.6 28.4 4.5 26.2"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">5</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 6.8C16.3 5 14.3 4 12 4C7.2 4 4.5 8.5 4.5 17.5C4.5 25.8 7.4 30 12.2 30C16.8 30 19.5 26.7 19.5 22.2C19.5 17.7 16.6 14.8 12.2 14.8C8.3 14.8 5.6 16.8 4.6 19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">6</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#e9521c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4H19.5L9.5 30"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#e9521c">7</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.8C7.8 15.8 5.2 13.3 5.2 9.9C5.2 6.4 8 4 12 4C16 4 18.8 6.4 18.8 9.9C18.8 13.3 16.2 15.8 12 15.8ZM12 15.8C7.1 15.8 4.2 18.6 4.2 22.9C4.2 27.1 7.4 30 12 30C16.6 30 19.8 27.1 19.8 22.9C19.8 18.6 16.9 15.8 12 15.8Z"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">8</span></div>
-          <div style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:10px 0 4px;text-align:center"><svg data-mark viewBox="0 0 24 34" style="width:24px;height:34px;display:block;margin:0 auto" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 27.2C7.7 29 9.7 30 12 30C16.8 30 19.5 25.5 19.5 16.5C19.5 8.2 16.6 4 11.8 4C7.2 4 4.5 7.3 4.5 11.8C4.5 16.3 7.4 19.2 11.8 19.2C15.7 19.2 18.4 17.2 19.4 14.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:var(--rl-mute)">9</span></div>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0">
+            <button type="button" class="cad-pick" data-d="0" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H12A8 8 0 0 1 20 12V22A8 8 0 0 1 12 30H12A8 8 0 0 1 4 22V12A8 8 0 0 1 12 4Z"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">0</span></button>
+            <button type="button" class="cad-pick" data-d="1" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 9.5L13 4V30M6.5 30H19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">1</span></button>
+            <button type="button" class="cad-pick" data-d="2" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5A7.5 7.5 0 0 1 19.5 11.5C19.5 16.8 14 20.5 4.5 30H19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">2</span></button>
+            <button type="button" class="cad-pick" data-d="3" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9A7 5.5 0 0 1 19 9C19 13.8 15.8 16.2 11 16.2M11 16.2C16.2 16.2 19.5 18.8 19.5 23.2A7.5 6.8 0 0 1 4.5 24"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">3</span></button>
+            <button type="button" class="cad-pick" data-d="4" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 30V4L4.5 22H20"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">4</span></button>
+            <button type="button" class="cad-pick" data-d="5" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 4H6L5.2 15.8C6.9 14.3 9.3 13.6 12 13.6C16.4 13.6 19.5 16.8 19.5 21.8C19.5 26.8 16.2 30 11.5 30C8 30 5.6 28.4 4.5 26.2"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">5</span></button>
+            <button type="button" class="cad-pick" data-d="6" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 6.8C16.3 5 14.3 4 12 4C7.2 4 4.5 8.5 4.5 17.5C4.5 25.8 7.4 30 12.2 30C16.8 30 19.5 26.7 19.5 22.2C19.5 17.7 16.6 14.8 12.2 14.8C8.3 14.8 5.6 16.8 4.6 19.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">6</span></button>
+            <button type="button" class="cad-pick" data-d="7" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#e9521c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4H19.5L9.5 30"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#e9521c">7</span></button>
+            <button type="button" class="cad-pick" data-d="8" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15.8C7.8 15.8 5.2 13.3 5.2 9.9C5.2 6.4 8 4 12 4C16 4 18.8 6.4 18.8 9.9C18.8 13.3 16.2 15.8 12 15.8ZM12 15.8C7.1 15.8 4.2 18.6 4.2 22.9C4.2 27.1 7.4 30 12 30C16.6 30 19.8 27.1 19.8 22.9C19.8 18.6 16.9 15.8 12 15.8Z"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">8</span></button>
+            <button type="button" class="cad-pick" data-d="9" style="border:1px solid var(--rl-faint);background:var(--rl-sheet);padding:9px 0 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit"><svg viewBox="0 0 24 34" style="width:24px;height:34px;display:block" fill="none" stroke="#141517" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 27.2C7.7 29 9.7 30 12 30C16.8 30 19.5 25.5 19.5 16.5C19.5 8.2 16.6 4 11.8 4C7.2 4 4.5 7.3 4.5 11.8C4.5 16.3 7.4 19.2 11.8 19.2C15.7 19.2 18.4 17.2 19.4 14.5"/></svg><span style="font-family:var(--rl-font-mono);font-size:8.5px;color:#706d65">9</span></button>
         </div>
-        <div style="font-size:11.5px;line-height:1.65;color:var(--rl-ink-2)">
-          默认优先 <b>DIN 5:7 单线 SVG 绘制</b>（支持笔顺描边），除非用户明确说明使用系统默认字体。大型锚点用空心描边 + CAD 基准线构造。
+        <div style="font-size:11px;line-height:1.6;color:var(--rl-ink-2)">
+          <span style="color:#e9521c">■</span> 锚点 · <span style="color:#e9521c">○</span> 控制柄 · 虚红线 = 中心线；空心外框为真实 <code>SW 3.6</code> 描边边界。默认优先此 SVG 方案，除非用户明确说明使用系统默认字体。
         </div>
       </div>
     </div>
@@ -4069,5 +4028,145 @@ if (document.readyState !== "loading") rlActivate();
 })();
 </script>
 <!--LAB-RETROFIT:END-->
+<script>
+/* ── DIN 5:7 True Coordinate CAD Numeral Renderer (0–9) ── */
+(function () {
+  const DIGITS = {
+    '0': 'M12 4H12A8 8 0 0 1 20 12V22A8 8 0 0 1 12 30H12A8 8 0 0 1 4 22V12A8 8 0 0 1 12 4Z',
+    '1': 'M6.5 9.5L13 4V30M6.5 30H19.5',
+    '2': 'M4.5 11.5A7.5 7.5 0 0 1 19.5 11.5C19.5 16.8 14 20.5 4.5 30H19.5',
+    '3': 'M5 9A7 5.5 0 0 1 19 9C19 13.8 15.8 16.2 11 16.2M11 16.2C16.2 16.2 19.5 18.8 19.5 23.2A7.5 6.8 0 0 1 4.5 24',
+    '4': 'M15.5 30V4L4.5 22H20',
+    '5': 'M18.5 4H6L5.2 15.8C6.9 14.3 9.3 13.6 12 13.6C16.4 13.6 19.5 16.8 19.5 21.8C19.5 26.8 16.2 30 11.5 30C8 30 5.6 28.4 4.5 26.2',
+    '6': 'M17.8 6.8C16.3 5 14.3 4 12 4C7.2 4 4.5 8.5 4.5 17.5C4.5 25.8 7.4 30 12.2 30C16.8 30 19.5 26.7 19.5 22.2C19.5 17.7 16.6 14.8 12.2 14.8C8.3 14.8 5.6 16.8 4.6 19.5',
+    '7': 'M4.5 4H19.5L9.5 30',
+    '8': 'M12 15.8C7.8 15.8 5.2 13.3 5.2 9.9C5.2 6.4 8 4 12 4C16 4 18.8 6.4 18.8 9.9C18.8 13.3 16.2 15.8 12 15.8ZM12 15.8C7.1 15.8 4.2 18.6 4.2 22.9C4.2 27.1 7.4 30 12 30C16.6 30 19.8 27.1 19.8 22.9C19.8 18.6 16.9 15.8 12 15.8Z',
+    '9': 'M6.2 27.2C7.7 29 9.7 30 12 30C16.8 30 19.5 25.5 19.5 16.5C19.5 8.2 16.6 4 11.8 4C7.2 4 4.5 7.3 4.5 11.8C4.5 16.3 7.4 19.2 11.8 19.2C15.7 19.2 18.4 17.2 19.4 14.5',
+  };
+  function parseNodes(d) {
+    const tokens = d.match(/[A-Za-z]|-?\d*\.?\d+/g) || [];
+    const anchors = [], handles = [];
+    let i = 0, cmd = '', cx = 0, cy = 0, sx = 0, sy = 0;
+    while (i < tokens.length) {
+      if (/^[A-Za-z]$/.test(tokens[i])) { cmd = tokens[i++]; }
+      if (cmd === 'Z' || cmd === 'z') { cx = sx; cy = sy; continue; }
+      if (cmd === 'M') { cx = +tokens[i++]; cy = +tokens[i++]; sx = cx; sy = cy; anchors.push([cx, cy, 'M']); cmd = 'L'; }
+      else if (cmd === 'L') { cx = +tokens[i++]; cy = +tokens[i++]; anchors.push([cx, cy, 'L']); }
+      else if (cmd === 'H') { cx = +tokens[i++]; anchors.push([cx, cy, 'H']); }
+      else if (cmd === 'V') { cy = +tokens[i++]; anchors.push([cx, cy, 'V']); }
+      else if (cmd === 'C') {
+        const x1 = +tokens[i++], y1 = +tokens[i++], x2 = +tokens[i++], y2 = +tokens[i++], x = +tokens[i++], y = +tokens[i++];
+        handles.push([cx, cy, x1, y1], [x, y, x2, y2]);
+        cx = x; cy = y; anchors.push([cx, cy, 'C']);
+      } else if (cmd === 'A') {
+        i += 5;
+        cx = +tokens[i++]; cy = +tokens[i++]; anchors.push([cx, cy, 'A']);
+      } else { i++; }
+    }
+    return { anchors, handles };
+  }
+  function renderCAD(root, ch, animate) {
+    const svg = root.querySelector('.cad-canvas');
+    if (!svg) return;
+    const d = DIGITS[ch];
+    if (!d) return;
+    const { anchors, handles } = parseNodes(d);
+    const bg = root.dataset.bg || '#f2efe8';
+    const S = 10, OX = 148, OY = 16;
+    const grid = [];
+    for (let x = 0; x <= 24; x++) {
+      const maj = x % 4 === 0;
+      grid.push(`<line x1="${OX + x * S}" y1="${OY}" x2="${OX + x * S}" y2="${OY + 34 * S}" stroke="rgba(20,21,23,${maj ? 0.11 : 0.045})" stroke-width="1"/>`);
+      if (maj) grid.push(`<text x="${OX + x * S}" y="${OY - 4}" text-anchor="middle" font-family="Consolas,monospace" font-size="7.5" fill="#706d65">${x}</text>`);
+    }
+    for (let y = 0; y <= 34; y++) {
+      const maj = y === 4 || y === 17 || y === 30 || y % 6 === 0;
+      grid.push(`<line x1="${OX}" y1="${OY + y * S}" x2="${OX + 24 * S}" y2="${OY + y * S}" stroke="rgba(20,21,23,${maj ? 0.11 : 0.045})" stroke-width="1"/>`);
+    }
+    const datums = [
+      [4, 'CAP H · Y=4'],
+      [17, 'MID · Y=17'],
+      [30, 'BASE · Y=30'],
+    ].map(([y, lbl]) => `
+      <line x1="${OX - 96}" y1="${OY + y * S}" x2="${OX + 24 * S + 76}" y2="${OY + y * S}" stroke="rgba(20,21,23,0.34)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="${OX - 96}" y="${OY + y * S - 5}" font-family="Consolas,monospace" font-size="8.5" letter-spacing="0.8" fill="#706d65">${lbl}</text>
+    `).join('');
+    const hLines = handles.map(([ax, ay, hx, hy]) => `
+      <line x1="${OX + ax * S}" y1="${OY + ay * S}" x2="${OX + hx * S}" y2="${OY + hy * S}" stroke="rgba(233,82,28,0.48)" stroke-width="0.9"/>
+      <circle cx="${OX + hx * S}" cy="${OY + hy * S}" r="2.2" fill="${bg}" stroke="#e9521c" stroke-width="1"/>
+    `).join('');
+    const aNodes = anchors.map(([ax, ay]) => `
+      <rect x="${OX + ax * S - 3}" y="${OY + ay * S - 3}" width="6" height="6" fill="#e9521c"/>
+    `).join('');
+    const dim = `
+      <g stroke="#e9521c" stroke-width="1">
+        <line x1="${OX + 24 * S + 38}" y1="${OY + 4 * S}" x2="${OX + 24 * S + 38}" y2="${OY + 30 * S}"/>
+        <line x1="${OX + 24 * S + 32}" y1="${OY + 4 * S}" x2="${OX + 24 * S + 44}" y2="${OY + 4 * S}"/>
+        <line x1="${OX + 24 * S + 32}" y1="${OY + 30 * S}" x2="${OX + 24 * S + 44}" y2="${OY + 30 * S}"/>
+        <line x1="${OX + 4 * S}" y1="${OY + 34 * S + 14}" x2="${OX + 20 * S}" y2="${OY + 34 * S + 14}"/>
+        <line x1="${OX + 4 * S}" y1="${OY + 34 * S + 9}" x2="${OX + 4 * S}" y2="${OY + 34 * S + 19}"/>
+        <line x1="${OX + 20 * S}" y1="${OY + 34 * S + 9}" x2="${OX + 20 * S}" y2="${OY + 34 * S + 19}"/>
+      </g>
+      <text x="${OX + 24 * S + 48}" y="${OY + 17 * S}" fill="#e9521c" font-family="Consolas,monospace" font-size="8.5" letter-spacing="1" transform="rotate(90 ${OX + 24 * S + 48} ${OY + 17 * S})" text-anchor="middle">H=26 · 7d</text>
+      <text x="${OX + 12 * S}" y="${OY + 34 * S + 27}" fill="#e9521c" font-family="Consolas,monospace" font-size="8.5" letter-spacing="1" text-anchor="middle">W≈16 · 5d · SW=3.6</text>
+    `;
+    svg.innerHTML = `
+      <rect x="12" y="6" width="512" height="368" fill="${bg}" stroke="rgba(20,21,23,0.14)" stroke-width="1"/>
+      <g>${grid.join('')}</g>
+      <g>${datums}</g>
+      <g transform="translate(${OX} ${OY}) scale(${S})">
+        <path class="cad-outline" d="${d}" fill="none" stroke="rgba(20,21,23,0.52)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="cad-cut" d="${d}" fill="none" stroke="${bg}" stroke-width="3.12" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="cad-center" d="${d}" fill="none" stroke="#e9521c" stroke-width="0.14" stroke-dasharray="0.55 0.45" stroke-linecap="round"/>
+      </g>
+      <g>${hLines}</g>
+      <g>${aNodes}</g>
+      ${dim}
+    `;
+    const meta = root.querySelector('.cad-meta');
+    if (meta) meta.textContent = `DIGIT ${ch} // ${anchors.length} ANCHORS · ${handles.length} HANDLES`;
+    const pathEl = root.querySelector('.cad-path-readout');
+    if (pathEl) pathEl.textContent = `d="${d}"`;
+    root.querySelectorAll('.cad-pick').forEach((b) => {
+      const active = b.dataset.d === ch;
+      b.style.borderColor = active ? '#e9521c' : '';
+      b.style.background = active ? 'rgba(233,82,28,0.08)' : '';
+    });
+    if (animate) {
+      svg.querySelectorAll('.cad-outline, .cad-cut').forEach((el) => {
+        const len = el.getTotalLength();
+        el.style.transition = 'none';
+        el.style.strokeDasharray = String(len);
+        el.style.strokeDashoffset = String(len);
+        void el.getBoundingClientRect();
+        el.style.transition = 'stroke-dashoffset 780ms cubic-bezier(0.33, 1, 0.68, 1)';
+        el.style.strokeDashoffset = '0';
+      });
+    }
+  }
+  function initAll() {
+    document.querySelectorAll('[data-cad-root]').forEach((root) => {
+      if (root.dataset.cadBound) return;
+      root.dataset.cadBound = '1';
+      let cur = root.dataset.init || '8';
+      renderCAD(root, cur, false);
+      root.querySelectorAll('.cad-pick').forEach((b) => {
+        b.addEventListener('click', () => {
+          cur = b.dataset.d;
+          renderCAD(root, cur, true);
+          if (typeof rlSfx === 'function') rlSfx('ui');
+        });
+      });
+      const rep = root.querySelector('.cad-replay');
+      if (rep) rep.addEventListener('click', () => {
+        renderCAD(root, cur, true);
+        if (typeof rlSfx === 'function') rlSfx('scan');
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAll);
+  else initAll();
+})();
+</script>
 </body>
 </html>
